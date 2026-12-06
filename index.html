@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <!-- viewport-fit=cover wajib agar safe-area-inset bekerja optimal di iPhone & Android -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Banquet Expense & Inventory Control — Platinum Hotel Balikpapan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,12 +11,18 @@
     :root {
       --navy-dark: #0b2545;
       --navy-mid: #134074;
-      --gold-accent: #c5a059;
-      --bg-page: #f3f6fa;
+      --gold: #c5a059;
+      --bg-page: #f1f5f9;
       --card-bg: #ffffff;
-      --border-color: #dce3ec;
-      --text-main: #1e293b;
+      --border: #dce3ec;
+      --text-main: #0f172a;
       --text-muted: #64748b;
+      --success: #0f766e;
+      --success-bg: #ccfbf1;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
     }
 
     * {
@@ -28,22 +33,25 @@
     body {
       margin: 0;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       background-color: var(--bg-page);
       color: var(--text-main);
-      /* Ruang aman untuk bottom nav di Android & iOS */
-      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 40px; }
     }
 
     /* ================= HEADER RESPONSIVE ================= */
     .app-header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 16px 16px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 14px 16px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.18);
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.2);
     }
 
     .header-container {
@@ -53,69 +61,90 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Baris 1 Kiri: Logo */
     .header-brand-logo {
       background: #ffffff;
       padding: 6px 12px;
       border-radius: 10px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
       height: 46px;
       flex-shrink: 0;
       order: 1;
     }
 
     .header-brand-logo img {
-      height: 34px;
+      height: 32px;
       width: auto;
       object-fit: contain;
-      display: block;
     }
 
-    /* Baris 1 Kanan: Bahasa & Tombol Aksi */
-    .header-actions {
+    .logo-fallback {
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--navy-dark);
+    }
+
+    .logo-fallback-text {
+      line-height: 1.1;
+    }
+
+    .logo-fallback-text strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: var(--navy-dark);
+    }
+
+    .logo-fallback-text span {
+      display: block;
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: #7c5e24;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       order: 2;
       flex-shrink: 0;
     }
 
     .lang-toggle {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       padding: 3px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.85);
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .lang-btn.active {
       background: #ffffff;
       color: var(--navy-dark);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
@@ -123,59 +152,38 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.2s ease;
+      font-size: 15px;
     }
 
-    .icon-btn:active {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
 
-    /* Baris 2 di Mobile: Judul penuh agar tidak terjepit */
     .header-title-block {
       width: 100%;
       order: 3;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 8px;
     }
 
     .hotel-subtitle {
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      color: #e2c285;
+      color: #e5c687;
       margin: 0 0 2px 0;
     }
 
     .app-main-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       margin: 0;
-      line-height: 1.3;
       color: #ffffff;
     }
 
-    /* ================= TAMPILAN DESKTOP / TABLET (>= 768px) ================= */
     @media (min-width: 768px) {
-      .app-header {
-        padding: 16px 24px;
-      }
-
-      .header-container {
-        flex-wrap: nowrap;
-        gap: 20px;
-      }
-
-      .header-brand-logo {
-        height: 54px;
-        padding: 8px 14px;
-        order: 1;
-      }
-
-      .header-brand-logo img {
-        height: 38px;
-      }
-
+      .app-header { padding: 14px 24px; }
+      .header-container { flex-wrap: nowrap; gap: 18px; }
+      .header-brand-logo { height: 52px; order: 1; }
       .header-title-block {
         width: auto;
         flex: 1;
@@ -183,66 +191,121 @@
         border-top: none;
         padding-top: 0;
       }
+      .app-main-title { font-size: 20px; }
+      .header-actions { order: 3; gap: 8px; }
+      .icon-btn { width: 40px; height: 40px; }
+    }
 
-      .hotel-subtitle {
-        font-size: 11px;
-      }
+    /* ================= NAVIGATION (DESKTOP TOP / MOBILE BOTTOM) ================= */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+      z-index: 95;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    }
 
-      .app-main-title {
-        font-size: 20px;
-      }
-
-      .header-actions {
-        order: 3;
-        gap: 10px;
-      }
-
-      .icon-btn {
-        width: 42px;
-        height: 42px;
+    @media (min-width: 768px) {
+      .nav-bar {
+        position: static;
+        max-width: 1280px;
+        margin: 16px auto 0 auto;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        padding: 6px;
+        justify-content: flex-start;
+        gap: 8px;
       }
     }
 
-    /* ================= FILTER CARD (iOS & ANDROID FRIENDLY) ================= */
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .nav-item {
+        flex: 0 1 auto;
+        flex-direction: row;
+        font-size: 13px;
+        padding: 10px 18px;
+        gap: 8px;
+      }
+    }
+
+    .nav-item.active {
+      color: var(--navy-mid);
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .nav-badge {
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* ================= CONTAINER & FILTER ================= */
     .main-wrapper {
       max-width: 1280px;
-      margin: 16px auto;
+      margin: 14px auto;
       padding: 0 14px;
     }
 
-    .filter-card {
+    .card {
       background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
     }
 
     .filter-header {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .trace-badge {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       color: var(--navy-dark);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 7px;
       letter-spacing: 0.6px;
-      flex-shrink: 0;
     }
 
     .filter-title {
       font-size: 13px;
       font-weight: 700;
       margin: 0 0 2px 0;
-      color: var(--text-main);
     }
 
     .filter-desc {
@@ -254,7 +317,7 @@
     .filter-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     @media (min-width: 768px) {
@@ -267,137 +330,349 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      min-width: 0; /* Mencegah input date meluber di iOS Safari */
+      gap: 4px;
+      min-width: 0;
     }
 
     .form-label {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    /* Font-size 16px mencegah auto-zoom di iOS Safari */
     .form-control {
       width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
+      min-height: 42px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 16px; /* Anti auto-zoom iOS */
       font-weight: 500;
       color: var(--text-main);
-      background-color: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    @media (max-width: 767px) {
-      .form-control {
-        font-size: 16px;
-      }
-    }
-
-    .btn-reset {
-      grid-column: 1 / -1;
-      min-height: 44px;
-      background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
     }
 
     @media (min-width: 768px) {
-      .btn-reset {
-        grid-column: auto;
-        padding: 0 18px;
-      }
+      .form-control { font-size: 13px; }
     }
 
-    /* ================= BOTTOM NAVIGATION (ANDROID & IOS) ================= */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) 4px;
-      z-index: 99;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-    }
-
-    .nav-item {
-      flex: 1;
-      border: none;
-      background: transparent;
+    /* ================= BUTTONS ================= */
+    .btn {
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 9px;
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      padding: 6px 2px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
       cursor: pointer;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
     }
 
-    .nav-item.active {
-      color: var(--navy-mid);
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--navy-mid); color: #ffffff; }
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-outline { background: #f8fafc; border-color: var(--border); color: var(--text-main); }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+
+    .btn-reset { grid-column: 1 / -1; }
+    @media (min-width: 768px) { .btn-reset { grid-column: auto; } }
+
+    /* ================= KPI & TABS ================= */
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
       font-weight: 700;
-      border-bottom: 2px solid var(--navy-mid);
+      margin: 0 0 3px 0;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    /* ================= TABLES & RESPONSIVE CARDS ================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-pending { background: var(--warning-bg); color: var(--warning); }
+    .badge-received { background: var(--success-bg); color: var(--success); }
+    .badge-low { background: var(--danger-bg); color: var(--danger); }
+
+    .sr-item-line {
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .sr-bal-tag {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .sr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 200;
+      padding: 14px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ================= PRINT DOCUMENT STYLING ================= */
+    .sr-doc-paper {
+      border: 1px solid #cbd5e1;
+      padding: 18px;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .sr-doc-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--navy-dark);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .sign-line {
+      margin-top: 44px;
+      border-top: 1px solid #334155;
+      padding-top: 4px;
+      font-weight: 600;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
   <header class="app-header">
     <div class="header-container">
-      <!-- 1. Logo -->
       <div class="header-brand-logo">
-        <img src="logo-platinum.png" alt="Platinum Hotel Balikpapan" />
-      </div>
-
-      <!-- 2. Toggle Bahasa & Action Buttons -->
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn active" id="btnEn">EN</button>
-          <button type="button" class="lang-btn" id="btnId">ID</button>
+        <img src="logo-platinum.png" alt="Platinum Hotel" onerror="this.style.display='none'; document.getElementById('svgLogoFallback').style.display='flex';" />
+        <div id="svgLogoFallback" class="logo-fallback" style="display:none;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect x="4" y="4" width="28" height="28" rx="6" fill="#0b2545"/>
+            <path d="M18 8L28 18L18 28L8 18L18 8Z" stroke="#c5a059" stroke-width="2.5"/>
+            <circle cx="18" cy="18" r="3" fill="#c5a059"/>
+          </svg>
+          <div class="logo-fallback-text">
+            <strong>PLATINUM</strong>
+            <span>HOTEL &amp; CONVENTION HALL</span>
+          </div>
         </div>
-        <button type="button" class="icon-btn" title="Refresh / Sync" aria-label="Sync">&#8635;</button>
-        <button type="button" class="icon-btn" title="Print" aria-label="Print">&#128424;</button>
-        <button type="button" class="icon-btn" title="Export" aria-label="Export">&#8681;</button>
       </div>
 
-      <!-- 3. Judul (Otomatis turun ke baris 2 di HP, sejajar tengah di PC) -->
+      <div class="header-actions">
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btnId" onclick="setLang('id')">ID</button>
+        </div>
+        <button type="button" class="icon-btn" title="Refresh" onclick="renderAll()">&#8635;</button>
+        <button type="button" class="icon-btn" title="Print Page" onclick="window.print()">&#128424;</button>
+        <button type="button" class="icon-btn" title="Export CSV" onclick="exportCSV()">&#8681;</button>
+      </div>
+
       <div class="header-title-block">
         <p class="hotel-subtitle">Platinum Hotel &amp; Convention Hall Balikpapan</p>
-        <h1 class="app-main-title">Banquet Expense &amp; Inventory Control</h1>
+        <h1 class="app-main-title" data-i18n="appTitle">Banquet Expense &amp; Inventory Control</h1>
       </div>
     </div>
   </header>
 
+  <!-- NAVIGATION -->
+  <nav class="nav-bar">
+    <button type="button" class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard', this)">
+      <span>&#128202;</span><span data-i18n="navDash">Dashboard</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="events" onclick="switchTab('events', this)">
+      <span>&#128197;</span><span data-i18n="navEvents">Events</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="inventory" onclick="switchTab('inventory', this)">
+      <span>&#128230;</span><span data-i18n="navInv">Inventory</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="sr" onclick="switchTab('sr', this)">
+      <span>&#128203;</span><span>SR <span class="nav-badge" id="srPendingCount">0</span></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="summary" onclick="switchTab('summary', this)">
+      <span>&#128200;</span><span data-i18n="navSum">Summary</span>
+    </button>
+  </nav>
+
   <main class="main-wrapper">
-    <section class="filter-card">
+    <!-- PERIOD & DATE FILTER -->
+    <section class="card">
       <div class="filter-header">
         <span class="trace-badge">TRACE</span>
         <div>
-          <h2 class="filter-title">Transaction Period &amp; Date Range Filter</h2>
-          <p class="filter-desc">Showing all recorded banquet transactions (5 events)</p>
+          <h2 class="filter-title" data-i18n="filterTitle">Transaction Period &amp; Date Range Filter</h2>
+          <p class="filter-desc" id="filterSummaryText">Showing all recorded banquet transactions</p>
         </div>
       </div>
 
       <div class="filter-grid">
         <div class="form-group">
           <label class="form-label" for="filterYear">Year</label>
-          <select id="filterYear" class="form-control">
+          <select id="filterYear" class="form-control" onchange="renderAll()">
             <option value="all">All Years</option>
             <option value="2026">2026</option>
             <option value="2027">2027</option>
@@ -407,7 +682,7 @@
 
         <div class="form-group">
           <label class="form-label" for="filterMonth">Month</label>
-          <select id="filterMonth" class="form-control">
+          <select id="filterMonth" class="form-control" onchange="renderAll()">
             <option value="all">All Months</option>
             <option value="1">January</option>
             <option value="2">February</option>
@@ -426,26 +701,735 @@
 
         <div class="form-group">
           <label class="form-label" for="fromDate">From Date</label>
-          <input type="date" id="fromDate" class="form-control" />
+          <input type="date" id="fromDate" class="form-control" onchange="renderAll()" />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="toDate">To Date</label>
-          <input type="date" id="toDate" class="form-control" />
+          <input type="date" id="toDate" class="form-control" onchange="renderAll()" />
         </div>
 
-        <button type="button" class="btn-reset" id="resetFilterBtn">Reset Filter</button>
+        <button type="button" class="btn btn-outline btn-reset" onclick="resetFilters()">Reset Filter</button>
       </div>
+    </section>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-section active">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Executive Banquet Dashboard</h2>
+          <p class="section-sub">Real-time integration across Banquet Revenue, Guest Supplies, Venues &amp; Store Requisitions</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openEventModal()">+ New Banquet Event</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Events</div>
+          <div class="kpi-value" id="kpiEvents">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Pax</div>
+          <div class="kpi-value" id="kpiPax">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Banquet Revenue</div>
+          <div class="kpi-value" id="kpiRev">Rp 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Supplies &amp; Crew Cost</div>
+          <div class="kpi-value" id="kpiCost">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; font-size:15px;">Recent Banquet Events &amp; Amenity Usage</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date &amp; Event</th>
+                <th>Venue</th>
+                <th>Staff in Charge</th>
+                <th>Pax</th>
+                <th>Revenue</th>
+                <th>Expense</th>
+              </tr>
+            </thead>
+            <tbody id="dashEventsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVENTS -->
+    <section id="tab-events" class="tab-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Banquet Events &amp; Operations Log</h2>
+          <p class="section-sub">Automatic inventory deduction &amp; ratio check per event</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openEventModal()">+ New Banquet Event</button>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Event Name</th>
+                <th>Venue</th>
+                <th>Staff IC</th>
+                <th>Pax</th>
+                <th>Total Cost</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INVENTORY -->
+    <section id="tab-inventory" class="tab-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Banquet Amenities &amp; Stock Opname</h2>
+          <p class="section-sub">Monitor On Hand vs Par Stock and generate Store Requisition (SR)</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" onclick="openNewSrModal()">+ Create Manual SR</button>
+          <button type="button" class="btn btn-primary" onclick="autoGenerateLowStockSR()">Auto SR Below Par</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Code &amp; Name</th>
+                <th>Unit</th>
+                <th>Par Stock</th>
+                <th>On Hand</th>
+                <th>Unit Cost</th>
+                <th>Status</th>
+                <th>Quick Opname</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STORE REQUISITION (SR) -->
+    <section id="tab-sr" class="tab-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Store Requisition (SR) Documents Register</h2>
+          <p class="section-sub">Shows Current On Hand, Order Qty, Balance Stock (After SR), Cost &amp; Approval Status</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openNewSrModal()">+ New Store Requisition</button>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">SR Number &amp; Date</th>
+                <th style="width:42%;">Requested Items &amp; Balance Stock</th>
+                <th style="width:15%;">Est. Cost</th>
+                <th style="width:10%;">Status</th>
+                <th style="width:15%;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="srTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SUMMARY -->
+    <section id="tab-summary" class="tab-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Stock &amp; Cost Executive Summary</h2>
+          <p class="section-sub">Consolidated banquet inventory valuation and venue performance</p>
+        </div>
+      </div>
+      <div class="card" id="summaryContent"></div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button type="button" class="nav-item active">Dashboard</button>
-    <button type="button" class="nav-item">Events</button>
-    <button type="button" class="nav-item">Inventory</button>
-    <button type="button" class="nav-item">SR</button>
-    <button type="button" class="nav-item">Summary</button>
-  </nav>
+  <!-- MODAL: NEW BANQUET EVENT -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="margin:0;">New Banquet Event Entry</h3>
+        <button type="button" class="modal-close" onclick="closeModal('eventModal')">&times;</button>
+      </div>
+      <form onsubmit="saveEvent(event)">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Event Date</label>
+            <input type="date" id="evDate" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Name</label>
+            <input type="text" id="evName" class="form-control" placeholder="e.g. Corporate Meeting Pertamina" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Venue</label>
+            <select id="evVenue" class="form-control">
+              <option>Grand Golden Ballroom</option>
+              <option>Ballroom 1</option>
+              <option>Ballroom 2</option>
+              <option>Ballroom 3</option>
+              <option>Convention Hall</option>
+              <option>Hall 1</option>
+              <option>Hall 2</option>
+              <option>Hall 3</option>
+              <option>Rhodium 1</option>
+              <option>Rhodium 2</option>
+              <option>Rhodium 3</option>
+              <option>Tita 1</option>
+              <option>Tita 2</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Staff in Charge</label>
+            <select id="evStaff" class="form-control">
+              <option>Faisal</option>
+              <option>Octa</option>
+              <option>Dedi</option>
+              <option>Satar</option>
+              <option>Kila</option>
+              <option>Pardi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Pax</label>
+            <input type="number" id="evPax" class="form-control" value="100" min="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Banquet Revenue (IDR)</label>
+            <input type="number" id="evRevenue" class="form-control" value="25000000" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Water 330ml Used (Btl)</label>
+            <input type="number" id="evWater330" class="form-control" value="100" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blocknote &amp; Pencil Used (Pcs)</label>
+            <input type="number" id="evStationery" class="form-control" value="100" min="0" />
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('eventModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Event &amp; Deduct Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
+  <!-- MODAL: CREATE NEW SR -->
+  <div class="modal-backdrop" id="newSrModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="margin:0;">Create Store Requisition (SR)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('newSrModal')">&times;</button>
+      </div>
+      <form onsubmit="createManualSR(event)">
+        <div class="form-grid-2" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label class="form-label">SR Date</label>
+            <input type="date" id="srCreateDate" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Requested By</label>
+            <select id="srCreateStaff" class="form-control">
+              <option>Faisal (Asst. Banquet Ops Mgr)</option>
+              <option>Abdul Ghofur (F&amp;B Manager)</option>
+              <option>Octa</option>
+              <option>Dedi</option>
+              <option>Satar</option>
+              <option>Kila</option>
+              <option>Pardi</option>
+            </select>
+          </div>
+        </div>
+        <div id="srItemInputs" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('newSrModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Store Requisition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRINT & PREVIEW SR DOCUMENT -->
+  <div class="modal-backdrop" id="srPreviewModal">
+    <div class="modal-box">
+      <div class="modal-header no-print">
+        <h3 style="margin:0;">Store Requisition Print Preview</h3>
+        <button type="button" class="modal-close" onclick="closeModal('srPreviewModal')">&times;</button>
+      </div>
+      <div id="printArea" class="sr-doc-paper"></div>
+      <div class="no-print" style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('srPreviewModal')">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">&#128424; Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= INITIAL DATA =================
+    const defaultInventory = [
+      { id: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Custom Label)', unit: 'Btl', par: 2500, stock: 2000, cost: 2800 },
+      { id: 'INV-02', name: 'Mineral Water Bottle 600ml (VIP / Speaker)', unit: 'Btl', par: 600, stock: 420, cost: 4200 },
+      { id: 'INV-03', name: 'Platinum Meeting Blocknote A5', unit: 'Pcs', par: 1000, stock: 750, cost: 4500 },
+      { id: 'INV-04', name: 'Platinum Wooden Pencil', unit: 'Pcs', par: 1000, stock: 810, cost: 1500 },
+      { id: 'INV-05', name: 'Mentos / Meeting Candy Jar', unit: 'Pack', par: 150, stock: 95, cost: 18500 },
+      { id: 'INV-06', name: 'Facial Tissue Banquet Box', unit: 'Box', par: 200, stock: 140, cost: 9500 }
+    ];
+
+    const defaultEvents = [
+      { id: 'EV-01', date: '2026-12-02', name: 'Rapat Koordinasi Pemkot Balikpapan', venue: 'Grand Golden Ballroom', staff: 'Faisal', pax: 250, revenue: 62500000, cost: 2250000 },
+      { id: 'EV-02', date: '2026-12-04', name: 'Pertamina Hulu Mahakam Workshop', venue: 'Rhodium 1', staff: 'Octa', pax: 80, revenue: 22400000, cost: 720000 },
+      { id: 'EV-03', date: '2026-12-06', name: 'Bank Kaltimtara Annual Gathering', venue: 'Convention Hall', staff: 'Dedi', pax: 300, revenue: 84000000, cost: 2700000 }
+    ];
+
+    const defaultSRs = [
+      {
+        id: 'SR-2026-001',
+        date: '2026-12-05',
+        requestedBy: 'Faisal (Asst. Banquet Ops Mgr)',
+        status: 'PENDING',
+        items: [
+          { invId: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Custom Label)', unit: 'Btl', onHand: 2000, orderQty: 500, unitCost: 2800 },
+          { invId: 'INV-02', name: 'Mineral Water Bottle 600ml (VIP / Speaker)', unit: 'Btl', onHand: 420, orderQty: 180, unitCost: 4200 }
+        ]
+      },
+      {
+        id: 'SR-2026-002',
+        date: '2026-12-06',
+        requestedBy: 'Abdul Ghofur (F&B Manager)',
+        status: 'RECEIVED',
+        items: [
+          { invId: 'INV-03', name: 'Platinum Meeting Blocknote A5', unit: 'Pcs', onHand: 500, orderQty: 250, unitCost: 4500 }
+        ]
+      }
+    ];
+
+    let inventory = JSON.parse(localStorage.getItem('phb_inv_v2')) || defaultInventory;
+    let events = JSON.parse(localStorage.getItem('phb_events_v2')) || defaultEvents;
+    let srList = JSON.parse(localStorage.getItem('phb_sr_v2')) || defaultSRs;
+
+    function saveData() {
+      localStorage.setItem('phb_inv_v2', JSON.stringify(inventory));
+      localStorage.setItem('phb_events_v2', JSON.stringify(events));
+      localStorage.setItem('phb_sr_v2', JSON.stringify(srList));
+    }
+
+    function formatIDR(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    // ================= NAVIGATION & LANGUAGE =================
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function setLang(lang) {
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnId').classList.toggle('active', lang === 'id');
+      const dict = {
+        en: {
+          appTitle: 'Banquet Expense & Inventory Control',
+          navDash: 'Dashboard',
+          navEvents: 'Events',
+          navInv: 'Inventory',
+          navSum: 'Summary',
+          filterTitle: 'Transaction Period & Date Range Filter'
+        },
+        id: {
+          appTitle: 'Kontrol Biaya & Inventaris Banquet',
+          navDash: 'Dasbor',
+          navEvents: 'Acara',
+          navInv: 'Inventaris',
+          navSum: 'Ringkasan',
+          filterTitle: 'Filter Periode Transaksi & Rentang Tanggal'
+        }
+      };
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+    }
+
+    // ================= FILTER LOGIC =================
+    function getFilteredEvents() {
+      const y = document.getElementById('filterYear').value;
+      const m = document.getElementById('filterMonth').value;
+      const from = document.getElementById('fromDate').value;
+      const to = document.getElementById('toDate').value;
+
+      return events.filter(ev => {
+        const d = new Date(ev.date);
+        if (y !== 'all' && String(d.getFullYear()) !== y) return false;
+        if (m !== 'all' && String(d.getMonth() + 1) !== m) return false;
+        if (from && ev.date < from) return false;
+        if (to && ev.date > to) return false;
+        return true;
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById('filterYear').value = 'all';
+      document.getElementById('filterMonth').value = 'all';
+      document.getElementById('fromDate').value = '';
+      document.getElementById('toDate').value = '';
+      renderAll();
+    }
+
+    // ================= RENDERING =================
+    function renderAll() {
+      const filtered = getFilteredEvents();
+      document.getElementById('filterSummaryText').textContent =
+        `Showing recorded banquet transactions (${filtered.length} events)`;
+
+      // KPIs
+      const totalPax = filtered.reduce((s, e) => s + Number(e.pax), 0);
+      const totalRev = filtered.reduce((s, e) => s + Number(e.revenue), 0);
+      const totalCost = filtered.reduce((s, e) => s + Number(e.cost), 0);
+
+      document.getElementById('kpiEvents').textContent = filtered.length;
+      document.getElementById('kpiPax').textContent = totalPax.toLocaleString('id-ID');
+      document.getElementById('kpiRev').textContent = formatIDR(totalRev);
+      document.getElementById('kpiCost').textContent = formatIDR(totalCost);
+
+      // Dashboard & Events Table
+      const evRows = filtered.map(ev => `
+        <tr>
+          <td><strong>${ev.date}</strong><br>${ev.name}</td>
+          <td>${ev.venue}</td>
+          <td>${ev.staff}</td>
+          <td>${ev.pax}</td>
+          <td>${formatIDR(ev.revenue)}</td>
+          <td>${formatIDR(ev.cost)}</td>
+        </tr>
+      `).join('');
+      document.getElementById('dashEventsBody').innerHTML = evRows || '<tr><td colspan="6">No events in selected period.</td></tr>';
+
+      document.getElementById('eventsTableBody').innerHTML = filtered.map(ev => `
+        <tr>
+          <td>${ev.date}</td>
+          <td><strong>${ev.name}</strong></td>
+          <td>${ev.venue}</td>
+          <td>${ev.staff}</td>
+          <td>${ev.pax}</td>
+          <td>${formatIDR(ev.cost)}</td>
+          <td><button type="button" class="btn btn-outline btn-sm" onclick="deleteEvent('${ev.id}')">Delete</button></td>
+        </tr>
+      `).join('');
+
+      // Inventory Table
+      document.getElementById('inventoryTableBody').innerHTML = inventory.map(item => {
+        const isLow = item.stock < item.par;
+        return `
+          <tr>
+            <td><strong>${item.name}</strong><br><small style="color:#64748b">${item.id}</small></td>
+            <td>${item.unit}</td>
+            <td>${item.par.toLocaleString('id-ID')}</td>
+            <td><strong>${item.stock.toLocaleString('id-ID')}</strong></td>
+            <td>${formatIDR(item.cost)}</td>
+            <td>${isLow ? '<span class="badge badge-low">Below Par</span>' : '<span class="badge badge-received">Ideal</span>'}</td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" onclick="adjustStock('${item.id}', -10)">-10</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="adjustStock('${item.id}', 10)">+10</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // SR Table (Grouped cleanly per SR Document!)
+      const pendingCount = srList.filter(s => s.status === 'PENDING').length;
+      document.getElementById('srPendingCount').textContent = pendingCount;
+
+      document.getElementById('srTableBody').innerHTML = srList.map(sr => {
+        const totalSrCost = sr.items.reduce((sum, it) => sum + (it.orderQty * it.unitCost), 0);
+        const itemsHtml = sr.items.map(it => {
+          const bal = Number(it.onHand) + Number(it.orderQty);
+          return `
+            <div class="sr-item-line">
+              &bull; <strong>${it.name}</strong>
+              <span style="color:#64748b">(On Hand: ${it.onHand} &rarr; <strong>+${it.orderQty}</strong> &rarr;
+              <span class="sr-bal-tag">Bal: ${bal} ${it.unit}</span>)</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td>
+              <strong style="color:var(--navy-mid); font-size:14px;">${sr.id}</strong><br>
+              <span style="color:var(--text-muted); font-size:12px;">Date: ${sr.date}</span><br>
+              <small style="color:var(--text-muted);">By: ${sr.requestedBy}</small>
+            </td>
+            <td>${itemsHtml}</td>
+            <td><strong>${formatIDR(totalSrCost)}</strong></td>
+            <td>
+              <span class="badge ${sr.status === 'RECEIVED' ? 'badge-received' : 'badge-pending'}">
+                ${sr.status}
+              </span>
+            </td>
+            <td>
+              <div class="sr-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="previewSR('${sr.id}')">&#128424; Review / Print</button>
+                ${sr.status === 'PENDING'
+                  ? `<button type="button" class="btn btn-success btn-sm" onclick="receiveSR('${sr.id}')">&#10003; Receive Stock</button>`
+                  : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Summary Tab
+      const invValuation = inventory.reduce((s, i) => s + (i.stock * i.cost), 0);
+      document.getElementById('summaryContent').innerHTML = `
+        <h3 style="margin-top:0;">Inventory &amp; Cost Overview</h3>
+        <p><strong>Total Current Banquet Inventory Valuation:</strong> ${formatIDR(invValuation)}</p>
+        <p><strong>Active Store Requisitions (Pending Delivery):</strong> ${pendingCount} document(s)</p>
+        <p><strong>Total Filtered Banquet Net Contribution:</strong> ${formatIDR(totalRev - totalCost)}</p>
+      `;
+    }
+
+    // ================= ACTIONS & MODALS =================
+    function openEventModal() {
+      document.getElementById('evDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('eventModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function saveEvent(e) {
+      e.preventDefault();
+      const w330 = Number(document.getElementById('evWater330').value || 0);
+      const stat = Number(document.getElementById('evStationery').value || 0);
+      const calcCost = (w330 * 2800) + (stat * 6000);
+
+      events.unshift({
+        id: 'EV-' + Date.now(),
+        date: document.getElementById('evDate').value,
+        name: document.getElementById('evName').value,
+        venue: document.getElementById('evVenue').value,
+        staff: document.getElementById('evStaff').value,
+        pax: Number(document.getElementById('evPax').value),
+        revenue: Number(document.getElementById('evRevenue').value),
+        cost: calcCost
+      });
+
+      // Deduct stock
+      const invW = inventory.find(i => i.id === 'INV-01');
+      const invB = inventory.find(i => i.id === 'INV-03');
+      if (invW) invW.stock = Math.max(0, invW.stock - w330);
+      if (invB) invB.stock = Math.max(0, invB.stock - stat);
+
+      saveData();
+      closeModal('eventModal');
+      renderAll();
+    }
+
+    function deleteEvent(id) {
+      events = events.filter(e => e.id !== id);
+      saveData();
+      renderAll();
+    }
+
+    function adjustStock(id, delta) {
+      const item = inventory.find(i => i.id === id);
+      if (item) {
+        item.stock = Math.max(0, item.stock + delta);
+        saveData();
+        renderAll();
+      }
+    }
+
+    function openNewSrModal() {
+      document.getElementById('srCreateDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('srItemInputs').innerHTML = inventory.map(it => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border:1px solid var(--border); padding:8px 10px; border-radius:8px;">
+          <div style="font-size:12px;">
+            <strong>${it.name}</strong><br>
+            <span style="color:var(--text-muted)">On Hand: ${it.stock} ${it.unit} | Par: ${it.par}</span>
+          </div>
+          <input type="number" min="0" value="${Math.max(0, it.par - it.stock)}" data-inv="${it.id}"
+            style="width:90px; min-height:38px; padding:4px 8px; border:1px solid var(--border); border-radius:7px; font-size:14px;" />
+        </div>
+      `).join('');
+      document.getElementById('newSrModal').classList.add('open');
+    }
+
+    function createManualSR(e) {
+      e.preventDefault();
+      const inputs = document.querySelectorAll('#srItemInputs input');
+      const selectedItems = [];
+      inputs.forEach(inp => {
+        const qty = Number(inp.value || 0);
+        if (qty > 0) {
+          const inv = inventory.find(i => i.id === inp.getAttribute('data-inv'));
+          if (inv) {
+            selectedItems.push({
+              invId: inv.id,
+              name: inv.name,
+              unit: inv.unit,
+              onHand: inv.stock,
+              orderQty: qty,
+              unitCost: inv.cost
+            });
+          }
+        }
+      });
+
+      if (!selectedItems.length) return alert('Masukkan minimal 1 item order qty > 0.');
+
+      const nextNum = String(srList.length + 1).padStart(3, '0');
+      srList.unshift({
+        id: `SR-2026-${nextNum}`,
+        date: document.getElementById('srCreateDate').value,
+        requestedBy: document.getElementById('srCreateStaff').value,
+        status: 'PENDING',
+        items: selectedItems
+      });
+
+      saveData();
+      closeModal('newSrModal');
+      renderAll();
+    }
+
+    function autoGenerateLowStockSR() {
+      const lowItems = inventory.filter(i => i.stock < i.par);
+      if (!lowItems.length) return alert('Semua stok saat ini sudah memenuhi Par Stock.');
+
+      const nextNum = String(srList.length + 1).padStart(3, '0');
+      srList.unshift({
+        id: `SR-2026-${nextNum}`,
+        date: new Date().toISOString().split('T')[0],
+        requestedBy: 'Auto System (Below Par Alert)',
+        status: 'PENDING',
+        items: lowItems.map(i => ({
+          invId: i.id,
+          name: i.name,
+          unit: i.unit,
+          onHand: i.stock,
+          orderQty: i.par - i.stock,
+          unitCost: i.cost
+        }))
+      });
+
+      saveData();
+      renderAll();
+      alert(`Berhasil membuat SR-2026-${nextNum} untuk ${lowItems.length} item di bawah Par Stock.`);
+    }
+
+    function receiveSR(srId) {
+      const sr = srList.find(s => s.id === srId);
+      if (!sr || sr.status === 'RECEIVED') return;
+
+      sr.items.forEach(it => {
+        const inv = inventory.find(i => i.id === it.invId);
+        if (inv) inv.stock += Number(it.orderQty);
+      });
+      sr.status = 'RECEIVED';
+      saveData();
+      renderAll();
+    }
+
+    function previewSR(srId) {
+      const sr = srList.find(s => s.id === srId);
+      if (!sr) return;
+      const total = sr.items.reduce((s, i) => s + (i.orderQty * i.unitCost), 0);
+
+      document.getElementById('printArea').innerHTML = `
+        <div class="sr-doc-head">
+          <div>
+            <strong style="font-size:15px; color:var(--navy-dark);">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</strong><br>
+            <span style="font-size:12px; color:#475569;">Department: Food &amp; Beverage — Banquet Operations</span>
+          </div>
+          <div style="text-align:right;">
+            <strong style="font-size:15px;">STORE REQUISITION</strong><br>
+            <span style="font-size:12px;">No: <strong>${sr.id}</strong> | Date: ${sr.date}</span>
+          </div>
+        </div>
+
+        <p style="font-size:12px; margin-bottom:10px;">
+          <strong>Requested By:</strong> ${sr.requestedBy} &nbsp;|&nbsp;
+          <strong>Status:</strong> ${sr.status}
+        </p>
+
+        <table style="min-width:100%; border:1px solid #cbd5e1;">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Item Description</th>
+              <th>Unit</th>
+              <th>Current On Hand</th>
+              <th>Order Qty</th>
+              <th>Balance After SR</th>
+              <th>Est. Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sr.items.map((it, idx) => `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${it.name}</td>
+                <td>${it.unit}</td>
+                <td>${it.onHand}</td>
+                <td><strong>+${it.orderQty}</strong></td>
+                <td><strong>${Number(it.onHand) + Number(it.orderQty)}</strong></td>
+                <td>${formatIDR(it.orderQty * it.unitCost)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <p style="text-align:right; font-size:13px; margin-top:10px;">
+          <strong>Total Estimated Cost: ${formatIDR(total)}</strong>
+        </p>
+
+        <div class="sign-grid">
+          <div>Prepared By,<div class="sign-line">Banquet Operations</div></div>
+          <div>Approved By,<div class="sign-line">F&amp;B Manager</div></div>
+          <div>Verified &amp; Issued By,<div class="sign-line">Cost Control / Storekeeper</div></div>
+        </div>
+      `;
+
+      document.getElementById('srPreviewModal').classList.add('open');
+    }
+
+    function exportCSV() {
+      const rows = [['Date', 'Event', 'Venue', 'Staff', 'Pax', 'Revenue', 'Cost']];
+      getFilteredEvents().forEach(e => rows.push([e.date, e.name, e.venue, e.staff, e.pax, e.revenue, e.cost]));
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'banquet-control-report.csv';
+      a.click();
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
