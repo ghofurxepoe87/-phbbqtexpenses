@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Banquet Expense & Inventory Control — Platinum Hotel Balikpapan</title>
+
+  <!-- Favicon (Memuat favicon.jpg sesuai aset Platinum + fallback SVG inline) -->
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="shortcut icon" href="favicon.jpg" />
+  <link rel="apple-touch-icon" href="Logo.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230b2545'/%3E%3Cpath d='M18 7L29 18L18 29L7 18L18 7Z' fill='none' stroke='%23c5a059' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%23c5a059'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
   <style>
     :root {
       --navy-dark: #0b2545;
@@ -66,20 +75,22 @@
 
     .header-brand-logo {
       background: #ffffff;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      height: 46px;
+      justify-content: center;
+      height: 48px;
       flex-shrink: 0;
       order: 1;
     }
 
     .header-brand-logo img {
-      height: 32px;
+      height: 36px;
       width: auto;
+      max-width: 170px;
       object-fit: contain;
+      display: block;
     }
 
     .logo-fallback {
@@ -89,17 +100,13 @@
       color: var(--navy-dark);
     }
 
-    .logo-fallback-text {
-      line-height: 1.1;
-    }
-
+    .logo-fallback-text { line-height: 1.1; }
     .logo-fallback-text strong {
       display: block;
       font-size: 13px;
       letter-spacing: 1.5px;
       color: var(--navy-dark);
     }
-
     .logo-fallback-text span {
       display: block;
       font-size: 7px;
@@ -183,7 +190,8 @@
     @media (min-width: 768px) {
       .app-header { padding: 14px 24px; }
       .header-container { flex-wrap: nowrap; gap: 18px; }
-      .header-brand-logo { height: 52px; order: 1; }
+      .header-brand-logo { height: 54px; order: 1; }
+      .header-brand-logo img { height: 40px; }
       .header-title-block {
         width: auto;
         flex: 1;
@@ -196,7 +204,7 @@
       .icon-btn { width: 40px; height: 40px; }
     }
 
-    /* ================= NAVIGATION (DESKTOP TOP / MOBILE BOTTOM) ================= */
+    /* ================= NAVIGATION ================= */
     .nav-bar {
       position: fixed;
       bottom: 0;
@@ -240,7 +248,6 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      position: relative;
     }
 
     @media (min-width: 768px) {
@@ -347,7 +354,7 @@
       min-height: 42px;
       padding: 8px 10px;
       font-family: inherit;
-      font-size: 16px; /* Anti auto-zoom iOS */
+      font-size: 16px;
       font-weight: 500;
       color: var(--text-main);
       background: #ffffff;
@@ -373,7 +380,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: opacity 0.15s;
     }
 
     .btn:active { opacity: 0.85; }
@@ -386,7 +392,7 @@
     .btn-reset { grid-column: 1 / -1; }
     @media (min-width: 768px) { .btn-reset { grid-column: auto; } }
 
-    /* ================= KPI & TABS ================= */
+    /* ================= KPI & CHARTS ================= */
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
@@ -443,7 +449,24 @@
       color: var(--navy-dark);
     }
 
-    /* ================= TABLES & RESPONSIVE CARDS ================= */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .charts-grid { grid-template-columns: 1.5fr 1fr; }
+    }
+
+    .chart-box {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* ================= TABLES ================= */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -486,23 +509,11 @@
     .badge-received { background: var(--success-bg); color: var(--success); }
     .badge-low { background: var(--danger-bg); color: var(--danger); }
 
-    .sr-item-line {
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
+    .sr-item-line { margin-bottom: 6px; line-height: 1.4; }
+    .sr-bal-tag { color: var(--success); font-weight: 700; }
+    .sr-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    .sr-bal-tag {
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .sr-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    /* ================= MODAL ================= */
+    /* ================= MODAL & PRINT ================= */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -557,7 +568,6 @@
       .form-grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
-    /* ================= PRINT DOCUMENT STYLING ================= */
     .sr-doc-paper {
       border: 1px solid #cbd5e1;
       padding: 18px;
@@ -592,12 +602,7 @@
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-      }
+      #printArea { position: fixed; left: 0; top: 0; width: 100%; }
       .no-print { display: none !important; }
     }
   </style>
@@ -608,7 +613,8 @@
   <header class="app-header">
     <div class="header-container">
       <div class="header-brand-logo">
-        <img src="logo-platinum.png" alt="Platinum Hotel" onerror="this.style.display='none'; document.getElementById('svgLogoFallback').style.display='flex';" />
+        <!-- Mencoba memuat Logo.png -> logo.png -> logo-platinum.png sebelum fallback SVG -->
+        <img id="brandLogoImg" src="Logo.png" alt="Platinum Hotel Balikpapan" onerror="handleLogoError(this)" />
         <div id="svgLogoFallback" class="logo-fallback" style="display:none;">
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
             <rect x="4" y="4" width="28" height="28" rx="6" fill="#0b2545"/>
@@ -665,7 +671,7 @@
         <span class="trace-badge">TRACE</span>
         <div>
           <h2 class="filter-title" data-i18n="filterTitle">Transaction Period &amp; Date Range Filter</h2>
-          <p class="filter-desc" id="filterSummaryText">Showing all recorded banquet transactions</p>
+          <p class="filter-desc" id="filterSummaryText">Showing recorded banquet transactions</p>
         </div>
       </div>
 
@@ -739,6 +745,22 @@
         <div class="kpi-card">
           <div class="kpi-label">Supplies &amp; Crew Cost</div>
           <div class="kpi-value" id="kpiCost">Rp 0</div>
+        </div>
+      </div>
+
+      <!-- GRAFIK ANALITIK DASHBOARD -->
+      <div class="charts-grid">
+        <div class="card" style="margin-bottom:0;">
+          <h3 style="margin:0 0 10px 0; font-size:14px;">Banquet Revenue vs Supplies Expense Trend</h3>
+          <div class="chart-box">
+            <canvas id="revCostChart"></canvas>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3 style="margin:0 0 10px 0; font-size:14px;">Revenue Share by Venue</h3>
+          <div class="chart-box">
+            <canvas id="venueShareChart"></canvas>
+          </div>
         </div>
       </div>
 
@@ -987,6 +1009,20 @@
   </div>
 
   <script>
+    // ================= LOGO MULTI-PATH FALLBACK =================
+    const logoCandidates = ['Logo.png', 'logo.png', 'logo-platinum.png', 'LOGO.png'];
+    let logoTryIndex = 0;
+
+    function handleLogoError(img) {
+      logoTryIndex++;
+      if (logoTryIndex < logoCandidates.length) {
+        img.src = logoCandidates[logoTryIndex];
+      } else {
+        img.style.display = 'none';
+        document.getElementById('svgLogoFallback').style.display = 'flex';
+      }
+    }
+
     // ================= INITIAL DATA =================
     const defaultInventory = [
       { id: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Custom Label)', unit: 'Btl', par: 2500, stock: 2000, cost: 2800 },
@@ -1029,6 +1065,9 @@
     let events = JSON.parse(localStorage.getItem('phb_events_v2')) || defaultEvents;
     let srList = JSON.parse(localStorage.getItem('phb_sr_v2')) || defaultSRs;
 
+    let revCostChartInstance = null;
+    let venueShareChartInstance = null;
+
     function saveData() {
       localStorage.setItem('phb_inv_v2', JSON.stringify(inventory));
       localStorage.setItem('phb_events_v2', JSON.stringify(events));
@@ -1045,6 +1084,7 @@
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
       if (btn) btn.classList.add('active');
+      if (tabName === 'dashboard') renderCharts(getFilteredEvents());
     }
 
     function setLang(lang) {
@@ -1099,13 +1139,89 @@
       renderAll();
     }
 
+    // ================= CHARTS RENDERING =================
+    function renderCharts(filtered) {
+      if (typeof Chart === 'undefined') return;
+
+      const sorted = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+      const labels = sorted.map(e => `${e.date.slice(5)} (${e.venue})`);
+      const revData = sorted.map(e => Number(e.revenue) / 1000000);
+      const costData = sorted.map(e => Number(e.cost) / 1000000);
+
+      const ctx1 = document.getElementById('revCostChart');
+      if (ctx1) {
+        if (revCostChartInstance) revCostChartInstance.destroy();
+        revCostChartInstance = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: labels.length ? labels : ['No Data'],
+            datasets: [
+              {
+                label: 'Revenue (Juta IDR)',
+                data: revData.length ? revData : [0],
+                backgroundColor: '#134074',
+                borderRadius: 6
+              },
+              {
+                label: 'Supplies Expense (Juta IDR)',
+                data: costData.length ? costData : [0],
+                backgroundColor: '#c5a059',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } }
+            },
+            scales: {
+              y: { beginAtZero: true, ticks: { font: { family: 'Montserrat', size: 11 } } },
+              x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // Venue Share Doughnut
+      const venueMap = {};
+      filtered.forEach(e => {
+        venueMap[e.venue] = (venueMap[e.venue] || 0) + Number(e.revenue);
+      });
+      const vLabels = Object.keys(venueMap);
+      const vValues = Object.values(venueMap);
+
+      const ctx2 = document.getElementById('venueShareChart');
+      if (ctx2) {
+        if (venueShareChartInstance) venueShareChartInstance.destroy();
+        venueShareChartInstance = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: vLabels.length ? vLabels : ['No Venue Data'],
+            datasets: [{
+              data: vValues.length ? vValues : [1],
+              backgroundColor: ['#0b2545', '#134074', '#c5a059', '#0f766e', '#3b82f6', '#64748b'],
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
     // ================= RENDERING =================
     function renderAll() {
       const filtered = getFilteredEvents();
       document.getElementById('filterSummaryText').textContent =
         `Showing recorded banquet transactions (${filtered.length} events)`;
 
-      // KPIs
       const totalPax = filtered.reduce((s, e) => s + Number(e.pax), 0);
       const totalRev = filtered.reduce((s, e) => s + Number(e.revenue), 0);
       const totalCost = filtered.reduce((s, e) => s + Number(e.cost), 0);
@@ -1115,7 +1231,8 @@
       document.getElementById('kpiRev').textContent = formatIDR(totalRev);
       document.getElementById('kpiCost').textContent = formatIDR(totalCost);
 
-      // Dashboard & Events Table
+      renderCharts(filtered);
+
       const evRows = filtered.map(ev => `
         <tr>
           <td><strong>${ev.date}</strong><br>${ev.name}</td>
@@ -1140,7 +1257,6 @@
         </tr>
       `).join('');
 
-      // Inventory Table
       document.getElementById('inventoryTableBody').innerHTML = inventory.map(item => {
         const isLow = item.stock < item.par;
         return `
@@ -1159,7 +1275,6 @@
         `;
       }).join('');
 
-      // SR Table (Grouped cleanly per SR Document!)
       const pendingCount = srList.filter(s => s.status === 'PENDING').length;
       document.getElementById('srPendingCount').textContent = pendingCount;
 
@@ -1202,7 +1317,6 @@
         `;
       }).join('');
 
-      // Summary Tab
       const invValuation = inventory.reduce((s, i) => s + (i.stock * i.cost), 0);
       document.getElementById('summaryContent').innerHTML = `
         <h3 style="margin-top:0;">Inventory &amp; Cost Overview</h3>
@@ -1239,7 +1353,6 @@
         cost: calcCost
       });
 
-      // Deduct stock
       const invW = inventory.find(i => i.id === 'INV-01');
       const invB = inventory.find(i => i.id === 'INV-03');
       if (invW) invW.stock = Math.max(0, invW.stock - w330);
@@ -1429,6 +1542,7 @@
       a.click();
     }
 
+    window.addEventListener('DOMContentLoaded', renderAll);
     renderAll();
   </script>
 </body>
