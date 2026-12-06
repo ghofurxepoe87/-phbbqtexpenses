@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Banquet Expense & Inventory Control — Platinum Hotel & Convention Hall Balikpapan</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
+  <title>Banquet Expense & Inventory Control — Platinum Hotel & Convention Hall Balikpapan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            display: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
           },
           colors: {
             vhp: {
@@ -39,15 +39,18 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     html, body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F4F7FB;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      background-color: #F1F5F9;
       color: #0F172A;
       min-height: 100dvh;
+      letter-spacing: -0.005em;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    .font-exec {
-      font-family: 'Playfair Display', Georgia, serif;
+    h1, h2, h3, h4, .font-brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
       letter-spacing: -0.015em;
     }
     .tabular-nums {
@@ -63,13 +66,14 @@
     .main-viewport-wrap {
       padding-bottom: calc(5.5rem + var(--safe-bottom));
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       .main-viewport-wrap {
-        padding-bottom: 3rem;
+        padding-bottom: 2.5rem;
       }
     }
     button, a, select, input, textarea {
       touch-action: manipulation;
+      font-family: 'Montserrat', sans-serif;
     }
     @media (max-width: 767px) {
       input[type="text"],
@@ -87,17 +91,6 @@
     .table-scroll-touch {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-    }
-    .elegant-table th {
-      letter-spacing: 0.06em;
-      font-weight: 700;
-      color: #475569;
-      background-color: #F8FAFC;
-      border-bottom: 1px solid #E2E8F0;
-      white-space: nowrap;
-    }
-    .elegant-table td {
-      vertical-align: middle;
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -132,83 +125,99 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#1D63B8] selection:text-white">
+<body class="font-light antialiased selection:bg-[#1D63B8] selection:text-white">
 
   <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed top-4 lg:bottom-5 lg:top-auto right-4 left-4 lg:left-auto z-50 flex flex-col gap-2 lg:max-w-sm pointer-events-none"></div>
+  <div id="toastContainer" class="fixed top-4 md:bottom-5 md:top-auto right-4 left-4 md:left-auto z-50 flex flex-col gap-2 md:max-w-sm pointer-events-none"></div>
 
   <!-- ========================================================= -->
   <!-- VHP CLOUD CORPORATE HEADER & NAVIGATION                   -->
   <!-- ========================================================= -->
-  <header class="vhp-header-bg text-white sticky top-0 z-30 shadow-lg border-b border-white/15">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between py-2.5 lg:py-3 gap-3">
-        <!-- Brand Identity with Official Logo & Fallback -->
-        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 shadow-md border border-amber-200/60 flex items-center justify-center shrink-0 overflow-hidden">
+  <header class="vhp-header-bg text-white sticky top-0 z-30 shadow-md border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[70px] gap-3">
+        <!-- Brand Identity with Logo & Favicon Fallback -->
+        <div class="flex items-center gap-3 min-w-0 shrink-0">
+          <div class="w-11 h-10 sm:w-12 sm:h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-inner shrink-0 overflow-hidden">
             <img
               src="./logo platinum hotel Balikpapan.png"
-              alt="Platinum Hotel Balikpapan Logo"
+              alt="Platinum Hotel & Convention Hall Balikpapan"
               class="w-full h-full object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              onerror="this.onerror=null; this.src='./favicon.png';"
             />
-            <div style="display:none;" class="w-full h-full rounded-xl bg-[#0B3861] text-amber-300 font-exec font-bold text-base items-center justify-center">
-              PH
-            </div>
           </div>
           <div class="min-w-0">
-            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-amber-200/95 leading-tight">
+            <span data-i18n="brandSubtitle" class="text-[9px] sm:text-[10px] font-normal uppercase tracking-[0.16em] text-sky-200 block whitespace-nowrap truncate">
               Platinum Hotel & Convention Hall Balikpapan
-            </div>
-            <h1 class="font-exec text-base sm:text-lg xl:text-xl font-bold text-white leading-snug tracking-tight">
+            </span>
+            <h1 data-i18n="appTitle" class="font-brand-title text-sm sm:text-base xl:text-[17px] font-light text-white tracking-tight whitespace-nowrap truncate">
               Banquet Expense & Inventory Control
             </h1>
           </div>
         </div>
 
-        <!-- Desktop Top Navigation (>= 1024px so title never truncates) -->
-        <nav class="hidden lg:flex items-center gap-1 bg-[#082A49]/70 p-1.5 rounded-2xl border border-white/15 shrink-0">
-          <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="desk-nav-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-white text-[#0F4C81] shadow-xs flex items-center gap-1.5 whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            Dashboard
+        <!-- Desktop Top Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 bg-[#082A49]/60 p-1 rounded-2xl border border-white/10 shrink-0">
+          <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="desk-nav-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-all bg-white text-[#0F4C81] shadow-xs flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span data-i18n="navDashboard">Dashboard</span>
           </button>
 
-          <button onclick="switchTab('events')" id="desk-nav-events" class="desk-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Events
-            <span id="desk-badge-events" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/15 text-white font-bold tabular-nums">0</span>
+          <button onclick="switchTab('events')" id="desk-nav-events" class="desk-nav-btn px-3 py-1.5 rounded-xl text-xs font-light text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span data-i18n="navEvents">Events</span>
+            <span id="desk-badge-events" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/15 text-white font-medium tabular-nums">0</span>
           </button>
 
-          <button onclick="switchTab('inventory')" id="desk-nav-inventory" class="desk-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            Inventory
-            <span id="desk-badge-lowstock" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-extrabold animate-pulse tabular-nums">0</span>
+          <button onclick="switchTab('inventory')" id="desk-nav-inventory" class="desk-nav-btn px-3 py-1.5 rounded-xl text-xs font-light text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <span data-i18n="navInventory">Inventory</span>
+            <span id="desk-badge-lowstock" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-semibold animate-pulse tabular-nums">0</span>
           </button>
 
-          <button onclick="switchTab('sr')" id="desk-nav-sr" class="desk-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            SR & Opname
-            <span id="desk-badge-sr" class="px-1.5 py-0.5 text-[10px] rounded-full bg-sky-400/25 text-sky-100 font-bold tabular-nums">0</span>
+          <button onclick="switchTab('sr')" id="desk-nav-sr" class="desk-nav-btn px-3 py-1.5 rounded-xl text-xs font-light text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span data-i18n="navSR">SR & Opname</span>
+            <span id="desk-badge-sr" class="px-1.5 py-0.5 text-[10px] rounded-full bg-sky-400/25 text-sky-100 font-medium tabular-nums">0</span>
           </button>
 
-          <button onclick="switchTab('summary')" id="desk-nav-summary" class="desk-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Stock Summary
+          <button onclick="switchTab('summary')" id="desk-nav-summary" class="desk-nav-btn px-3 py-1.5 rounded-xl text-xs font-light text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span data-i18n="navSummary">Stock Summary</span>
           </button>
         </nav>
 
-        <!-- Quick Header Utility Actions -->
+        <!-- Quick Header Utility Actions + EN/ID Bilingual Switcher -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="openPrintExecutiveReport()" title="Print Executive Report" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <!-- Language Toggle (EN | ID) -->
+          <div class="flex items-center bg-[#082A49]/75 p-0.5 rounded-xl border border-white/15 text-[11px]" role="group" aria-label="Language Switcher">
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-lg bg-white text-[#0F4C81] font-medium transition whitespace-nowrap">
+              EN
+            </button>
+            <button type="button" onclick="setLanguage('id')" id="lang-btn-id" class="px-2.5 py-1 rounded-lg text-sky-100 hover:text-white font-light transition whitespace-nowrap">
+              ID
+            </button>
+          </div>
+
+          <button onclick="openPrintExecutiveReport()" data-i18n-title="printReportTitle" title="Print Executive Report" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
           </button>
-          <button onclick="exportAllCSV()" title="Export Event CSV" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <button onclick="exportAllCSV()" data-i18n-title="exportCsvTitle" title="Export Event CSV" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           </button>
-          <button onclick="resetDemoData()" title="Reset Demo Data" class="hidden sm:inline-flex items-center px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-500/85 text-xs font-semibold text-sky-100 hover:text-white border border-white/15 transition whitespace-nowrap">
+          <button onclick="resetDemoData()" data-i18n="resetDemo" title="Reset Demo Data" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/80 text-xs font-light text-sky-100 hover:text-white border border-white/15 transition whitespace-nowrap">
             Reset Demo
           </button>
         </div>
+      </div>
+
+      <!-- Tablet / Medium Screen Horizontal Sub-Nav (md to lg) -->
+      <div class="hidden md:flex lg:hidden items-center gap-1 pb-2.5 overflow-x-auto">
+        <button onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-xl text-xs bg-white/15 text-white font-normal whitespace-nowrap" data-i18n="navDashboard">Dashboard</button>
+        <button onclick="switchTab('events')" class="px-3 py-1.5 rounded-xl text-xs text-sky-100 hover:bg-white/10 font-light whitespace-nowrap" data-i18n="navEvents">Events</button>
+        <button onclick="switchTab('inventory')" class="px-3 py-1.5 rounded-xl text-xs text-sky-100 hover:bg-white/10 font-light whitespace-nowrap" data-i18n="navInventory">Inventory</button>
+        <button onclick="switchTab('sr')" class="px-3 py-1.5 rounded-xl text-xs text-sky-100 hover:bg-white/10 font-light whitespace-nowrap" data-i18n="navSR">SR & Opname</button>
+        <button onclick="switchTab('summary')" class="px-3 py-1.5 rounded-xl text-xs text-sky-100 hover:bg-white/10 font-light whitespace-nowrap" data-i18n="navSummary">Stock Summary</button>
       </div>
     </div>
   </header>
@@ -216,24 +225,24 @@
   <!-- ========================================================= -->
   <!-- MAIN CONTENT CONTAINER                                    -->
   <!-- ========================================================= -->
-  <main class="main-viewport-wrap max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+  <main class="main-viewport-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 space-y-6">
 
     <!-- Low Stock Alert Banner -->
-    <div id="criticalStockBanner" class="hidden bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 rounded-2xl p-4 shadow-md border border-amber-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
+    <div id="criticalStockBanner" class="hidden bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 rounded-2xl p-4 shadow-sm border border-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
       <div class="flex items-start sm:items-center gap-3">
         <div class="p-2.5 bg-slate-950/10 rounded-xl shrink-0">
-          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
         </div>
         <div>
-          <h3 class="font-extrabold text-sm sm:text-base text-slate-950">Low Stock Alert (Below Minimum Par Stock)</h3>
-          <p id="criticalStockBannerText" class="text-xs sm:text-sm text-slate-900 font-medium mt-0.5">
+          <h3 data-i18n="lowStockBannerTitle" class="font-medium text-sm sm:text-base text-slate-950">Low Stock Alert (Below Minimum Par Stock)</h3>
+          <p id="criticalStockBannerText" class="text-xs sm:text-sm text-slate-900 font-light mt-0.5">
             Some meeting amenities or guest supplies are below minimum par stock.
           </p>
         </div>
       </div>
-      <button onclick="openSRModal()" class="touch-btn w-full sm:w-auto shrink-0 px-4 py-2.5 bg-[#0F4C81] hover:bg-[#0B3861] text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        Create Store Requisition
+      <button onclick="openSRModal()" class="touch-btn w-full sm:w-auto shrink-0 px-4 py-2.5 bg-[#0F4C81] hover:bg-[#0B3861] text-white font-normal text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+        <span data-i18n="createSRBtn">Create Store Requisition</span>
       </button>
     </div>
 
@@ -241,99 +250,99 @@
     <!-- TAB 1: EXECUTIVE BANQUET DASHBOARD                        -->
     <!-- ========================================================= -->
     <section id="tab-dashboard" class="tab-section space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="font-exec text-2xl sm:text-[26px] font-bold text-slate-900">Executive Banquet Dashboard</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Real-time integration across Banquet Revenue, Guest Supplies & Crew Cost, Venues, Inventory, and Store Requisitions</p>
+          <h2 data-i18n="dashTitle" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Executive Banquet Dashboard</h2>
+          <p data-i18n="dashSubtitle" class="text-xs sm:text-sm text-slate-600 font-light">Real-time integration across Banquet Revenue, Guest Supplies & Crew Cost, Venues, Inventory, and Store Requisitions</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <select id="dashPeriodFilter" onchange="renderDashboard()" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          <select id="dashPeriodFilter" onchange="renderDashboard()" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-normal text-slate-700 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
             <option value="ALL">All Periods</option>
           </select>
-          <button onclick="switchTab('events'); openEventModal();" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2">
-            <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            New Banquet Event
+          <button onclick="switchTab('events'); openEventModal();" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-sm font-normal rounded-xl shadow-xs transition flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+            <span data-i18n="newBanquetEvent">New Banquet Event</span>
           </button>
         </div>
       </div>
 
       <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">Banquet Revenue</span>
+            <span data-i18n="kpiRevenue" class="text-[11px] font-normal uppercase tracking-wider text-slate-500">Banquet Revenue</span>
             <span class="p-2 rounded-xl bg-blue-50 text-[#0F4C81]">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </span>
           </div>
-          <div id="kpiRevenue" class="text-xl font-extrabold text-slate-900 tabular-nums truncate">IDR 0</div>
-          <div id="kpiPaxTotal" class="text-xs text-slate-500 mt-1.5 tabular-nums">0 Total Pax served</div>
+          <div id="kpiRevenue" class="text-xl font-medium text-slate-900 truncate tabular-nums">IDR 0</div>
+          <div id="kpiPaxTotal" class="text-xs text-slate-500 font-light mt-1 tabular-nums">0 Total Pax served</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">Supplies & Crew Cost</span>
+            <span data-i18n="kpiExpense" class="text-[11px] font-normal uppercase tracking-wider text-slate-500">Supplies & Crew Cost</span>
             <span class="p-2 rounded-xl bg-sky-50 text-[#0284C7]">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
             </span>
           </div>
-          <div id="kpiExpense" class="text-xl font-extrabold text-slate-900 tabular-nums truncate">IDR 0</div>
-          <div id="kpiAvgCostPax" class="text-xs text-slate-500 mt-1.5 tabular-nums">Avg IDR 0 / Pax</div>
+          <div id="kpiExpense" class="text-xl font-medium text-slate-900 truncate tabular-nums">IDR 0</div>
+          <div id="kpiAvgCostPax" class="text-xs text-slate-500 font-light mt-1 tabular-nums">Avg IDR 0 / Pax</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">Expense Ratio</span>
+            <span data-i18n="kpiRatio" class="text-[11px] font-normal uppercase tracking-wider text-slate-500">Expense Ratio</span>
             <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
             </span>
           </div>
           <div class="flex items-baseline gap-2">
-            <span id="kpiCostRatio" class="text-xl font-extrabold text-slate-900 tabular-nums">0.00%</span>
-            <span id="kpiRatioBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700">Ideal</span>
+            <span id="kpiCostRatio" class="text-xl font-medium text-slate-900 tabular-nums">0.00%</span>
+            <span id="kpiRatioBadge" class="px-2 py-0.5 text-[11px] font-normal rounded-full bg-emerald-100 text-emerald-700">Ideal</span>
           </div>
-          <div class="text-xs text-slate-500 mt-1.5">USALI Benchmark: 3.0% – 6.0%</div>
+          <div data-i18n="kpiRatioBench" class="text-xs text-slate-500 font-light mt-1">USALI Benchmark: 3.0% – 6.0%</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">Total Banquet Events</span>
+            <span data-i18n="kpiEvents" class="text-[11px] font-normal uppercase tracking-wider text-slate-500">Total Banquet Events</span>
             <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             </span>
           </div>
-          <div id="kpiEventCount" class="text-xl font-extrabold text-slate-900 tabular-nums">0 Events</div>
-          <div id="kpiTopVenue" class="text-xs text-slate-500 mt-1.5 truncate">Top Venue: -</div>
+          <div id="kpiEventCount" class="text-xl font-medium text-slate-900 tabular-nums">0 Events</div>
+          <div id="kpiTopVenue" class="text-xs text-slate-500 font-light mt-1 truncate">Top Venue: -</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">Warehouse Inventory</span>
+            <span data-i18n="kpiInventory" class="text-[11px] font-normal uppercase tracking-wider text-slate-500">Inventory & SR</span>
             <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             </span>
           </div>
-          <div id="kpiStockValue" class="text-xl font-extrabold text-slate-900 tabular-nums truncate">IDR 0</div>
-          <div id="kpiLowStockText" class="text-xs font-semibold text-amber-600 mt-1.5">0 items need SR</div>
+          <div id="kpiStockValue" class="text-xl font-medium text-slate-900 truncate tabular-nums">IDR 0</div>
+          <div id="kpiLowStockText" class="text-xs font-normal text-amber-600 mt-1">0 items need SR</div>
         </div>
       </div>
 
       <!-- Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
           <div class="mb-4">
-            <h3 class="font-bold text-slate-900 text-base">Revenue & Expense Performance by Venue</h3>
-            <p class="text-xs text-slate-500">Package revenue vs. meeting amenities & crew expense across hotel venues</p>
+            <h3 data-i18n="venueChartTitle" class="font-normal text-slate-900 text-base">Revenue & Expense Performance by Venue</h3>
+            <p data-i18n="venueChartSub" class="text-xs text-slate-500 font-light">Package revenue vs. meeting amenities & crew expense across venues</p>
           </div>
           <div class="h-64 w-full">
             <canvas id="venueChart"></canvas>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
           <div class="mb-4">
-            <h3 class="font-bold text-slate-900 text-base">Supplies Expense by Category</h3>
-            <p class="text-xs text-slate-500">Cost distribution across banquet & meeting categories</p>
+            <h3 data-i18n="catChartTitle" class="font-normal text-slate-900 text-base">Supplies Expense by Category</h3>
+            <p data-i18n="catChartSub" class="text-xs text-slate-500 font-light">Cost distribution across banquet & meeting categories</p>
           </div>
           <div class="h-64 w-full flex items-center justify-center">
             <canvas id="categoryChart"></canvas>
@@ -343,37 +352,37 @@
 
       <!-- Ledger & Top Consumed Items -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
           <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-slate-900 text-base">Recent Banquet Event & Cost Ledger</h3>
-              <p class="text-xs text-slate-500">Automatically deducts stock from Master Inventory when saved</p>
+              <h3 data-i18n="ledgerTitle" class="font-normal text-slate-900 text-base">Recent Banquet Event & Cost Ledger</h3>
+              <p data-i18n="ledgerSub" class="text-xs text-slate-500 font-light">Automatically deducts stock from Master Inventory when saved</p>
             </div>
-            <input type="text" id="dashSearchInput" onkeyup="renderDashboard()" placeholder="Search company, venue, or PIC..." class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8] w-full sm:w-64">
+            <input type="text" id="dashSearchInput" onkeyup="renderDashboard()" data-i18n-placeholder="dashSearchPlaceholder" placeholder="Search company, venue, or PIC..." class="px-3.5 py-2 text-sm font-light border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8] w-full sm:w-64">
           </div>
           <div class="table-scroll-touch">
-            <table class="elegant-table w-full text-left border-collapse min-w-[680px]">
+            <table class="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr class="text-[11px] uppercase">
-                  <th class="py-3.5 px-5">Client & Event</th>
-                  <th class="py-3.5 px-4">Venue & PIC</th>
-                  <th class="py-3.5 px-4 text-right">Revenue</th>
-                  <th class="py-3.5 px-4 text-right">Total Cost</th>
-                  <th class="py-3.5 px-5 text-center">Ratio</th>
+                <tr class="bg-slate-50 text-[11px] font-normal uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                  <th class="py-3 px-4" data-i18n="colDateEvent">Date & Event</th>
+                  <th class="py-3 px-4" data-i18n="colVenuePic">Venue & PIC</th>
+                  <th class="py-3 px-4 text-right" data-i18n="colRevenue">Revenue</th>
+                  <th class="py-3 px-4 text-right" data-i18n="colTotalCost">Total Cost</th>
+                  <th class="py-3 px-4 text-center" data-i18n="colRatio">Ratio</th>
                 </tr>
               </thead>
-              <tbody id="dashLedgerBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              <tbody id="dashLedgerBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
             </table>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <h3 class="font-bold text-slate-900 text-base">Top Consumed Meeting Amenities</h3>
-            <p class="text-xs text-slate-500 mb-4">Highest cost-driving supplies across events</p>
-            <div id="topConsumedList" class="space-y-4"></div>
+            <h3 data-i18n="topConsumedTitle" class="font-normal text-slate-900 text-base">Top Consumed Meeting Amenities</h3>
+            <p data-i18n="topConsumedSub" class="text-xs text-slate-500 font-light mb-4">Highest cost-driving supplies across events</p>
+            <div id="topConsumedList" class="space-y-3.5"></div>
           </div>
-          <button onclick="switchTab('inventory')" class="touch-btn mt-6 w-full py-2.5 px-4 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-bold text-xs rounded-xl transition">
+          <button onclick="switchTab('inventory')" data-i18n="openFullInventory" class="touch-btn mt-5 w-full py-2.5 px-4 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-normal text-xs rounded-xl transition">
             Open Full 100+ Master Inventory →
           </button>
         </div>
@@ -384,32 +393,30 @@
     <!-- TAB 2: BANQUET EVENTS & SUPPLIES CALCULATOR               -->
     <!-- ========================================================= -->
     <section id="tab-events" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-exec text-2xl sm:text-[26px] font-bold text-slate-900">Banquet Events & Amenities Allocation</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Manage company events, packages, venues, staff in charge, and automatic inventory stock deduction</p>
+          <h2 data-i18n="eventsTitle" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Banquet Events & Amenities Allocation</h2>
+          <p data-i18n="eventsSubtitle" class="text-xs sm:text-sm text-slate-600 font-light">Manage company events, packages, venues, staff in charge, and automatic inventory stock deduction</p>
         </div>
-        <button onclick="openEventModal()" class="touch-btn px-5 py-3 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
-          <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          Add Banquet Event
+        <button onclick="openEventModal()" class="touch-btn px-5 py-3 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-normal text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2 whitespace-nowrap">
+          <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+          <span data-i18n="addBanquetEvent">Add Banquet Event</span>
         </button>
       </div>
 
       <!-- Filters -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row gap-3">
-        <input type="text" id="eventSearch" onkeyup="renderEventsTable()" placeholder="Search event name, company, or Staff in Charge..." class="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-        <select id="eventVenueFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]"></select>
-        <select id="eventPackageFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">All Packages</option>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col md:flex-row gap-3">
+        <input type="text" id="eventSearch" onkeyup="renderEventsTable()" data-i18n-placeholder="eventSearchPlaceholder" placeholder="Search event name, company, or Staff in Charge..." class="flex-1 px-4 py-2.5 text-sm font-light border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+        <select id="eventVenueFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm font-light border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]"></select>
+        <select id="eventPackageFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm font-light border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          <option value="ALL" data-i18n="allPackages">All Packages</option>
           <option value="Half Day Meeting">Half Day Meeting</option>
           <option value="Full Day Meeting">Full Day Meeting</option>
-          <option value="Full Board Meeting">Full Board Meeting</option>
-          <option value="Full Board Residential">Full Board Residential</option>
-          <option value="Coffee Break Package">Coffee Break Package</option>
-          <option value="Gala Dinner / Banquet">Gala Dinner / Banquet</option>
+          <option value="Full Board / Residential">Full Board / Residential</option>
+          <option value="Coffee Break Only">Coffee Break Only</option>
+          <option value="Gala Dinner / Corporate Dinner">Gala Dinner / Corporate Dinner</option>
           <option value="Wedding Reception">Wedding Reception</option>
-          <option value="Corporate Social / Gathering">Corporate Social / Gathering</option>
-          <option value="Meal Box / Outside Catering">Meal Box / Outside Catering</option>
+          <option value="Social / Birthday / Gathering">Social / Birthday / Gathering</option>
           <option value="Custom Package">Custom Package</option>
         </select>
       </div>
@@ -418,23 +425,23 @@
       <div id="eventsMobileCards" class="grid grid-cols-1 gap-3.5 md:hidden"></div>
 
       <!-- Desktop Table (>= 768px) -->
-      <div class="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <div class="table-scroll-touch">
-          <table class="elegant-table w-full text-left border-collapse min-w-[1040px]">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="text-[11px] uppercase">
-                <th class="py-3.5 px-5">Date & Event</th>
-                <th class="py-3.5 px-4">Company / Client</th>
-                <th class="py-3.5 px-4">Package & Pax</th>
-                <th class="py-3.5 px-4">Venue & Staff PIC</th>
-                <th class="py-3.5 px-4 text-right">Revenue</th>
-                <th class="py-3.5 px-4 text-right">Total Cost</th>
-                <th class="py-3.5 px-4 text-center">Setup Audit</th>
-                <th class="py-3.5 px-4 text-center">Cost %</th>
-                <th class="py-3.5 px-5 text-center">Actions</th>
+              <tr class="bg-slate-50 text-[11px] font-normal uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3.5 px-4" data-i18n="colDateEvent">Date & Event</th>
+                <th class="py-3.5 px-4" data-i18n="colCompany">Company / Client</th>
+                <th class="py-3.5 px-4" data-i18n="colPkgPax">Package & Pax</th>
+                <th class="py-3.5 px-4" data-i18n="colVenuePic">Venue & Staff PIC</th>
+                <th class="py-3.5 px-4 text-right" data-i18n="colRevenue">Revenue</th>
+                <th class="py-3.5 px-4 text-right" data-i18n="colSuppliesCrewCost">Supplies & Crew Cost</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colSetupRatio">Setup Ratio</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colCostPct">Cost %</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colActions">Actions</th>
               </tr>
             </thead>
-            <tbody id="eventsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="eventsTableBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
           </table>
         </div>
       </div>
@@ -444,42 +451,42 @@
     <!-- TAB 3: MASTER INVENTORY (100 MEETING AMENITIES + CUSTOM)  -->
     <!-- ========================================================= -->
     <section id="tab-inventory" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-exec text-2xl sm:text-[26px] font-bold text-slate-900">Master Inventory — Meeting Amenities & Supplies</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">100 standard hotel banquet & meeting amenity items plus custom items, par levels, and SR stock additions</p>
+          <h2 data-i18n="invTitle" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Master Inventory — Meeting Amenities & Supplies</h2>
+          <p data-i18n="invSubtitle" class="text-xs sm:text-sm text-slate-600 font-light">100 standard hotel banquet & meeting amenity items plus custom items, par levels, and SR stock additions</p>
         </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <button onclick="openSRModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            Create / Low Stock SR
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="openSRModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-normal text-sm rounded-xl shadow-2xs transition flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span data-i18n="lowStockSRBtn">Create / Low Stock SR</span>
           </button>
-          <button onclick="openInventoryModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            + Add Custom Item
+          <button onclick="openInventoryModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-normal text-sm rounded-xl shadow-2xs transition flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+            <span data-i18n="addCustomItemBtn">+ Add Custom Item</span>
           </button>
         </div>
       </div>
 
       <!-- Search & Filters -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row gap-3">
-        <input type="text" id="invSearch" onkeyup="renderInventoryTable()" placeholder="Search SKU or amenity name..." class="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-        <select id="invCategoryFilter" onchange="renderInventoryTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">All Categories (100+ Items)</option>
-          <option value="Mineral Water">Mineral Water</option>
-          <option value="Stationery">Stationery</option>
-          <option value="Mints & Confectionery">Mints & Confectionery</option>
-          <option value="Table Linen & Napkins">Table Linen & Napkins</option>
-          <option value="Buffet & Chafing Supplies">Buffet & Chafing Supplies</option>
-          <option value="AV & Stage Accessories">AV & Stage Accessories</option>
-          <option value="Hygiene & Sanitation">Hygiene & Sanitation</option>
-          <option value="VIP & Ceremonial Amenities">VIP & Ceremonial Amenities</option>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row gap-3">
+        <input type="text" id="invSearch" onkeyup="renderInventoryTable()" data-i18n-placeholder="invSearchPlaceholder" placeholder="Search SKU or amenity name..." class="flex-1 px-4 py-2.5 text-sm font-light border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+        <select id="invCategoryFilter" onchange="renderInventoryTable()" class="px-4 py-2.5 text-sm font-light border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          <option value="ALL" data-i18n="allCategories100">All Categories (100+ Items)</option>
+          <option value="Beverages & Condiments">Beverages & Condiments</option>
+          <option value="Writing & Stationery">Writing & Stationery</option>
+          <option value="Tissue & Table Napkins">Tissue & Table Napkins</option>
+          <option value="Tableware & Glassware">Tableware & Glassware</option>
+          <option value="AV & Presentation">AV & Presentation</option>
+          <option value="Hygiene & Sanitizer">Hygiene & Sanitizer</option>
+          <option value="Signage & VIP">Signage & VIP</option>
+          <option value="Room Setup & Hardware">Room Setup & Hardware</option>
           <option value="Custom Amenities">Custom Amenities</option>
         </select>
-        <select id="invStatusFilter" onchange="renderInventoryTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">All Stock Status</option>
-          <option value="LOW">Low Stock (&lt; Min Par)</option>
-          <option value="SAFE">Healthy Stock</option>
+        <select id="invStatusFilter" onchange="renderInventoryTable()" class="px-4 py-2.5 text-sm font-light border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          <option value="ALL" data-i18n="allStockStatus">All Stock Status</option>
+          <option value="LOW" data-i18n="lowStockOption">Low Stock (&lt; Min Par)</option>
+          <option value="SAFE" data-i18n="healthyStockOption">Healthy Stock</option>
         </select>
       </div>
 
@@ -487,22 +494,22 @@
       <div id="inventoryMobileCards" class="grid grid-cols-1 gap-3 md:hidden"></div>
 
       <!-- Desktop Master Inventory Table (>= 768px) -->
-      <div class="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <div class="table-scroll-touch">
-          <table class="elegant-table w-full text-left border-collapse min-w-[980px]">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="text-[11px] uppercase">
-                <th class="py-3.5 px-5">SKU & Item Name</th>
-                <th class="py-3.5 px-4">Category</th>
-                <th class="py-3.5 px-4 text-right">Unit Cost</th>
-                <th class="py-3.5 px-4 text-center">Current Stock</th>
-                <th class="py-3.5 px-4 text-center">Min Par</th>
-                <th class="py-3.5 px-4 text-right">Stock Value</th>
-                <th class="py-3.5 px-4 text-center">Status</th>
-                <th class="py-3.5 px-5 text-center">Actions</th>
+              <tr class="bg-slate-50 text-[11px] font-normal uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3.5 px-4" data-i18n="colSkuItem">SKU & Item Name</th>
+                <th class="py-3.5 px-4" data-i18n="colCategory">Category</th>
+                <th class="py-3.5 px-4 text-right" data-i18n="colUnitCost">Unit Cost</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colCurrentStock">Current Stock</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colMinPar">Min Par</th>
+                <th class="py-3.5 px-4 text-right" data-i18n="colStockValue">Stock Value</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colStatus">Status</th>
+                <th class="py-3.5 px-4 text-center" data-i18n="colActions">Actions</th>
               </tr>
             </thead>
-            <tbody id="inventoryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="inventoryTableBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
           </table>
         </div>
       </div>
@@ -512,27 +519,27 @@
     <!-- TAB 4: STORE REQUISITION (SR) & STOCK OPNAME              -->
     <!-- ========================================================= -->
     <section id="tab-sr" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-exec text-2xl sm:text-[26px] font-bold text-slate-900">Store Requisition (SR) & Stock Opname</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Submit Store Requisitions, receive goods from General Store into Master Inventory, and sync physical Opname</p>
+          <h2 data-i18n="srTitle" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Store Requisition (SR) & Stock Opname</h2>
+          <p data-i18n="srSubtitle" class="text-xs sm:text-sm text-slate-600 font-light">Submit Store Requisitions, verify & receive goods from General Store into Master Inventory, and sync physical Opname</p>
         </div>
-        <button onclick="openSRModal(true)" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2 shrink-0">
-          <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          + New Store Requisition (SR)
+        <button onclick="openSRModal(true)" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-normal text-sm rounded-xl shadow-2xs transition flex items-center justify-center gap-2 whitespace-nowrap">
+          <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+          <span data-i18n="newSRBtn">+ New Store Requisition (SR)</span>
         </button>
       </div>
 
       <!-- Flow Info Banner -->
-      <div class="bg-[#EFF6FF] border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="bg-[#EFF6FF] border border-blue-200/90 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-start gap-3">
           <div class="p-2 bg-[#0F4C81] text-white rounded-xl shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
           <div>
-            <h4 class="text-xs sm:text-sm font-extrabold text-[#0F4C81]">Standard Banquet SR Receiving Workflow</h4>
-            <p class="text-xs text-slate-700 mt-0.5">
-              1. Generate SR (status: <span class="font-bold text-amber-700">PENDING / SUBMITTED</span>) → 2. When General Store delivers items, Banquet PIC clicks <span class="font-bold text-emerald-700">"Receive Stock (+Add)"</span> to verify actual received quantities → 3. Master Inventory & Warehouse Stock Summary update automatically.
+            <h4 data-i18n="srWorkflowTitle" class="text-xs sm:text-sm font-medium text-[#0F4C81]">Standard Banquet SR Receiving Workflow</h4>
+            <p id="srWorkflowDesc" class="text-xs text-slate-700 font-light mt-0.5">
+              1. Generate SR (status: PENDING / SUBMITTED) → 2. When General Store delivers items, Banquet PIC clicks "Receive SR & Add to Stock" to verify actual received quantities → 3. Master Inventory & Warehouse Stock Summary update automatically.
             </p>
           </div>
         </div>
@@ -540,48 +547,48 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- SR List -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
           <div class="p-5 border-b border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base">Store Requisition (SR) Register</h3>
-            <p class="text-xs text-slate-500">Verify incoming deliveries from General Store to increment Banquet Warehouse stock</p>
+            <h3 data-i18n="srRegisterTitle" class="font-normal text-slate-900 text-base">Store Requisition (SR) Register</h3>
+            <p data-i18n="srRegisterSub" class="text-xs text-slate-500 font-light">Verify incoming deliveries from General Store to increment Banquet Warehouse stock</p>
           </div>
           <div class="table-scroll-touch flex-1">
-            <table class="elegant-table w-full text-left border-collapse min-w-[640px]">
+            <table class="w-full text-left border-collapse min-w-[600px]">
               <thead>
-                <tr class="text-[11px] uppercase">
-                  <th class="py-3 px-4">SR Number & Date</th>
-                  <th class="py-3 px-4">Requested / Received Items</th>
-                  <th class="py-3 px-4 text-right">Est. Cost</th>
-                  <th class="py-3 px-4 text-center">Status</th>
-                  <th class="py-3 px-4 text-center">Actions</th>
+                <tr class="bg-slate-50 text-[11px] font-normal uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                  <th class="py-3 px-4" data-i18n="colSrNoDate">SR Number & Date</th>
+                  <th class="py-3 px-4" data-i18n="colSrItems">Requested / Received Items</th>
+                  <th class="py-3 px-4 text-right" data-i18n="colEstCost">Est. Cost</th>
+                  <th class="py-3 px-4 text-center" data-i18n="colStatus">Status</th>
+                  <th class="py-3 px-4 text-center" data-i18n="colActions">Actions</th>
                 </tr>
               </thead>
-              <tbody id="srTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              <tbody id="srTableBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
             </table>
           </div>
         </div>
 
         <!-- Stock Opname -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col justify-between">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h3 class="font-bold text-slate-900 text-base">Physical Stock Opname</h3>
-                <p class="text-xs text-slate-500">Enter physical counts. Any item below Par Stock triggers an SR pop-up.</p>
+                <h3 data-i18n="opnameTitle" class="font-normal text-slate-900 text-base">Physical Stock Opname</h3>
+                <p data-i18n="opnameSub" class="text-xs text-slate-500 font-light">Enter physical counts. Any item below Par Stock triggers an SR pop-up.</p>
               </div>
-              <span class="px-2.5 py-1 bg-[#EFF6FF] text-[#0F4C81] font-bold text-xs rounded-lg">Live Sync</span>
+              <span data-i18n="liveSyncBadge" class="px-2.5 py-1 bg-[#EFF6FF] text-[#0F4C81] font-normal text-xs rounded-lg">Live Sync</span>
             </div>
 
-            <input type="text" id="opnameFilterInput" onkeyup="renderOpnameList()" placeholder="Filter item in Stock Opname..." class="w-full mb-3 px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            <input type="text" id="opnameFilterInput" onkeyup="renderOpnameList()" data-i18n-placeholder="opnameFilterPlaceholder" placeholder="Filter item in Stock Opname..." class="w-full mb-3 px-3.5 py-2 text-xs sm:text-sm font-light border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
 
             <div class="max-h-[420px] overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100" id="opnameListContainer"></div>
           </div>
 
           <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-xs text-slate-500">
-              Variances: <span id="opnameVarianceSummary" class="font-bold text-slate-800">0 items changed</span>
+            <div class="text-xs text-slate-500 font-light">
+              <span data-i18n="variancesLabel">Variances:</span> <span id="opnameVarianceSummary" class="font-medium text-slate-800">0 item(s) changed</span>
             </div>
-            <button onclick="saveStockOpname()" class="touch-btn w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition">
+            <button onclick="saveStockOpname()" data-i18n="saveSyncOpname" class="touch-btn w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-normal text-xs sm:text-sm rounded-xl shadow transition">
               Save & Sync Opname
             </button>
           </div>
@@ -593,139 +600,140 @@
     <!-- TAB 5: COMPREHENSIVE WAREHOUSE STOCK SUMMARY & AUDIT TRAIL -->
     <!-- ========================================================= -->
     <section id="tab-summary" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-exec text-2xl sm:text-[26px] font-bold text-slate-900">Warehouse Stock Summary & Movement Ledger</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Complete post-event warehouse balance, SR inflows, event deductions, category valuation, and audit trail</p>
+          <h2 data-i18n="sumTitle" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Warehouse Stock Summary & Movement Ledger</h2>
+          <p data-i18n="sumSubtitle" class="text-xs sm:text-sm text-slate-600 font-light">Complete post-event warehouse balance, SR inflows, event deductions, category valuation, and audit trail</p>
         </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <button onclick="exportStockSummaryCSV()" class="touch-btn px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            Export Stock Summary CSV
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="exportStockSummaryCSV()" class="touch-btn px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-normal text-sm rounded-xl shadow-2xs transition flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span data-i18n="exportSummaryCsv">Export Stock Summary CSV</span>
           </button>
         </div>
       </div>
 
       <!-- Summary Top KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">Total Inventory Valuation</div>
-          <div id="sumKpiValuation" class="text-xl font-extrabold text-[#0F4C81] tabular-nums">IDR 0</div>
-          <div id="sumKpiTotalUnits" class="text-xs text-slate-500 mt-1 tabular-nums">0 total units in warehouse</div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+          <div data-i18n="sumKpiValTitle" class="text-[11px] font-normal uppercase tracking-wider text-slate-500 mb-2">Total Inventory Valuation</div>
+          <div id="sumKpiValuation" class="text-xl font-medium text-[#0F4C81] tabular-nums">IDR 0</div>
+          <div id="sumKpiTotalUnits" class="text-xs text-slate-500 font-light mt-1 tabular-nums">0 total units remaining</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">Total Restocked via SR (+)</div>
-          <div id="sumKpiReceivedVal" class="text-xl font-extrabold text-emerald-600 tabular-nums">IDR 0</div>
-          <div id="sumKpiReceivedUnits" class="text-xs text-slate-500 mt-1 tabular-nums">0 units stocked from SR</div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+          <div data-i18n="sumKpiInTitle" class="text-[11px] font-normal uppercase tracking-wider text-slate-500 mb-2">Total Received via SR (+)</div>
+          <div id="sumKpiReceivedVal" class="text-xl font-medium text-emerald-600 tabular-nums">IDR 0</div>
+          <div id="sumKpiReceivedUnits" class="text-xs text-slate-500 font-light mt-1 tabular-nums">0 units received via SR</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">Total Used in Events (-)</div>
-          <div id="sumKpiConsumedVal" class="text-xl font-extrabold text-sky-700 tabular-nums">IDR 0</div>
-          <div id="sumKpiConsumedUnits" class="text-xs text-slate-500 mt-1 tabular-nums">0 units issued to events</div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+          <div data-i18n="sumKpiOutTitle" class="text-[11px] font-normal uppercase tracking-wider text-slate-500 mb-2">Total Consumed in Events (-)</div>
+          <div id="sumKpiConsumedVal" class="text-xl font-medium text-sky-700 tabular-nums">IDR 0</div>
+          <div id="sumKpiConsumedUnits" class="text-xs text-slate-500 font-light mt-1 tabular-nums">0 units used in events</div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">Warehouse Stock Health</div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+          <div data-i18n="sumKpiHealthTitle" class="text-[11px] font-normal uppercase tracking-wider text-slate-500 mb-2">Warehouse Stock Health</div>
           <div class="flex items-center gap-2">
-            <span id="sumKpiHealthyCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 tabular-nums">0 Healthy</span>
-            <span id="sumKpiLowCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 tabular-nums">0 Below Par</span>
+            <span id="sumKpiHealthyCount" class="px-2.5 py-0.5 rounded-full text-xs font-normal bg-emerald-100 text-emerald-700">0 Healthy</span>
+            <span id="sumKpiLowCount" class="px-2.5 py-0.5 rounded-full text-xs font-normal bg-amber-100 text-amber-800">0 Below Par</span>
           </div>
-          <div id="sumKpiOutCount" class="text-xs text-rose-600 font-semibold mt-1.5 tabular-nums">0 items out of stock (0 qty)</div>
+          <div id="sumKpiOutCount" class="text-xs text-rose-600 font-normal mt-1.5">0 item(s) out of stock (0 qty)</div>
         </div>
       </div>
 
       <!-- Category-Level Stock Summary -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <div class="p-5 border-b border-slate-100">
-          <h3 class="font-bold text-slate-900 text-base">Category-Level Warehouse Summary</h3>
-          <p class="text-xs text-slate-500">Aggregated inflows (SR), outflows (Banquet Events), current remaining balance, and valuation per category</p>
+          <h3 data-i18n="catSummaryTitle" class="font-normal text-slate-900 text-base">Category-Level Warehouse Summary</h3>
+          <p data-i18n="catSummarySub" class="text-xs text-slate-500 font-light">Aggregated inflows (SR), outflows (Banquet Events), current remaining balance, and valuation per category</p>
         </div>
         <div class="table-scroll-touch">
-          <table class="elegant-table w-full text-left border-collapse min-w-[720px]">
+          <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="text-[11px] uppercase">
-                <th class="py-3.5 px-5">Amenity Category</th>
-                <th class="py-3.5 px-4 text-center">SKU Count</th>
-                <th class="py-3.5 px-4 text-right text-emerald-700">(+) Restocked (SR)</th>
-                <th class="py-3.5 px-4 text-right text-sky-700">(-) Used (Events)</th>
-                <th class="py-3.5 px-4 text-right">Remaining On Hand</th>
-                <th class="py-3.5 px-5 text-right">Total Valuation</th>
+              <tr class="bg-slate-50 text-[11px] font-normal uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3 px-4" data-i18n="colAmenityCat">Amenity Category</th>
+                <th class="py-3 px-4 text-center" data-i18n="colSkuCount">SKU Count</th>
+                <th class="py-3 px-4 text-right text-emerald-700" data-i18n="colTotalInSr">(+) Total In (SR)</th>
+                <th class="py-3 px-4 text-right text-sky-700" data-i18n="colTotalOutEv">(-) Total Out (Events)</th>
+                <th class="py-3 px-4 text-right" data-i18n="colCurrentBal">Current Balance</th>
+                <th class="py-3 px-4 text-right" data-i18n="colRemVal">Remaining Stock Value</th>
               </tr>
             </thead>
-            <tbody id="categorySummaryBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="categorySummaryBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Itemized Warehouse Balance & Movement Table -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h3 class="font-bold text-slate-900 text-base">Itemized Warehouse Stock Balance & Movement</h3>
-            <p class="text-xs text-slate-500">Opening Stock + Restocked via SR − Used by Events = Remaining Stock on Hand</p>
+            <h3 data-i18n="itemizedSummaryTitle" class="font-normal text-slate-900 text-base">Itemized Warehouse Stock Balance & Movement</h3>
+            <p data-i18n="itemizedSummarySub" class="text-xs text-slate-500 font-light">Opening Stock + Received via SR − Used in Events = Current Remaining Warehouse Stock</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="sumSearchInput" onkeyup="renderStockSummary()" placeholder="Search SKU or item name..." class="px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-            <select id="sumCategoryFilter" onchange="renderStockSummary()" class="px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-              <option value="ALL">All Categories</option>
-              <option value="Mineral Water">Mineral Water</option>
-              <option value="Stationery">Stationery</option>
-              <option value="Mints & Confectionery">Mints & Confectionery</option>
-              <option value="Table Linen & Napkins">Table Linen & Napkins</option>
-              <option value="Buffet & Chafing Supplies">Buffet & Chafing Supplies</option>
-              <option value="AV & Stage Accessories">AV & Stage Accessories</option>
-              <option value="Hygiene & Sanitation">Hygiene & Sanitation</option>
-              <option value="VIP & Ceremonial Amenities">VIP & Ceremonial Amenities</option>
+            <input type="text" id="sumSearchInput" onkeyup="renderStockSummary()" data-i18n-placeholder="sumSearchPlaceholder" placeholder="Search SKU or item name..." class="px-3.5 py-2 text-xs sm:text-sm font-light border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            <select id="sumCategoryFilter" onchange="renderStockSummary()" class="px-3.5 py-2 text-xs sm:text-sm font-light border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+              <option value="ALL" data-i18n="allCategories">All Categories</option>
+              <option value="Beverages & Condiments">Beverages & Condiments</option>
+              <option value="Writing & Stationery">Writing & Stationery</option>
+              <option value="Tissue & Table Napkins">Tissue & Table Napkins</option>
+              <option value="Tableware & Glassware">Tableware & Glassware</option>
+              <option value="AV & Presentation">AV & Presentation</option>
+              <option value="Hygiene & Sanitizer">Hygiene & Sanitizer</option>
+              <option value="Signage & VIP">Signage & VIP</option>
+              <option value="Room Setup & Hardware">Room Setup & Hardware</option>
               <option value="Custom Amenities">Custom Amenities</option>
             </select>
-            <select id="sumStatusFilter" onchange="renderStockSummary()" class="px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-              <option value="ALL">All Status</option>
-              <option value="LOW">Below Par / Need SR</option>
-              <option value="HEALTHY">Healthy</option>
-              <option value="HIGH_USAGE">High Consumption (&gt;0 Used)</option>
+            <select id="sumStatusFilter" onchange="renderStockSummary()" class="px-3.5 py-2 text-xs sm:text-sm font-light border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+              <option value="ALL" data-i18n="allStatus">All Status</option>
+              <option value="LOW" data-i18n="belowParNeedSr">Below Par / Need SR</option>
+              <option value="HEALTHY" data-i18n="healthyOption">Healthy</option>
+              <option value="HIGH_USAGE" data-i18n="highUsageOption">High Consumption (&gt;0 Used)</option>
             </select>
           </div>
         </div>
-        <div class="table-scroll-touch max-h-[540px] overflow-y-auto">
-          <table class="elegant-table w-full text-left border-collapse min-w-[1040px]">
+        <div class="table-scroll-touch max-h-[520px] overflow-y-auto">
+          <table class="w-full text-left border-collapse min-w-[960px]">
             <thead class="sticky top-0 z-10">
-              <tr class="text-[11px] uppercase">
-                <th class="py-3.5 px-5">SKU & Item Name</th>
-                <th class="py-3.5 px-4">Category</th>
-                <th class="py-3.5 px-4 text-right">Opening</th>
-                <th class="py-3.5 px-4 text-right text-emerald-700">(+) SR In</th>
-                <th class="py-3.5 px-4 text-right text-sky-700">(-) Events Out</th>
-                <th class="py-3.5 px-4 text-right">Remaining</th>
-                <th class="py-3.5 px-4 text-right">Unit Cost</th>
-                <th class="py-3.5 px-4 text-right">Total Valuation</th>
-                <th class="py-3.5 px-5 text-center">Par Status</th>
+              <tr class="bg-slate-100 text-[11px] font-normal uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                <th class="py-3 px-4" data-i18n="colSkuItem">SKU & Item Name</th>
+                <th class="py-3 px-4" data-i18n="colCategory">Category</th>
+                <th class="py-3 px-4 text-center" data-i18n="colUnit">Unit</th>
+                <th class="py-3 px-4 text-right" data-i18n="colOpening">Opening</th>
+                <th class="py-3 px-4 text-right text-emerald-700" data-i18n="colSrIn">(+) SR In</th>
+                <th class="py-3 px-4 text-right text-sky-700" data-i18n="colEventsOut">(-) Events Out</th>
+                <th class="py-3 px-4 text-right" data-i18n="colCurrentStock">Current Stock</th>
+                <th class="py-3 px-4 text-right" data-i18n="colMinPar">Min Par</th>
+                <th class="py-3 px-4 text-right" data-i18n="colStockValue">Stock Value</th>
+                <th class="py-3 px-4 text-center" data-i18n="colStatus">Status</th>
               </tr>
             </thead>
-            <tbody id="itemizedSummaryBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            <tbody id="itemizedSummaryBody" class="divide-y divide-slate-100 text-xs sm:text-sm font-light"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Recent Stock Movement Audit Trail -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <div class="p-5 border-b border-slate-100">
-          <h3 class="font-bold text-slate-900 text-base">Stock Movement Audit Trail (SR Receipts & Event Deductions)</h3>
-          <p class="text-xs text-slate-500">Chronological audit log of all SR stock additions and Banquet Event deductions</p>
+          <h3 data-i18n="auditTitle" class="font-normal text-slate-900 text-base">Stock Movement Audit Trail (Inflows & Outflows)</h3>
+          <p data-i18n="auditSub" class="text-xs text-slate-500 font-light">Chronological log of all SR stock additions and Banquet Event deductions</p>
         </div>
         <div class="table-scroll-touch max-h-80 overflow-y-auto">
-          <table class="elegant-table w-full text-left border-collapse min-w-[700px]">
+          <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="text-[11px] uppercase">
-                <th class="py-3 px-5">Date & Reference</th>
-                <th class="py-3 px-4">Movement Type</th>
-                <th class="py-3 px-4">Item Description</th>
-                <th class="py-3 px-4 text-right">Qty Change</th>
-                <th class="py-3 px-5">PIC / Notes</th>
+              <tr class="bg-slate-50 text-[11px] font-normal uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3 px-4" data-i18n="colDateRef">Date & Reference</th>
+                <th class="py-3 px-4" data-i18n="colMoveType">Movement Type</th>
+                <th class="py-3 px-4" data-i18n="colItemDesc">Item Description</th>
+                <th class="py-3 px-4 text-right" data-i18n="colQtyChange">Qty Change</th>
+                <th class="py-3 px-4" data-i18n="colPicNotes">PIC / Notes</th>
               </tr>
             </thead>
-            <tbody id="movementAuditBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            <tbody id="movementAuditBody" class="divide-y divide-slate-100 text-xs sm:text-sm font-light"></tbody>
           </table>
         </div>
       </div>
@@ -734,36 +742,36 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MOBILE BOTTOM NAVIGATION (< 1024px)                       -->
+  <!-- MOBILE BOTTOM NAVIGATION (< 768px)                        -->
   <!-- ========================================================= -->
-  <nav class="mobile-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
     <div class="grid grid-cols-5 gap-0.5 px-1.5 pt-1.5">
-      <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#0F4C81] bg-[#EFF6FF] font-bold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span class="text-[10px]">Home</span>
+      <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#0F4C81] bg-[#EFF6FF] font-normal transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px]" data-i18n="mobHome">Home</span>
       </button>
 
-      <button onclick="switchTab('events')" id="mob-nav-events" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-medium transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span class="text-[10px]">Events</span>
-        <span id="mob-badge-events" class="absolute top-1 right-2.5 px-1 py-0.2 text-[9px] rounded-full bg-[#0F4C81] text-white font-bold tabular-nums">0</span>
+      <button onclick="switchTab('events')" id="mob-nav-events" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-light transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px]" data-i18n="navEvents">Events</span>
+        <span id="mob-badge-events" class="absolute top-1 right-2.5 px-1 py-0.2 text-[9px] rounded-full bg-[#0F4C81] text-white font-normal tabular-nums">0</span>
       </button>
 
-      <button onclick="switchTab('inventory')" id="mob-nav-inventory" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-medium transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        <span class="text-[10px]">Inventory</span>
-        <span id="mob-badge-lowstock" class="hidden absolute top-1 right-2.5 px-1 py-0.2 text-[9px] rounded-full bg-amber-500 text-slate-950 font-extrabold animate-pulse tabular-nums">0</span>
+      <button onclick="switchTab('inventory')" id="mob-nav-inventory" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-light transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        <span class="text-[10px]" data-i18n="navInventory">Inventory</span>
+        <span id="mob-badge-lowstock" class="hidden absolute top-1 right-2.5 px-1 py-0.2 text-[9px] rounded-full bg-amber-500 text-slate-950 font-medium animate-pulse tabular-nums">0</span>
       </button>
 
-      <button onclick="switchTab('sr')" id="mob-nav-sr" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-medium transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span class="text-[10px]">SR/Opname</span>
-        <span id="mob-badge-sr" class="absolute top-1 right-2.5 px-1 py-0.2 text-[9px] rounded-full bg-amber-500 text-slate-950 font-bold tabular-nums">0</span>
+      <button onclick="switchTab('sr')" id="mob-nav-sr" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-light transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="text-[10px]" data-i18n="mobSr">SR/Opname</span>
+        <span id="mob-badge-sr" class="absolute top-1 right-2.5 px-1 py-0.2 text-[9px] rounded-full bg-amber-500 text-slate-950 font-normal tabular-nums">0</span>
       </button>
 
-      <button onclick="switchTab('summary')" id="mob-nav-summary" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-medium transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span class="text-[10px]">Summary</span>
+      <button onclick="switchTab('summary')" id="mob-nav-summary" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-light transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="text-[10px]" data-i18n="mobSummary">Summary</span>
       </button>
     </div>
   </nav>
@@ -771,15 +779,15 @@
   <!-- ========================================================= -->
   <!-- MODAL 1: EVENT FORM & DYNAMIC RATIO ENGINE                -->
   <!-- ========================================================= -->
-  <div id="eventModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+  <div id="eventModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-2xs overflow-y-auto p-3 sm:p-6">
     <div class="bg-white rounded-3xl max-w-5xl mx-auto shadow-2xl border border-slate-200 overflow-hidden my-2 sm:my-4">
       <div class="px-5 sm:px-6 py-4 vhp-header-bg text-white flex items-center justify-between">
         <div>
-          <h3 id="eventModalTitle" class="font-exec text-lg sm:text-xl font-bold">Banquet Event Entry</h3>
-          <p class="text-xs text-sky-100">Dynamic package ratio guardrail & automatic Master Inventory stock deduction</p>
+          <h3 id="eventModalTitle" data-i18n="eventModalTitle" class="text-base sm:text-lg font-light">Banquet Event Entry</h3>
+          <p data-i18n="eventModalSubtitle" class="text-xs text-sky-100 font-light">Dynamic package ratio guardrail & automatic Master Inventory stock deduction</p>
         </div>
         <button onclick="closeEventModal()" class="p-2 rounded-xl text-sky-100 hover:text-white hover:bg-white/15">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -788,89 +796,87 @@
 
         <!-- Section 1: Event, Company, Venue & Package -->
         <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#0F4C81] mb-3">1. Client, Venue & Banquet Package Details</h4>
+          <h4 data-i18n="sec1Title" class="text-xs font-medium uppercase tracking-wider text-[#0F4C81] mb-3">1. Client, Venue & Banquet Package Details</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Event Name *</label>
-              <input type="text" id="evName" required placeholder="e.g. Kalimantan Regional Annual Meeting" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+              <label data-i18n="lblEventName" class="block text-xs font-normal text-slate-700 mb-1">Event Name *</label>
+              <input type="text" id="evName" required placeholder="e.g. Kalimantan Regional Annual Meeting" class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Organization Name *</label>
-              <input type="text" id="evCompany" required placeholder="e.g. PT Pertamina Hulu Mahakam" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+              <label data-i18n="lblCompany" class="block text-xs font-normal text-slate-700 mb-1">Company / Organization Name *</label>
+              <input type="text" id="evCompany" required placeholder="e.g. PT Pertamina Hulu Mahakam" class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Event Date *</label>
-              <input type="date" id="evDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+              <label data-i18n="lblEventDate" class="block text-xs font-normal text-slate-700 mb-1">Event Date *</label>
+              <input type="date" id="evDate" required class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Venue / Function Room *</label>
-              <select id="evVenue" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none"></select>
+              <label data-i18n="lblVenue" class="block text-xs font-normal text-slate-700 mb-1">Venue / Function Room *</label>
+              <select id="evVenue" required class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Package *</label>
-              <select id="evPackage" onchange="onPackageOrPaxChange(true)" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+              <label data-i18n="lblPackage" class="block text-xs font-normal text-slate-700 mb-1">Package *</label>
+              <select id="evPackage" onchange="onPackageOrPaxChange(true)" required class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
                 <option value="Half Day Meeting" data-price="325000">Half Day Meeting</option>
                 <option value="Full Day Meeting" data-price="425000">Full Day Meeting</option>
-                <option value="Full Board Meeting" data-price="650000">Full Board Meeting</option>
-                <option value="Full Board Residential" data-price="1150000">Full Board Residential</option>
-                <option value="Coffee Break Package" data-price="150000">Coffee Break Package</option>
-                <option value="Gala Dinner / Banquet" data-price="450000">Gala Dinner / Banquet</option>
+                <option value="Full Board / Residential" data-price="1150000">Full Board / Residential</option>
+                <option value="Coffee Break Only" data-price="150000">Coffee Break Only</option>
+                <option value="Gala Dinner / Corporate Dinner" data-price="450000">Gala Dinner / Corporate Dinner</option>
                 <option value="Wedding Reception" data-price="380000">Wedding Reception</option>
-                <option value="Corporate Social / Gathering" data-price="285000">Corporate Social / Gathering</option>
-                <option value="Meal Box / Outside Catering" data-price="95000">Meal Box / Outside Catering</option>
+                <option value="Social / Birthday / Gathering" data-price="285000">Social / Birthday / Gathering</option>
                 <option value="Custom Package" data-price="250000">Custom Package</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Pax Count *</label>
-                <input type="number" id="evPax" min="1" value="60" oninput="onPackageOrPaxChange(false)" required class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+                <label data-i18n="lblPax" class="block text-xs font-normal text-slate-700 mb-1">Pax Count *</label>
+                <input type="number" id="evPax" min="1" value="60" oninput="onPackageOrPaxChange(false)" required class="w-full px-3 py-2.5 text-sm font-normal border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Price / Pax (IDR) *</label>
-                <input type="number" id="evPrice" min="0" step="1000" value="325000" oninput="recalculateEventTotals()" required class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+                <label data-i18n="lblPricePax" class="block text-xs font-normal text-slate-700 mb-1">Price / Pax (IDR) *</label>
+                <input type="number" id="evPrice" min="0" step="1000" value="325000" oninput="recalculateEventTotals()" required class="w-full px-3 py-2.5 text-sm font-normal border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
               </div>
             </div>
           </div>
         </div>
 
         <!-- Section 2: Staff in Charge + Custom Staff -->
-        <div class="bg-[#EFF6FF]/65 p-4 rounded-2xl border border-blue-200/80">
-          <h4 class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#0F4C81] mb-3">2. Staff in Charge (PIC) & Casual Crew Cost</h4>
+        <div class="bg-[#EFF6FF]/60 p-4 rounded-2xl border border-blue-200/80">
+          <h4 data-i18n="sec2Title" class="text-xs font-medium uppercase tracking-wider text-[#0F4C81] mb-3">2. Staff in Charge (PIC) & Casual Crew Cost</h4>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="md:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-2">Assigned Staff in Charge</label>
+              <label data-i18n="lblAssignedStaff" class="block text-xs font-normal text-slate-700 mb-2">Assigned Staff in Charge</label>
               <div class="flex flex-wrap gap-2 mb-2.5">
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-normal text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Faisal" class="staff-cb w-4 h-4 accent-[#0F4C81]" checked> Faisal
                 </label>
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-normal text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Octa" class="staff-cb w-4 h-4 accent-[#0F4C81]"> Octa
                 </label>
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-normal text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Dedi" class="staff-cb w-4 h-4 accent-[#0F4C81]"> Dedi
                 </label>
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-normal text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Satar" class="staff-cb w-4 h-4 accent-[#0F4C81]"> Satar
                 </label>
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-normal text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Kila" class="staff-cb w-4 h-4 accent-[#0F4C81]"> Kila
                 </label>
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-normal text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Pardi" class="staff-cb w-4 h-4 accent-[#0F4C81]"> Pardi
                 </label>
-                <label class="inline-flex items-center gap-2 px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs sm:text-sm font-bold text-amber-900 cursor-pointer hover:border-amber-500 transition">
-                  <input type="checkbox" id="staffCustomToggle" onchange="toggleCustomStaffInput()" class="w-4 h-4 accent-amber-600"> + Custom Staff
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs sm:text-sm font-normal text-amber-900 cursor-pointer hover:border-amber-500 transition">
+                  <input type="checkbox" id="staffCustomToggle" onchange="toggleCustomStaffInput()" class="w-4 h-4 accent-amber-600"> <span data-i18n="customStaffLabel">+ Custom Staff</span>
                 </label>
               </div>
               <div id="customStaffWrapper" class="hidden mt-2">
-                <input type="text" id="evCustomStaff" placeholder="Type additional staff names manually (comma-separated if multiple)..." class="w-full px-3.5 py-2.5 text-sm bg-white border border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <input type="text" id="evCustomStaff" data-i18n-placeholder="customStaffPlaceholder" placeholder="Type additional staff names manually (comma-separated if multiple)..." class="w-full px-3.5 py-2.5 text-sm font-light bg-white border border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Casual / Extra Crew Cost (IDR)</label>
-              <input type="number" id="evCrewCost" min="0" step="10000" value="0" oninput="recalculateEventTotals()" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
-              <p class="text-[11px] text-slate-500 mt-1">Optional casual / daily worker cost</p>
+              <label data-i18n="lblCrewCost" class="block text-xs font-normal text-slate-700 mb-1">Casual / Extra Crew Cost (IDR)</label>
+              <input type="number" id="evCrewCost" min="0" step="10000" value="0" oninput="recalculateEventTotals()" class="w-full px-3.5 py-2.5 text-sm font-normal bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
+              <p data-i18n="crewCostHint" class="text-[11px] text-slate-500 font-light mt-1">Optional casual / daily worker cost</p>
             </div>
           </div>
         </div>
@@ -879,39 +885,39 @@
         <div class="space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#0F4C81]">3. Meeting Amenities Ratio Guardrail & Setup Control</h4>
-              <p class="text-xs text-slate-500">Every item is validated against the active package ratio. Exceeding allowed qty triggers a RED Over-Setup warning & mandatory remark.</p>
+              <h4 data-i18n="sec3Title" class="text-xs font-medium uppercase tracking-wider text-[#0F4C81]">3. Meeting Amenities Ratio Guardrail & Setup Control</h4>
+              <p data-i18n="sec3Sub" class="text-xs text-slate-500 font-light">Every item is validated against the active package ratio. Exceeding allowed qty triggers a RED Over-Setup warning & mandatory remark.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="autoFillIdealSupplies()" class="touch-btn px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                Auto-Apply Package Ratio
+              <button type="button" onclick="autoFillIdealSupplies()" class="touch-btn px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-normal text-xs rounded-xl shadow-2xs transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span data-i18n="autoApplyRatioBtn">Auto-Apply Package Ratio</span>
               </button>
-              <button type="button" onclick="addSupplyRow()" class="touch-btn px-3.5 py-2 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-semibold text-xs rounded-xl transition">
+              <button type="button" onclick="addSupplyRow()" data-i18n="addSupplyRowBtn" class="touch-btn px-3.5 py-2 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-normal text-xs rounded-xl transition">
                 + Add Supply Row
               </button>
             </div>
           </div>
 
           <!-- Active Package Ratio Standard Banner -->
-          <div id="packageRatioBanner" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2"></div>
+          <div id="packageRatioBanner" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-700 font-light flex flex-col sm:flex-row sm:items-center justify-between gap-2"></div>
 
           <div class="border border-slate-200 rounded-2xl overflow-hidden">
             <div class="table-scroll-touch">
-              <table class="elegant-table w-full text-left border-collapse min-w-[900px]">
+              <table class="w-full text-left border-collapse min-w-[860px]">
                 <thead>
-                  <tr class="text-[11px] uppercase">
-                    <th class="py-2.5 px-3.5">Master Inventory Item / Custom</th>
-                    <th class="py-2.5 px-3 text-center">Stock</th>
-                    <th class="py-2.5 px-3 text-center">Allowed Ratio</th>
-                    <th class="py-2.5 px-3 text-center w-24">Used Qty</th>
-                    <th class="py-2.5 px-3 text-center">Ratio Status</th>
-                    <th class="py-2.5 px-3">Setup Remark (Mandatory if OVER)</th>
-                    <th class="py-2.5 px-3 text-right">Subtotal</th>
+                  <tr class="bg-slate-50 text-[11px] font-normal uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-2.5 px-3" data-i18n="colMasterItemCustom">Master Inventory Item / Custom</th>
+                    <th class="py-2.5 px-3 text-center" data-i18n="colStock">Stock</th>
+                    <th class="py-2.5 px-3 text-center" data-i18n="colMaxAllowed">Max Allowed (Ratio)</th>
+                    <th class="py-2.5 px-3 text-center w-24" data-i18n="colUsedQty">Used Qty</th>
+                    <th class="py-2.5 px-3 text-center" data-i18n="colRatioStatus">Ratio Status</th>
+                    <th class="py-2.5 px-3" data-i18n="colSetupRemark">Setup Remark (Mandatory if OVER)</th>
+                    <th class="py-2.5 px-3 text-right" data-i18n="colSubtotal">Subtotal</th>
                     <th class="py-2.5 px-3 text-center w-10"></th>
                   </tr>
                 </thead>
-                <tbody id="eventSuppliesRows" class="divide-y divide-slate-100 text-sm"></tbody>
+                <tbody id="eventSuppliesRows" class="divide-y divide-slate-100 text-sm font-light"></tbody>
               </table>
             </div>
           </div>
@@ -919,12 +925,12 @@
           <!-- Event Setup Control Summary Bar -->
           <div id="setupControlSummaryBar" class="rounded-2xl p-3.5 border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-3">
-              <span class="font-extrabold text-slate-800 uppercase tracking-wider">Setup Ratio Audit:</span>
-              <span id="setupIdealCountBadge" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold tabular-nums">0 Ideal Items</span>
-              <span id="setupOverCountBadge" class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-bold tabular-nums">0 Over-Ratio Items</span>
+              <span data-i18n="setupRatioAuditLabel" class="font-medium text-slate-800 uppercase tracking-wider">Setup Ratio Audit:</span>
+              <span id="setupIdealCountBadge" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-normal">0 Ideal Item(s)</span>
+              <span id="setupOverCountBadge" class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-normal">0 Over-Ratio Item(s)</span>
             </div>
-            <div class="font-bold text-slate-800 tabular-nums">
-              Over-Setup Cost Impact: <span id="setupOverCostImpact" class="text-emerald-700 font-extrabold">IDR 0</span>
+            <div class="font-normal text-slate-800">
+              <span data-i18n="overCostImpactLabel">Over-Setup Cost Impact:</span> <span id="setupOverCostImpact" class="text-emerald-700 font-medium tabular-nums">IDR 0</span>
             </div>
           </div>
         </div>
@@ -932,28 +938,28 @@
         <!-- Financial Summary Bar -->
         <div class="vhp-header-bg text-white rounded-2xl p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center shadow-inner">
           <div>
-            <div class="text-[11px] text-sky-200 uppercase font-semibold">Total Revenue</div>
-            <div id="modalTotalRevenue" class="text-base sm:text-lg font-extrabold text-white tabular-nums">IDR 0</div>
+            <div data-i18n="finTotalRev" class="text-[11px] text-sky-200 uppercase font-light">Total Revenue</div>
+            <div id="modalTotalRevenue" class="text-base sm:text-lg font-medium text-white tabular-nums">IDR 0</div>
           </div>
           <div>
-            <div class="text-[11px] text-sky-200 uppercase font-semibold">Total Expense</div>
-            <div id="modalTotalExpense" class="text-base sm:text-lg font-extrabold text-amber-300 tabular-nums">IDR 0</div>
+            <div data-i18n="finTotalExp" class="text-[11px] text-sky-200 uppercase font-light">Total Expense</div>
+            <div id="modalTotalExpense" class="text-base sm:text-lg font-medium text-amber-300 tabular-nums">IDR 0</div>
           </div>
           <div>
-            <div class="text-[11px] text-sky-200 uppercase font-semibold">Cost Ratio</div>
-            <div id="modalCostRatio" class="text-base sm:text-lg font-extrabold text-emerald-300 tabular-nums">0.00%</div>
+            <div data-i18n="finCostRatio" class="text-[11px] text-sky-200 uppercase font-light">Cost Ratio</div>
+            <div id="modalCostRatio" class="text-base sm:text-lg font-medium text-emerald-300 tabular-nums">0.00%</div>
           </div>
           <div>
-            <div class="text-[11px] text-sky-200 uppercase font-semibold">Net Contribution</div>
-            <div id="modalNetProfit" class="text-base sm:text-lg font-extrabold text-sky-200 tabular-nums">IDR 0</div>
+            <div data-i18n="finNetContrib" class="text-[11px] text-sky-200 uppercase font-light">Net Contribution</div>
+            <div id="modalNetProfit" class="text-base sm:text-lg font-medium text-sky-200 tabular-nums">IDR 0</div>
           </div>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-2">
-          <button type="button" onclick="closeEventModal()" class="touch-btn w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          <button type="button" onclick="closeEventModal()" data-i18n="cancelBtn" class="touch-btn w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-normal text-sm hover:bg-slate-50">
             Cancel
           </button>
-          <button type="submit" class="touch-btn w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-extrabold text-sm shadow-lg transition">
+          <button type="submit" data-i18n="saveEventDeductBtn" class="touch-btn w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-normal text-sm shadow-lg transition">
             Save Event & Deduct Stock
           </button>
         </div>
@@ -964,44 +970,44 @@
   <!-- ========================================================= -->
   <!-- MODAL 2: ADD / EDIT MASTER INVENTORY ITEM (CUSTOM ITEM)   -->
   <!-- ========================================================= -->
-  <div id="inventoryModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
+  <div id="inventoryModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-2xs overflow-y-auto p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg mx-auto shadow-2xl border border-slate-200 overflow-hidden my-6 sm:my-8">
       <div class="px-6 py-4 vhp-header-bg text-white flex items-center justify-between">
-        <h3 id="invModalTitle" class="font-exec text-lg font-bold">Add Custom Inventory Item</h3>
+        <h3 id="invModalTitle" data-i18n="invModalTitle" class="text-base sm:text-lg font-light">Add Custom Inventory Item</h3>
         <button onclick="closeInventoryModal()" class="p-2 rounded-xl text-sky-100 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form onsubmit="handleSaveInventoryItem(event)" class="p-5 sm:p-6 space-y-4">
         <input type="hidden" id="editInvId" value="" />
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">SKU Code *</label>
-            <input type="text" id="invSku" required placeholder="BNQ-101" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="lblSku" class="block text-xs font-normal text-slate-700 mb-1">SKU Code *</label>
+            <input type="text" id="invSku" required placeholder="BNQ-104" class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
-            <select id="invCategory" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="colCategory" class="block text-xs font-normal text-slate-700 mb-1">Category *</label>
+            <select id="invCategory" required class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
               <option value="Custom Amenities">Custom Amenities</option>
-              <option value="Mineral Water">Mineral Water</option>
-              <option value="Stationery">Stationery</option>
-              <option value="Mints & Confectionery">Mints & Confectionery</option>
-              <option value="Table Linen & Napkins">Table Linen & Napkins</option>
-              <option value="Buffet & Chafing Supplies">Buffet & Chafing Supplies</option>
-              <option value="AV & Stage Accessories">AV & Stage Accessories</option>
-              <option value="Hygiene & Sanitation">Hygiene & Sanitation</option>
-              <option value="VIP & Ceremonial Amenities">VIP & Ceremonial Amenities</option>
+              <option value="Beverages & Condiments">Beverages & Condiments</option>
+              <option value="Writing & Stationery">Writing & Stationery</option>
+              <option value="Tissue & Table Napkins">Tissue & Table Napkins</option>
+              <option value="Tableware & Glassware">Tableware & Glassware</option>
+              <option value="AV & Presentation">AV & Presentation</option>
+              <option value="Hygiene & Sanitizer">Hygiene & Sanitizer</option>
+              <option value="Signage & VIP">Signage & VIP</option>
+              <option value="Room Setup & Hardware">Room Setup & Hardware</option>
             </select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Amenity / Supply Item Name *</label>
-          <input type="text" id="invName" required placeholder="Type custom item name (e.g. VIP Delegate Leather Folder)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+          <label data-i18n="lblItemName" class="block text-xs font-normal text-slate-700 mb-1">Amenity / Supply Item Name *</label>
+          <input type="text" id="invName" required data-i18n-placeholder="customItemPlaceholder" placeholder="Type custom item name (e.g. VIP Delegate Leather Folder)" class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Unit *</label>
-            <select id="invUnit" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="colUnit" class="block text-xs font-normal text-slate-700 mb-1">Unit *</label>
+            <select id="invUnit" class="w-full px-3 py-2.5 text-sm font-light border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
               <option value="Pcs">Pcs</option>
               <option value="Btl">Btl</option>
               <option value="Box">Box</option>
@@ -1013,27 +1019,27 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Unit Cost (IDR) *</label>
-            <input type="number" id="invCost" min="0" step="50" required placeholder="5000" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="lblUnitCostIdr" class="block text-xs font-normal text-slate-700 mb-1">Unit Cost (IDR) *</label>
+            <input type="number" id="invCost" min="0" step="50" required placeholder="5000" class="w-full px-3 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Ratio / Pax</label>
-            <input type="number" id="invDefaultRatio" min="0" step="0.05" value="1.0" placeholder="1.0" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="lblDefaultRatio" class="block text-xs font-normal text-slate-700 mb-1">Default Ratio / Pax</label>
+            <input type="number" id="invDefaultRatio" min="0" step="0.05" value="1.0" placeholder="1.0" class="w-full px-3 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
           </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Current Stock *</label>
-            <input type="number" id="invStock" min="0" required placeholder="200" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="colCurrentStock" class="block text-xs font-normal text-slate-700 mb-1">Current Stock *</label>
+            <input type="number" id="invStock" min="0" required placeholder="200" class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Minimum Par Stock *</label>
-            <input type="number" id="invPar" min="1" required placeholder="50" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl tabular-nums focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label data-i18n="colMinPar" class="block text-xs font-normal text-slate-700 mb-1">Minimum Par Stock *</label>
+            <input type="number" id="invPar" min="1" required placeholder="50" class="w-full px-3.5 py-2.5 text-sm font-light border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none tabular-nums">
           </div>
         </div>
         <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-3">
-          <button type="button" onclick="closeInventoryModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancel</button>
-          <button type="submit" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0F4C81] text-white text-sm font-bold hover:bg-[#1D63B8]">Save Item</button>
+          <button type="button" onclick="closeInventoryModal()" data-i18n="cancelBtn" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-normal">Cancel</button>
+          <button type="submit" data-i18n="saveItemBtn" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0F4C81] text-white text-sm font-normal hover:bg-[#1D63B8]">Save Item</button>
         </div>
       </form>
     </div>
@@ -1042,32 +1048,32 @@
   <!-- ========================================================= -->
   <!-- MODAL 3: STORE REQUISITION (SR) GENERATOR POP-UP          -->
   <!-- ========================================================= -->
-  <div id="srModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-2xl mx-auto shadow-2xl border-2 border-amber-500 overflow-hidden my-4 sm:my-6">
-      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 flex items-center justify-between">
+  <div id="srModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-2xs overflow-y-auto p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl mx-auto shadow-2xl border-2 border-amber-400 overflow-hidden my-4 sm:my-6">
+      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="p-2 bg-slate-950/10 rounded-xl shrink-0">
-            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           </div>
           <div>
-            <h3 class="font-exec text-base sm:text-lg font-bold">Store Requisition (SR) — Request to General Store</h3>
-            <p class="text-xs text-slate-900 font-medium">Submit SR as Pending; once General Store delivers, click "Receive Stock (+Add)"</p>
+            <h3 data-i18n="srModalTitle" class="text-base sm:text-lg font-medium">Store Requisition (SR) — Request to General Store</h3>
+            <p data-i18n="srModalSub" class="text-xs text-slate-900 font-light">Submit SR as Pending; once General Store delivers, verify & receive stock into Master Inventory</p>
           </div>
         </div>
         <button onclick="closeSRModal()" class="p-2 rounded-xl text-slate-900 hover:bg-slate-950/10">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="p-5 sm:p-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">SR Document No.</label>
-            <input type="text" id="srNumberInput" readonly class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl text-slate-800">
+            <label data-i18n="lblSrDocNo" class="block text-xs font-normal text-slate-600 mb-1">SR Document No.</label>
+            <input type="text" id="srNumberInput" readonly class="w-full px-3 py-2 text-sm font-medium bg-white border border-slate-300 rounded-xl text-slate-800">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Requested By (Banquet PIC)</label>
-            <select id="srRequesterInput" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            <label data-i18n="lblRequestedBy" class="block text-xs font-normal text-slate-600 mb-1">Requested By (Banquet PIC)</label>
+            <select id="srRequesterInput" class="w-full px-3 py-2 text-sm font-light bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
               <option value="Faisal">Faisal</option>
               <option value="Octa">Octa</option>
               <option value="Dedi">Dedi</option>
@@ -1079,38 +1085,38 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="srSearchInput" onkeyup="filterSRModalRows()" placeholder="Filter items in this SR..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <button type="button" onclick="addSRCustomLine()" class="touch-btn px-3.5 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-bold text-xs rounded-xl border border-blue-200">
+          <input type="text" id="srSearchInput" onkeyup="filterSRModalRows()" data-i18n-placeholder="srFilterPlaceholder" placeholder="Filter items in this SR..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm font-light border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          <button type="button" onclick="addSRCustomLine()" data-i18n="showAll100Btn" class="touch-btn px-3.5 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-normal text-xs rounded-xl border border-blue-200">
             Show All 100+ Items
           </button>
         </div>
 
         <div class="border border-slate-200 rounded-2xl overflow-hidden max-h-64 overflow-y-auto table-scroll-touch">
-          <table class="elegant-table w-full text-left border-collapse min-w-[500px]">
+          <table class="w-full text-left border-collapse min-w-[500px]">
             <thead>
-              <tr class="text-[11px] uppercase">
-                <th class="py-2.5 px-3">Item</th>
-                <th class="py-2.5 px-3 text-center">Stock / Par</th>
-                <th class="py-2.5 px-3 text-center w-28">Request Qty</th>
-                <th class="py-2.5 px-3 text-right">Est. Cost</th>
+              <tr class="bg-slate-50 text-[11px] font-normal uppercase text-slate-500 border-b border-slate-200">
+                <th class="py-2.5 px-3" data-i18n="colItem">Item</th>
+                <th class="py-2.5 px-3 text-center" data-i18n="colStockPar">Stock / Par</th>
+                <th class="py-2.5 px-3 text-center w-28" data-i18n="colReqQty">Request Qty</th>
+                <th class="py-2.5 px-3 text-right" data-i18n="colEstCost">Est. Cost</th>
               </tr>
             </thead>
-            <tbody id="srModalItemsBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="srModalItemsBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
           </table>
         </div>
 
         <div class="flex items-center justify-between bg-[#EFF6FF] border border-blue-200 rounded-2xl p-4">
-          <span class="text-xs sm:text-sm font-bold text-[#0F4C81]">Total Estimated SR Value:</span>
-          <span id="srModalTotalCost" class="text-base sm:text-lg font-extrabold text-[#0F4C81] tabular-nums">IDR 0</span>
+          <span data-i18n="totalEstSrLabel" class="text-xs sm:text-sm font-normal text-[#0F4C81]">Total Estimated SR Value:</span>
+          <span id="srModalTotalCost" class="text-base sm:text-lg font-medium text-[#0F4C81] tabular-nums">IDR 0</span>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
-          <button type="button" onclick="closeSRModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          <button type="button" onclick="closeSRModal()" data-i18n="closeBtn" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-normal text-sm hover:bg-slate-50">
             Close
           </button>
-          <button type="button" onclick="submitStoreRequisition()" class="touch-btn px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Submit SR (Pending General Store)
+          <button type="button" onclick="submitStoreRequisition()" class="touch-btn px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-normal text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span data-i18n="submitSrBtn">Submit SR (Pending General Store)</span>
           </button>
         </div>
       </div>
@@ -1120,15 +1126,15 @@
   <!-- ========================================================= -->
   <!-- MODAL 4: RECEIVE SR & ADD TO STOCK VERIFICATION MODAL     -->
   <!-- ========================================================= -->
-  <div id="receiveSRModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
+  <div id="receiveSRModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-2xs overflow-y-auto p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-2xl mx-auto shadow-2xl border-2 border-emerald-600 overflow-hidden my-4 sm:my-6">
       <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white flex items-center justify-between">
         <div>
-          <h3 class="font-exec text-base sm:text-lg font-bold">Receive Stock (+Add) into Master Inventory</h3>
-          <p id="receiveSRSubtitle" class="text-xs text-emerald-100">Verify physical quantities delivered by General Store before updating Banquet stock</p>
+          <h3 data-i18n="receiveModalTitle" class="text-base sm:text-lg font-light">Receive SR & Add to Master Inventory</h3>
+          <p id="receiveSRSubtitle" class="text-xs text-emerald-100 font-light">Verify physical quantities delivered by General Store before updating Banquet stock</p>
         </div>
         <button onclick="closeReceiveSRModal()" class="p-2 rounded-xl text-emerald-100 hover:bg-white/10">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -1136,8 +1142,8 @@
         <input type="hidden" id="receiveSRId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Received By (Banquet Staff PIC) *</label>
-            <select id="receiveSRStaff" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <label data-i18n="lblReceivedBy" class="block text-xs font-normal text-slate-600 mb-1">Received By (Banquet Staff PIC) *</label>
+            <select id="receiveSRStaff" class="w-full px-3 py-2 text-sm font-light bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
               <option value="Faisal">Faisal</option>
               <option value="Octa">Octa</option>
               <option value="Dedi">Dedi</option>
@@ -1147,31 +1153,31 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">DO / Store Delivery Reference Note</label>
-            <input type="text" id="receiveSRNote" placeholder="e.g. DO-GS-1206 / Complete delivery" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <label data-i18n="lblDoNote" class="block text-xs font-normal text-slate-600 mb-1">DO / Store Delivery Reference Note</label>
+            <input type="text" id="receiveSRNote" data-i18n-placeholder="doNotePlaceholder" placeholder="e.g. DO-GS-1206 / Complete delivery" class="w-full px-3 py-2 text-sm font-light bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
           </div>
         </div>
 
         <div class="border border-slate-200 rounded-2xl overflow-hidden max-h-64 overflow-y-auto table-scroll-touch">
-          <table class="elegant-table w-full text-left border-collapse min-w-[480px]">
+          <table class="w-full text-left border-collapse min-w-[480px]">
             <thead>
-              <tr class="text-[11px] uppercase">
-                <th class="py-2.5 px-3">Item Description</th>
-                <th class="py-2.5 px-3 text-center">Requested Qty</th>
-                <th class="py-2.5 px-3 text-center w-32">Actual Received Qty</th>
+              <tr class="bg-slate-50 text-[11px] font-normal uppercase text-slate-500 border-b border-slate-200">
+                <th class="py-2.5 px-3" data-i18n="colItemDesc">Item Description</th>
+                <th class="py-2.5 px-3 text-center" data-i18n="colRequestedQty">Requested Qty</th>
+                <th class="py-2.5 px-3 text-center w-32" data-i18n="colActualReceived">Actual Received Qty</th>
               </tr>
             </thead>
-            <tbody id="receiveSRItemsBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="receiveSRItemsBody" class="divide-y divide-slate-100 text-sm font-light"></tbody>
           </table>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
-          <button type="button" onclick="closeReceiveSRModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          <button type="button" onclick="closeReceiveSRModal()" data-i18n="cancelBtn" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-normal text-sm hover:bg-slate-50">
             Cancel
           </button>
-          <button type="button" onclick="confirmReceiveSR()" class="touch-btn px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            Confirm Receipt & Update Inventory
+          <button type="button" onclick="confirmReceiveSR()" class="touch-btn px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-normal text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7"/></svg>
+            <span data-i18n="confirmReceiveBtn">Confirm Receipt & Update Inventory</span>
           </button>
         </div>
       </div>
@@ -1185,6 +1191,417 @@
   <!-- APPLICATION JAVASCRIPT                                    -->
   <!-- ========================================================= -->
   <script>
+    // =========================================================================
+    // 0. BILINGUAL DICTIONARY (EN | ID)
+    // =========================================================================
+    let currentLang = localStorage.getItem('ph_bnq_lang_v1') || 'en';
+
+    const I18N = {
+      en: {
+        brandSubtitle: 'Platinum Hotel & Convention Hall Balikpapan',
+        appTitle: 'Banquet Expense & Inventory Control',
+        navDashboard: 'Dashboard',
+        navEvents: 'Events',
+        navInventory: 'Inventory',
+        navSR: 'SR & Opname',
+        navSummary: 'Stock Summary',
+        mobHome: 'Home',
+        mobSr: 'SR/Opname',
+        mobSummary: 'Summary',
+        printReportTitle: 'Print Executive Report',
+        exportCsvTitle: 'Export Event CSV',
+        resetDemo: 'Reset Demo',
+        lowStockBannerTitle: 'Low Stock Alert (Below Minimum Par Stock)',
+        createSRBtn: 'Create Store Requisition',
+        dashTitle: 'Executive Banquet Dashboard',
+        dashSubtitle: 'Real-time integration across Banquet Revenue, Guest Supplies & Crew Cost, Venues, Inventory, and Store Requisitions',
+        allPeriods: 'All Periods',
+        newBanquetEvent: 'New Banquet Event',
+        kpiRevenue: 'Banquet Revenue',
+        kpiExpense: 'Supplies & Crew Cost',
+        kpiRatio: 'Expense Ratio',
+        kpiRatioBench: 'USALI Benchmark: 3.0% – 6.0%',
+        kpiEvents: 'Total Banquet Events',
+        kpiInventory: 'Inventory & SR',
+        venueChartTitle: 'Revenue & Expense Performance by Venue',
+        venueChartSub: 'Package revenue vs. meeting amenities & crew expense across venues',
+        catChartTitle: 'Supplies Expense by Category',
+        catChartSub: 'Cost distribution across banquet & meeting categories',
+        ledgerTitle: 'Recent Banquet Event & Cost Ledger',
+        ledgerSub: 'Automatically deducts stock from Master Inventory when saved',
+        dashSearchPlaceholder: 'Search company, venue, or PIC...',
+        colDateEvent: 'Date & Event',
+        colVenuePic: 'Venue & PIC',
+        colRevenue: 'Revenue',
+        colTotalCost: 'Total Cost',
+        colRatio: 'Ratio',
+        topConsumedTitle: 'Top Consumed Meeting Amenities',
+        topConsumedSub: 'Highest cost-driving supplies across events',
+        openFullInventory: 'Open Full 100+ Master Inventory →',
+        eventsTitle: 'Banquet Events & Amenities Allocation',
+        eventsSubtitle: 'Manage company events, packages, venues, staff in charge, and automatic inventory stock deduction',
+        addBanquetEvent: 'Add Banquet Event',
+        eventSearchPlaceholder: 'Search event name, company, or Staff in Charge...',
+        allPackages: 'All Packages',
+        colCompany: 'Company / Client',
+        colPkgPax: 'Package & Pax',
+        colSuppliesCrewCost: 'Supplies & Crew Cost',
+        colSetupRatio: 'Setup Ratio',
+        colCostPct: 'Cost %',
+        colActions: 'Actions',
+        invTitle: 'Master Inventory — Meeting Amenities & Supplies',
+        invSubtitle: '100 standard hotel banquet & meeting amenity items plus custom items, par levels, and SR stock additions',
+        lowStockSRBtn: 'Create / Low Stock SR',
+        addCustomItemBtn: '+ Add Custom Item',
+        invSearchPlaceholder: 'Search SKU or amenity name...',
+        allCategories100: 'All Categories (100+ Items)',
+        allStockStatus: 'All Stock Status',
+        lowStockOption: 'Low Stock (< Min Par)',
+        healthyStockOption: 'Healthy Stock',
+        colSkuItem: 'SKU & Item Name',
+        colCategory: 'Category',
+        colUnitCost: 'Unit Cost',
+        colCurrentStock: 'Current Stock',
+        colMinPar: 'Min Par',
+        colStockValue: 'Stock Value',
+        colStatus: 'Status',
+        srTitle: 'Store Requisition (SR) & Stock Opname',
+        srSubtitle: 'Submit Store Requisitions, verify & receive goods from General Store into Master Inventory, and sync physical Opname',
+        newSRBtn: '+ New Store Requisition (SR)',
+        srWorkflowTitle: 'Standard Banquet SR Receiving Workflow',
+        srWorkflowDesc: '1. Generate SR (status: PENDING / SUBMITTED) → 2. When General Store delivers items, Banquet PIC clicks "Receive SR & Add to Stock" to verify actual received quantities → 3. Master Inventory & Warehouse Stock Summary update automatically.',
+        srRegisterTitle: 'Store Requisition (SR) Register',
+        srRegisterSub: 'Verify incoming deliveries from General Store to increment Banquet Warehouse stock',
+        colSrNoDate: 'SR Number & Date',
+        colSrItems: 'Requested / Received Items',
+        colEstCost: 'Est. Cost',
+        opnameTitle: 'Physical Stock Opname',
+        opnameSub: 'Enter physical counts. Any item below Par Stock triggers an SR pop-up.',
+        liveSyncBadge: 'Live Sync',
+        opnameFilterPlaceholder: 'Filter item in Stock Opname...',
+        variancesLabel: 'Variances:',
+        saveSyncOpname: 'Save & Sync Opname',
+        sumTitle: 'Warehouse Stock Summary & Movement Ledger',
+        sumSubtitle: 'Complete post-event warehouse balance, SR inflows, event deductions, category valuation, and audit trail',
+        exportSummaryCsv: 'Export Stock Summary CSV',
+        sumKpiValTitle: 'Total Inventory Valuation',
+        sumKpiInTitle: 'Total Received via SR (+)',
+        sumKpiOutTitle: 'Total Consumed in Events (-)',
+        sumKpiHealthTitle: 'Warehouse Stock Health',
+        catSummaryTitle: 'Category-Level Warehouse Summary',
+        catSummarySub: 'Aggregated inflows (SR), outflows (Banquet Events), current remaining balance, and valuation per category',
+        colAmenityCat: 'Amenity Category',
+        colSkuCount: 'SKU Count',
+        colTotalInSr: '(+) Total In (SR)',
+        colTotalOutEv: '(-) Total Out (Events)',
+        colCurrentBal: 'Current Balance',
+        colRemVal: 'Remaining Stock Value',
+        itemizedSummaryTitle: 'Itemized Warehouse Stock Balance & Movement',
+        itemizedSummarySub: 'Opening Stock + Received via SR − Used in Events = Current Remaining Warehouse Stock',
+        sumSearchPlaceholder: 'Search SKU or item name...',
+        allCategories: 'All Categories',
+        allStatus: 'All Status',
+        belowParNeedSr: 'Below Par / Need SR',
+        healthyOption: 'Healthy',
+        highUsageOption: 'High Consumption (>0 Used)',
+        colUnit: 'Unit',
+        colOpening: 'Opening',
+        colSrIn: '(+) SR In',
+        colEventsOut: '(-) Events Out',
+        auditTitle: 'Stock Movement Audit Trail (Inflows & Outflows)',
+        auditSub: 'Chronological log of all SR stock additions and Banquet Event deductions',
+        colDateRef: 'Date & Reference',
+        colMoveType: 'Movement Type',
+        colItemDesc: 'Item Description',
+        colQtyChange: 'Qty Change',
+        colPicNotes: 'PIC / Notes',
+        eventModalTitle: 'Banquet Event Entry',
+        eventModalSubtitle: 'Dynamic package ratio guardrail & automatic Master Inventory stock deduction',
+        sec1Title: '1. Client, Venue & Banquet Package Details',
+        lblEventName: 'Event Name *',
+        lblCompany: 'Company / Organization Name *',
+        lblEventDate: 'Event Date *',
+        lblVenue: 'Venue / Function Room *',
+        lblPackage: 'Package *',
+        lblPax: 'Pax Count *',
+        lblPricePax: 'Price / Pax (IDR) *',
+        sec2Title: '2. Staff in Charge (PIC) & Casual Crew Cost',
+        lblAssignedStaff: 'Assigned Staff in Charge',
+        customStaffLabel: '+ Custom Staff',
+        customStaffPlaceholder: 'Type additional staff names manually (comma-separated if multiple)...',
+        lblCrewCost: 'Casual / Extra Crew Cost (IDR)',
+        crewCostHint: 'Optional casual / daily worker cost',
+        sec3Title: '3. Meeting Amenities Ratio Guardrail & Setup Control',
+        sec3Sub: 'Every item is validated against the active package ratio. Exceeding allowed qty triggers a RED Over-Setup warning & mandatory remark.',
+        autoApplyRatioBtn: 'Auto-Apply Package Ratio',
+        addSupplyRowBtn: '+ Add Supply Row',
+        colMasterItemCustom: 'Master Inventory Item / Custom',
+        colStock: 'Stock',
+        colMaxAllowed: 'Max Allowed (Ratio)',
+        colUsedQty: 'Used Qty',
+        colRatioStatus: 'Ratio Status',
+        colSetupRemark: 'Setup Remark (Mandatory if OVER)',
+        colSubtotal: 'Subtotal',
+        setupRatioAuditLabel: 'Setup Ratio Audit:',
+        overCostImpactLabel: 'Over-Setup Cost Impact:',
+        finTotalRev: 'Total Revenue',
+        finTotalExp: 'Total Expense',
+        finCostRatio: 'Cost Ratio',
+        finNetContrib: 'Net Contribution',
+        cancelBtn: 'Cancel',
+        saveEventDeductBtn: 'Save Event & Deduct Stock',
+        invModalTitle: 'Add Custom Inventory Item',
+        lblSku: 'SKU Code *',
+        lblItemName: 'Amenity / Supply Item Name *',
+        customItemPlaceholder: 'Type custom item name (e.g. VIP Delegate Leather Folder)',
+        lblUnitCostIdr: 'Unit Cost (IDR) *',
+        lblDefaultRatio: 'Default Ratio / Pax',
+        saveItemBtn: 'Save Item',
+        srModalTitle: 'Store Requisition (SR) — Request to General Store',
+        srModalSub: 'Submit SR as Pending; once General Store delivers, verify & receive stock into Master Inventory',
+        lblSrDocNo: 'SR Document No.',
+        lblRequestedBy: 'Requested By (Banquet PIC)',
+        srFilterPlaceholder: 'Filter items in this SR...',
+        showAll100Btn: 'Show All 100+ Items',
+        colItem: 'Item',
+        colStockPar: 'Stock / Par',
+        colReqQty: 'Request Qty',
+        totalEstSrLabel: 'Total Estimated SR Value:',
+        closeBtn: 'Close',
+        submitSrBtn: 'Submit SR (Pending General Store)',
+        receiveModalTitle: 'Receive SR & Add to Master Inventory',
+        lblReceivedBy: 'Received By (Banquet Staff PIC) *',
+        lblDoNote: 'DO / Store Delivery Reference Note',
+        doNotePlaceholder: 'e.g. DO-GS-1206 / Complete delivery',
+        colRequestedQty: 'Requested Qty',
+        colActualReceived: 'Actual Received Qty',
+        confirmReceiveBtn: 'Confirm Receipt & Update Inventory',
+        withinRatioText: 'Within Package Ratio'
+      },
+      id: {
+        brandSubtitle: 'Platinum Hotel & Convention Hall Balikpapan',
+        appTitle: 'Kontrol Biaya Banquet & Inventaris',
+        navDashboard: 'Dashboard',
+        navEvents: 'Event',
+        navInventory: 'Inventaris',
+        navSR: 'SR & Opname',
+        navSummary: 'Ringkasan Stok',
+        mobHome: 'Beranda',
+        mobSr: 'SR/Opname',
+        mobSummary: 'Ringkasan',
+        printReportTitle: 'Cetak Laporan Eksekutif',
+        exportCsvTitle: 'Ekspor CSV Event',
+        resetDemo: 'Reset Demo',
+        lowStockBannerTitle: 'Peringatan Stok Rendah (Di Bawah Minimum Par Stock)',
+        createSRBtn: 'Buat Store Requisition (SR)',
+        dashTitle: 'Dashboard Eksekutif Banquet',
+        dashSubtitle: 'Integrasi real-time Pendapatan Banquet, Biaya Perlengkapan & Kru, Venue, Inventaris, dan Store Requisition',
+        allPeriods: 'Semua Periode',
+        newBanquetEvent: 'Event Banquet Baru',
+        kpiRevenue: 'Pendapatan Banquet',
+        kpiExpense: 'Biaya Perlengkapan & Kru',
+        kpiRatio: 'Rasio Biaya',
+        kpiRatioBench: 'Standar USALI: 3,0% – 6,0%',
+        kpiEvents: 'Total Event Banquet',
+        kpiInventory: 'Inventaris & SR',
+        venueChartTitle: 'Performa Pendapatan & Biaya per Venue',
+        venueChartSub: 'Pendapatan paket vs. biaya amenities meeting & kru di tiap ruangan',
+        catChartTitle: 'Biaya Perlengkapan per Kategori',
+        catChartSub: 'Distribusi biaya pada kategori amenities & banquet',
+        ledgerTitle: 'Buku Besar Event & Biaya Banquet Terbaru',
+        ledgerSub: 'Otomatis memotong stok Master Inventory saat event disimpan',
+        dashSearchPlaceholder: 'Cari perusahaan, venue, atau PIC...',
+        colDateEvent: 'Tanggal & Event',
+        colVenuePic: 'Venue & PIC',
+        colRevenue: 'Pendapatan',
+        colTotalCost: 'Total Biaya',
+        colRatio: 'Rasio',
+        topConsumedTitle: 'Amenities Meeting Terbanyak Dipakai',
+        topConsumedSub: 'Item perlengkapan dengan biaya tertinggi di seluruh event',
+        openFullInventory: 'Buka Master Inventory Lengkap (100+ Item) →',
+        eventsTitle: 'Event Banquet & Alokasi Amenities',
+        eventsSubtitle: 'Kelola event perusahaan, paket, venue, staf penanggung jawab, dan pemotongan stok otomatis',
+        addBanquetEvent: 'Tambah Event Banquet',
+        eventSearchPlaceholder: 'Cari nama event, perusahaan, atau Staff in Charge...',
+        allPackages: 'Semua Paket',
+        colCompany: 'Perusahaan / Klien',
+        colPkgPax: 'Paket & Pax',
+        colSuppliesCrewCost: 'Biaya Amenities & Kru',
+        colSetupRatio: 'Rasio Set-Up',
+        colCostPct: '% Biaya',
+        colActions: 'Aksi',
+        invTitle: 'Master Inventory — Amenities Meeting & Perlengkapan',
+        invSubtitle: '100 item standar amenities meeting & banquet hotel plus item custom, par stok, dan penambahan stok SR',
+        lowStockSRBtn: 'Buat / SR Stok Rendah',
+        addCustomItemBtn: '+ Tambah Item Custom',
+        invSearchPlaceholder: 'Cari kode SKU atau nama amenities...',
+        allCategories100: 'Semua Kategori (100+ Item)',
+        allStockStatus: 'Semua Status Stok',
+        lowStockOption: 'Stok Rendah (< Min Par)',
+        healthyStockOption: 'Stok Aman',
+        colSkuItem: 'SKU & Nama Item',
+        colCategory: 'Kategori',
+        colUnitCost: 'Harga Satuan',
+        colCurrentStock: 'Stok Saat Ini',
+        colMinPar: 'Min Par',
+        colStockValue: 'Nilai Stok',
+        colStatus: 'Status',
+        srTitle: 'Store Requisition (SR) & Stock Opname',
+        srSubtitle: 'Ajukan Store Requisition, verifikasi & terima barang dari General Store ke Master Inventory, serta sinkronkan Opname fisik',
+        newSRBtn: '+ Store Requisition (SR) Baru',
+        srWorkflowTitle: 'Alur Standar Penerimaan Barang SR Banquet',
+        srWorkflowDesc: '1. Buat SR (status: MENUNGGU / DIAJUKAN) → 2. Saat barang dikirim General Store, PIC Banquet klik "Terima SR & Tambah Stok" untuk verifikasi jumlah diterima → 3. Master Inventory & Ringkasan Stok Gudang otomatis bertambah.',
+        srRegisterTitle: 'Daftar Store Requisition (SR)',
+        srRegisterSub: 'Verifikasi barang masuk dari General Store untuk menambah stok Gudang Banquet',
+        colSrNoDate: 'Nomor SR & Tanggal',
+        colSrItems: 'Item Diminta / Diterima',
+        colEstCost: 'Est. Biaya',
+        opnameTitle: 'Stock Opname Fisik',
+        opnameSub: 'Masukkan hasil hitung fisik. Item di bawah Par Stok otomatis memicu pop-up SR.',
+        liveSyncBadge: 'Sinkron Langsung',
+        opnameFilterPlaceholder: 'Filter item di Stock Opname...',
+        variancesLabel: 'Selisih:',
+        saveSyncOpname: 'Simpan & Sinkronkan Opname',
+        sumTitle: 'Ringkasan Stok Gudang & Mutasi Barang',
+        sumSubtitle: 'Saldo akhir gudang setelah event, barang masuk SR, pemakaian event, nilai stok per kategori, dan jejak audit',
+        exportSummaryCsv: 'Ekspor CSV Ringkasan Stok',
+        sumKpiValTitle: 'Total Nilai Inventaris',
+        sumKpiInTitle: 'Total Masuk via SR (+)',
+        sumKpiOutTitle: 'Total Terpakai di Event (-)',
+        sumKpiHealthTitle: 'Kesehatan Stok Gudang',
+        catSummaryTitle: 'Ringkasan Gudang per Kategori',
+        catSummarySub: 'Akumulasi barang masuk (SR), keluar (Event Banquet), sisa stok terkini, dan nilai per kategori',
+        colAmenityCat: 'Kategori Amenities',
+        colSkuCount: 'Jumlah SKU',
+        colTotalInSr: '(+) Masuk (SR)',
+        colTotalOutEv: '(-) Keluar (Event)',
+        colCurrentBal: 'Sisa Stok',
+        colRemVal: 'Nilai Sisa Stok',
+        itemizedSummaryTitle: 'Rincian Saldo & Mutasi Stok Gudang per Item',
+        itemizedSummarySub: 'Stok Awal + Diterima via SR − Dipakai Event = Sisa Stok Gudang Saat Ini',
+        sumSearchPlaceholder: 'Cari SKU atau nama item...',
+        allCategories: 'Semua Kategori',
+        allStatus: 'Semua Status',
+        belowParNeedSr: 'Di Bawah Par / Perlu SR',
+        healthyOption: 'Aman',
+        highUsageOption: 'Sering Dipakai (>0 Terpakai)',
+        colUnit: 'Satuan',
+        colOpening: 'Awal',
+        colSrIn: '(+) Masuk SR',
+        colEventsOut: '(-) Keluar Event',
+        auditTitle: 'Jejak Audit Mutasi Stok (Masuk & Keluar)',
+        auditSub: 'Catatan kronologis seluruh penambahan stok dari SR dan pemotongan stok oleh Event Banquet',
+        colDateRef: 'Tanggal & Referensi',
+        colMoveType: 'Jenis Mutasi',
+        colItemDesc: 'Deskripsi Item',
+        colQtyChange: 'Perubahan Qty',
+        colPicNotes: 'PIC / Catatan',
+        eventModalTitle: 'Input Event Banquet',
+        eventModalSubtitle: 'Kontrol rasio paket otomatis & pemotongan stok Master Inventory',
+        sec1Title: '1. Detail Klien, Venue & Paket Banquet',
+        lblEventName: 'Nama Event *',
+        lblCompany: 'Nama Perusahaan / Instansi *',
+        lblEventDate: 'Tanggal Event *',
+        lblVenue: 'Venue / Ruangan *',
+        lblPackage: 'Paket *',
+        lblPax: 'Jumlah Pax *',
+        lblPricePax: 'Harga / Pax (IDR) *',
+        sec2Title: '2. Staff in Charge (PIC) & Biaya Kru Tambahan',
+        lblAssignedStaff: 'Staff in Charge Bertugas',
+        customStaffLabel: '+ Staf Custom',
+        customStaffPlaceholder: 'Ketik nama staf tambahan manual (pisahkan koma jika lebih dari satu)...',
+        lblCrewCost: 'Biaya Casual / Kru Tambahan (IDR)',
+        crewCostHint: 'Opsional biaya tenaga casual / harian',
+        sec3Title: '3. Kontrol Rasio Amenities Meeting & Batas Set-Up',
+        sec3Sub: 'Setiap item divalidasi terhadap rasio paket aktif. Melebihi batas rasio memicu peringatan MERAH Over-Setup & wajib mengisi catatan.',
+        autoApplyRatioBtn: 'Terapkan Rasio Paket',
+        addSupplyRowBtn: '+ Tambah Baris Item',
+        colMasterItemCustom: 'Item Master Inventory / Custom',
+        colStock: 'Stok',
+        colMaxAllowed: 'Maks Rasio',
+        colUsedQty: 'Qty Dipakai',
+        colRatioStatus: 'Status Rasio',
+        colSetupRemark: 'Catatan Set-Up (Wajib jika OVER)',
+        colSubtotal: 'Subtotal',
+        setupRatioAuditLabel: 'Audit Rasio Set-Up:',
+        overCostImpactLabel: 'Dampak Biaya Over-Setup:',
+        finTotalRev: 'Total Pendapatan',
+        finTotalExp: 'Total Biaya',
+        finCostRatio: 'Rasio Biaya',
+        finNetContrib: 'Kontribusi Bersih',
+        cancelBtn: 'Batal',
+        saveEventDeductBtn: 'Simpan Event & Potong Stok',
+        invModalTitle: 'Tambah Item Inventaris Custom',
+        lblSku: 'Kode SKU *',
+        lblItemName: 'Nama Amenities / Perlengkapan *',
+        customItemPlaceholder: 'Ketik nama item custom (mis. Map Kulit Delegasi VIP)',
+        lblUnitCostIdr: 'Harga Satuan (IDR) *',
+        lblDefaultRatio: 'Rasio Standar / Pax',
+        saveItemBtn: 'Simpan Item',
+        srModalTitle: 'Store Requisition (SR) — Permintaan ke General Store',
+        srModalSub: 'Ajukan SR sebagai Pending; setelah barang tiba dari General Store, verifikasi & masukkan ke Master Inventory',
+        lblSrDocNo: 'No. Dokumen SR',
+        lblRequestedBy: 'Diminta Oleh (PIC Banquet)',
+        srFilterPlaceholder: 'Filter item pada SR ini...',
+        showAll100Btn: 'Tampilkan Semua (100+ Item)',
+        colItem: 'Item',
+        colStockPar: 'Stok / Par',
+        colReqQty: 'Qty Diminta',
+        totalEstSrLabel: 'Total Estimasi Nilai SR:',
+        closeBtn: 'Tutup',
+        submitSrBtn: 'Ajukan SR (Menunggu General Store)',
+        receiveModalTitle: 'Terima SR & Masukkan ke Master Inventory',
+        lblReceivedBy: 'Diterima Oleh (PIC Banquet) *',
+        lblDoNote: 'Catatan Surat Jalan / Pengiriman Store',
+        doNotePlaceholder: 'mis. DO-GS-1206 / Barang lengkap',
+        colRequestedQty: 'Qty Diminta',
+        colActualReceived: 'Qty Fisik Diterima',
+        confirmReceiveBtn: 'Konfirmasi Terima & Tambah Stok',
+        withinRatioText: 'Sesuai Rasio Paket'
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function applyLanguageUI() {
+      document.documentElement.lang = currentLang;
+      const btnEn = document.getElementById('lang-btn-en');
+      const btnId = document.getElementById('lang-btn-id');
+      if (btnEn && btnId) {
+        if (currentLang === 'en') {
+          btnEn.className = 'px-2.5 py-1 rounded-lg bg-white text-[#0F4C81] font-medium transition whitespace-nowrap';
+          btnId.className = 'px-2.5 py-1 rounded-lg text-sky-100 hover:text-white font-light transition whitespace-nowrap';
+        } else {
+          btnId.className = 'px-2.5 py-1 rounded-lg bg-white text-[#0F4C81] font-medium transition whitespace-nowrap';
+          btnEn.className = 'px-2.5 py-1 rounded-lg text-sky-100 hover:text-white font-light transition whitespace-nowrap';
+        }
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', t(key));
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', t(key));
+      });
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'en' && lang !== 'id') return;
+      currentLang = lang;
+      localStorage.setItem('ph_bnq_lang_v1', lang);
+      applyLanguageUI();
+      refreshAllViews();
+      showToast(lang === 'id' ? 'Bahasa diubah ke Bahasa Indonesia.' : 'Language switched to English.', 'info');
+    }
+
     // =========================================================================
     // 1. VENUES, STAFF, RATIO FORMULAS & 100 HOTEL MEETING AMENITIES CATALOG
     // =========================================================================
@@ -1765,12 +2182,14 @@
       const pax = Number(document.getElementById('evPax').value) || 0;
       const profile = PACKAGE_RATIO_PROFILES[pkg] || PACKAGE_RATIO_PROFILES['Custom Package'];
       const banner = document.getElementById('packageRatioBanner');
+      const label = currentLang === 'id' ? 'Rumus Rasio Aktif' : 'Active Ratio Formula';
+      const badgeText = currentLang === 'id' ? 'Kontrol Aktif' : 'Guardrail Active';
       banner.innerHTML = `
         <div>
-          <span class="font-extrabold text-[#0F4C81] uppercase tracking-wider">Active Ratio Formula (${pkg} • ${pax} Pax):</span>
-          <span class="text-slate-700 font-medium ml-1">${profile.description}</span>
+          <span class="font-medium text-[#0F4C81] uppercase tracking-wider">${label} (${pkg} • ${pax} Pax):</span>
+          <span class="text-slate-700 font-light ml-1">${profile.description}</span>
         </div>
-        <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#0F4C81] font-bold shrink-0">Guardrail Active</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#0F4C81] font-normal shrink-0">${badgeText}</span>
       `;
     }
 
@@ -1863,8 +2282,12 @@
         mobLow.classList.remove('hidden');
         banner.classList.remove('hidden');
         const preview = lowItems.slice(0, 4).map(i => `${i.name} (${i.stock}/${i.par} ${i.unit})`).join(', ');
-        const extra = lowItems.length > 4 ? ` +${lowItems.length - 4} more` : '';
-        document.getElementById('criticalStockBannerText').textContent = `${lowItems.length} item(s) below minimum par: ${preview}${extra}`;
+        const extra = lowItems.length > 4
+          ? (currentLang === 'id' ? ` +${lowItems.length - 4} lainnya` : ` +${lowItems.length - 4} more`)
+          : '';
+        document.getElementById('criticalStockBannerText').textContent = currentLang === 'id'
+          ? `${lowItems.length} item di bawah minimum par: ${preview}${extra}`
+          : `${lowItems.length} item(s) below minimum par: ${preview}${extra}`;
       } else {
         deskLow.classList.add('hidden');
         mobLow.classList.add('hidden');
@@ -2429,6 +2852,7 @@
       const price = Number(document.getElementById('evPrice').value) || 0;
       const crewCost = Number(document.getElementById('evCrewCost').value) || 0;
       const revenue = pax * price;
+      const idealRemarkText = t('withinRatioText');
 
       let suppliesTotal = 0;
       let idealRows = 0;
@@ -2469,25 +2893,27 @@
           tr.classList.add('bg-rose-50/70');
           tr.classList.remove('bg-emerald-50/20');
           ratioBadge.textContent = `OVER (+${excess} / +${excessPct}%)`;
-          ratioBadge.className = 'supply-ratio-badge px-2.5 py-1 text-[11px] font-extrabold rounded-full bg-rose-600 text-white tabular-nums whitespace-nowrap';
+          ratioBadge.className = 'supply-ratio-badge px-2.5 py-1 text-[11px] font-medium rounded-full bg-rose-600 text-white';
 
-          remarkInput.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'font-semibold');
+          remarkInput.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'font-normal');
           remarkInput.classList.remove('border-slate-300');
-          if (remarkInput.value === 'Within Package Ratio') {
+          if (remarkInput.value === 'Within Package Ratio' || remarkInput.value === 'Sesuai Rasio Paket') {
             remarkInput.value = '';
           }
-          remarkInput.placeholder = 'REQUIRED: Explain over-setup (e.g. VIP request)...';
+          remarkInput.placeholder = currentLang === 'id'
+            ? 'WAJIB: Alasan over-setup (mis. permintaan VIP)...'
+            : 'REQUIRED: Explain over-setup (e.g. VIP request)...';
         } else {
           idealRows++;
           tr.classList.remove('bg-rose-50/70');
           tr.classList.add('bg-emerald-50/20');
           ratioBadge.textContent = `IDEAL (${qty}/${allowedQty})`;
-          ratioBadge.className = 'supply-ratio-badge px-2.5 py-1 text-[11px] font-extrabold rounded-full bg-emerald-100 text-emerald-700 tabular-nums whitespace-nowrap';
+          ratioBadge.className = 'supply-ratio-badge px-2.5 py-1 text-[11px] font-normal rounded-full bg-emerald-100 text-emerald-700';
 
-          remarkInput.classList.remove('border-rose-500', 'bg-rose-50', 'text-rose-900', 'font-semibold');
+          remarkInput.classList.remove('border-rose-500', 'bg-rose-50', 'text-rose-900', 'font-normal');
           remarkInput.classList.add('border-slate-300');
           if (!remarkInput.value.trim()) {
-            remarkInput.value = 'Within Package Ratio';
+            remarkInput.value = idealRemarkText;
           }
         }
 
@@ -2497,20 +2923,24 @@
       });
 
       const auditBar = document.getElementById('setupControlSummaryBar');
-      document.getElementById('setupIdealCountBadge').textContent = `${idealRows} Ideal Item(s)`;
+      document.getElementById('setupIdealCountBadge').textContent = currentLang === 'id'
+        ? `${idealRows} Item Ideal`
+        : `${idealRows} Ideal Item(s)`;
       const overBadge = document.getElementById('setupOverCountBadge');
-      overBadge.textContent = `${overRows} Over-Ratio Item(s)`;
+      overBadge.textContent = currentLang === 'id'
+        ? `${overRows} Item Over-Rasio`
+        : `${overRows} Over-Ratio Item(s)`;
       const overCostEl = document.getElementById('setupOverCostImpact');
       overCostEl.textContent = formatIDR(overCostImpact);
 
       if (overRows > 0) {
         auditBar.className = 'rounded-2xl p-3.5 border border-rose-300 bg-rose-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
-        overBadge.className = 'px-2.5 py-1 rounded-full bg-rose-600 text-white font-extrabold tabular-nums';
-        overCostEl.className = 'text-rose-700 font-extrabold tabular-nums';
+        overBadge.className = 'px-2.5 py-1 rounded-full bg-rose-600 text-white font-medium';
+        overCostEl.className = 'text-rose-700 font-medium tabular-nums';
       } else {
         auditBar.className = 'rounded-2xl p-3.5 border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
-        overBadge.className = 'px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-bold tabular-nums';
-        overCostEl.className = 'text-emerald-700 font-extrabold tabular-nums';
+        overBadge.className = 'px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-normal';
+        overCostEl.className = 'text-emerald-700 font-medium tabular-nums';
       }
 
       const totalExpense = suppliesTotal + crewCost;
@@ -3544,20 +3974,21 @@
     // 12. INITIALIZATION
     // =========================================================================
     function refreshAllViews() {
-      populateVenueDropdowns();
-      updateGlobalBadges();
-      renderDashboard();
-      renderEventsTable();
-      renderInventoryTable();
-      renderSRTable();
-      renderOpnameList();
-      renderStockSummary();
-    }
+    applyLanguageUI();
+    populateVenueDropdowns();
+    updateGlobalBadges();
+    renderDashboard();
+    renderEventsTable();
+    renderInventoryTable();
+    renderSRTable();
+    renderOpnameList();
+    renderStockSummary();
+  }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      refreshAllViews();
-    });
-  </script>
+  window.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    refreshAllViews();
+  });
+</script>
 </body>
 </html>
