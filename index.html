@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Banquet Expense & Inventory Control — Platinum Hotel Balikpapan</title>
 
-  <!-- Favicon SVG Data-URI Utama (Langsung muncul di semua browser tanpa tergantung file eksternal) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Cpath d='M32 10L54 32L32 54L10 32L32 10Z' fill='none' stroke='%23c5a059' stroke-width='4.5'/%3E%3Cpath d='M32 19L45 32L32 45L19 32L32 19Z' fill='%23c5a059'/%3E%3C/svg%3E" />
-  <link rel="alternate icon" type="image/jpeg" href="favicon.jpg" />
-  <link rel="apple-touch-icon" href="Logo.png" />
+  <!-- Favicon Utama (SVG Data-URI Platinum + Fallback file favicon.jpg / Logo.png) -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Cpath d='M32 10L54 32L32 54L10 32L32 10Z' fill='none' stroke='%23c5a059' stroke-width='4.5'/%3E%3Cpath d='M32 19L45 32L32 45L19 32L32 19Z' fill='%23c5a059'/%3E%3C/svg%3E" />
+  <link rel="alternate icon" type="image/jpeg" href="favicon.jpg?v=20261206" />
+  <link rel="apple-touch-icon" href="Logo.png?v=20261206" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,6 +129,8 @@
       cursor: pointer;
       font-size: 15px;
     }
+
+    .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
 
     .header-title-block {
       width: 100%;
@@ -269,6 +271,24 @@
 
     @media (min-width: 768px) { .form-control { font-size: 13px; } }
 
+    /* Ratio terkunci */
+    .ratio-locked-box {
+      min-height: 40px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      user-select: none;
+      cursor: not-allowed;
+    }
+
     /* ================= BUTTONS ================= */
     .btn {
       min-height: 40px;
@@ -391,7 +411,7 @@
 
     .amenity-row {
       display: grid;
-      grid-template-columns: 2.2fr 0.8fr 0.9fr 1fr 0.9fr auto;
+      grid-template-columns: 2.2fr 0.85fr 0.9fr 1fr 0.95fr auto;
       gap: 8px;
       align-items: center;
       background: #ffffff;
@@ -402,9 +422,7 @@
     }
 
     @media (max-width: 720px) {
-      .amenity-row {
-        grid-template-columns: 1fr 1fr;
-      }
+      .amenity-row { grid-template-columns: 1fr 1fr; }
       .amenity-row .am-select-wrap { grid-column: 1 / -1; }
     }
 
@@ -701,7 +719,7 @@
     </section>
   </main>
 
-  <!-- MODAL: NEW / EDIT BANQUET EVENT WITH FULL GUEST AMENITIES & PACKAGE RATIO -->
+  <!-- MODAL: NEW / EDIT BANQUET EVENT WITH LOCKED PACKAGE RATIO -->
   <div class="modal-backdrop" id="eventModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -800,12 +818,12 @@
           </div>
         </div>
 
-        <!-- GUEST AMENITIES USAGE & IDEAL RATIO CALCULATOR -->
+        <!-- GUEST AMENITIES USAGE & LOCKED IDEAL RATIO CALCULATOR -->
         <div class="amenity-builder-box">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <div>
-              <strong style="font-size:13px; color:var(--navy-dark);">Guest Amenities &amp; Supplies Usage (Package Ratio Check)</strong><br>
-              <small style="color:var(--text-muted);">Ideal Qty = Pax &times; Package Ratio. Remarks automatically flag IDEAL or OVER RATIO.</small>
+              <strong style="font-size:13px; color:var(--navy-dark);">Guest Amenities &amp; Supplies Usage (Locked Package Ratio)</strong><br>
+              <small style="color:var(--text-muted);">Ratio per Pax is locked to the selected Meeting Package. Ideal Qty = Pax &times; Ratio.</small>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn btn-outline btn-sm" onclick="applyPackageRatioDefaults()">Reset to Package Ideal</button>
@@ -813,12 +831,12 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns: 2.2fr 0.8fr 0.9fr 1fr 0.9fr 34px; gap:8px; font-size:10px; font-weight:700; color:var(--text-muted); padding:0 8px 4px 8px;">
+          <div style="display:grid; grid-template-columns: 2.2fr 0.85fr 0.9fr 1fr 0.95fr 34px; gap:8px; font-size:10px; font-weight:700; color:var(--text-muted); padding:0 8px 4px 8px;">
             <span>AMENITY ITEM</span>
-            <span>RATIO / PAX</span>
+            <span style="text-align:center;">LOCKED RATIO</span>
             <span>IDEAL QTY</span>
             <span>ACTUAL USED</span>
-            <span>REMARK</span>
+            <span style="text-align:center;">REMARK</span>
             <span></span>
           </div>
 
@@ -874,7 +892,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Default Ratio / Pax</label>
-            <input type="number" step="0.1" id="newInvRatio" class="form-control" value="1" min="0" required />
+            <input type="number" step="0.05" id="newInvRatio" class="form-control" value="1" min="0" required />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -936,7 +954,7 @@
   </div>
 
   <script>
-    // ================= LOGO MULTI-PATH FALLBACK =================
+    // ================= LOGO & FAVICON LOADER =================
     const logoCandidates = ['Logo.png', 'logo.png', 'logo-platinum.png', 'LOGO.png'];
     let logoTryIndex = 0;
 
@@ -949,6 +967,19 @@
         document.getElementById('svgLogoFallback').style.display = 'flex';
       }
     }
+
+    // Jika favicon.jpg tersedia di server, tingkatkan menjadi ikon utama; jika tidak, tetap pakai SVG berlian Platinum
+    (function syncFaviconIfAvailable() {
+      const testImg = new Image();
+      testImg.onload = function () {
+        const fav = document.getElementById('dynamicFavicon');
+        if (fav) {
+          fav.type = 'image/jpeg';
+          fav.href = 'favicon.jpg?v=20261206';
+        }
+      };
+      testImg.src = 'favicon.jpg?v=20261206';
+    })();
 
     // ================= MASTER GUEST AMENITIES & PACKAGE RATIOS =================
     const defaultInventory = [
@@ -964,7 +995,6 @@
       { id: 'INV-10', name: 'Wet Tissue / Refreshing Towel', category: 'Tableware & Tissue', unit: 'Pcs', par: 1000, stock: 760, cost: 1200, defaultRatio: 1 }
     ];
 
-    // Ratio standar per Pax berdasarkan Package Meeting
     const packageRatios = {
       'Half Day Meeting': [
         { invId: 'INV-01', ratio: 1 },
@@ -1063,17 +1093,17 @@
       }
     ];
 
-    let inventory = JSON.parse(localStorage.getItem('phb_inv_v3')) || defaultInventory;
-    let events = JSON.parse(localStorage.getItem('phb_events_v3')) || defaultEvents;
-    let srList = JSON.parse(localStorage.getItem('phb_sr_v3')) || defaultSRs;
+    let inventory = JSON.parse(localStorage.getItem('phb_inv_v4')) || defaultInventory;
+    let events = JSON.parse(localStorage.getItem('phb_events_v4')) || defaultEvents;
+    let srList = JSON.parse(localStorage.getItem('phb_sr_v4')) || defaultSRs;
 
     let revCostChartInstance = null;
     let venueShareChartInstance = null;
 
     function saveData() {
-      localStorage.setItem('phb_inv_v3', JSON.stringify(inventory));
-      localStorage.setItem('phb_events_v3', JSON.stringify(events));
-      localStorage.setItem('phb_sr_v3', JSON.stringify(srList));
+      localStorage.setItem('phb_inv_v4', JSON.stringify(inventory));
+      localStorage.setItem('phb_events_v4', JSON.stringify(events));
+      localStorage.setItem('phb_sr_v4', JSON.stringify(srList));
     }
 
     function formatIDR(num) {
@@ -1081,13 +1111,16 @@
     }
 
     function getRatioBadge(used, ideal) {
-      if (used > ideal) {
-        return `<span class="badge badge-over">OVER +${used - ideal}</span>`;
-      } else if (used === ideal) {
-        return `<span class="badge badge-ideal">IDEAL</span>`;
-      } else {
-        return `<span class="badge badge-under">UNDER -${ideal - used}</span>`;
-      }
+      if (used > ideal) return `<span class="badge badge-over">OVER +${used - ideal}</span>`;
+      if (used === ideal) return `<span class="badge badge-ideal">IDEAL</span>`;
+      return `<span class="badge badge-under">UNDER -${ideal - used}</span>`;
+    }
+
+    function getLockedRatioForItem(invId, pkgName) {
+      const preset = (packageRatios[pkgName] || []).find(p => p.invId === invId);
+      if (preset) return Number(preset.ratio);
+      const inv = inventory.find(i => i.id === invId);
+      return Number(inv?.defaultRatio ?? 1);
     }
 
     // ================= NAVIGATION & LANGUAGE =================
@@ -1220,11 +1253,10 @@
 
       renderCharts(filtered);
 
-      // Dashboard & Events Table with Amenities Ratio Remarks
       document.getElementById('dashEventsBody').innerHTML = filtered.map(ev => {
         const amHtml = (ev.amenities || []).map(a =>
           `<div style="font-size:12px; margin-bottom:3px;">
-            &bull; ${a.name}: <strong>${a.used}</strong> / <span style="color:#64748b">Ideal ${a.ideal} ${a.unit}</span>
+            &bull; ${a.name}: <strong>${a.used}</strong> / <span style="color:#64748b">Ideal ${a.ideal} ${a.unit} (Ratio ${a.ratio})</span>
             ${getRatioBadge(a.used, a.ideal)}
           </div>`
         ).join('');
@@ -1244,7 +1276,7 @@
       document.getElementById('eventsTableBody').innerHTML = filtered.map(ev => {
         const amHtml = (ev.amenities || []).map(a =>
           `<div style="font-size:12px; margin-bottom:3px;">
-            &bull; ${a.name}: <strong>${a.used} ${a.unit}</strong> (Ideal: ${a.ideal}) ${getRatioBadge(a.used, a.ideal)}
+            &bull; ${a.name}: <strong>${a.used} ${a.unit}</strong> (Ideal: ${a.ideal}, Ratio: ${a.ratio}) ${getRatioBadge(a.used, a.ideal)}
           </div>`
         ).join('');
 
@@ -1266,12 +1298,11 @@
         `;
       }).join('');
 
-      // Inventory Table
       document.getElementById('inventoryTableBody').innerHTML = inventory.map(item => {
         const isLow = item.stock < item.par;
         return `
           <tr>
-            <td><strong>${item.name}</strong><br><small style="color:#64748b">${item.id}</small></td>
+            <td><strong>${item.name}</strong><br><small style="color:#64748b">${item.id} &bull; Default Ratio: ${item.defaultRatio ?? 1}</small></td>
             <td>${item.category || 'Guest Amenities'}</td>
             <td>${item.unit}</td>
             <td>${item.par.toLocaleString('id-ID')}</td>
@@ -1286,7 +1317,6 @@
         `;
       }).join('');
 
-      // SR Table
       const pendingCount = srList.filter(s => s.status === 'PENDING').length;
       document.getElementById('srPendingCount').textContent = pendingCount;
 
@@ -1325,7 +1355,6 @@
         `;
       }).join('');
 
-      // Summary Tab
       const invValuation = inventory.reduce((s, i) => s + (i.stock * i.cost), 0);
       document.getElementById('summaryContent').innerHTML = `
         <h3 style="margin-top:0;">Inventory &amp; Cost Overview</h3>
@@ -1335,20 +1364,23 @@
       `;
     }
 
-    // ================= GUEST AMENITIES & PACKAGE RATIO BUILDER =================
+    // ================= LOCKED PACKAGE RATIO BUILDER =================
     function buildInventoryOptions(selectedId) {
       return inventory.map(i =>
         `<option value="${i.id}" ${i.id === selectedId ? 'selected' : ''}>${i.name} (Stock: ${i.stock} ${i.unit})</option>`
       ).join('');
     }
 
-    function addAmenityRow(invId = 'INV-01', ratio = 1, customUsed = null) {
+    function addAmenityRow(invId = 'INV-01', ratio = null, customUsed = null) {
+      const pkgName = document.getElementById('evPackage').value;
+      const lockedRatio = ratio !== null ? Number(ratio) : getLockedRatioForItem(invId, pkgName);
       const pax = Math.max(1, Number(document.getElementById('evPax').value || 100));
-      const ideal = Math.ceil(pax * ratio);
-      const used = customUsed !== null ? customUsed : ideal;
+      const ideal = Math.ceil(pax * lockedRatio);
+      const used = customUsed !== null ? Number(customUsed) : ideal;
 
       const row = document.createElement('div');
       row.className = 'amenity-row';
+      row.dataset.lockedRatio = String(lockedRatio);
       row.innerHTML = `
         <div class="am-select-wrap">
           <select class="form-control am-inv-select" onchange="onAmenityItemChange(this)">
@@ -1356,7 +1388,11 @@
           </select>
         </div>
         <div>
-          <input type="number" step="0.05" min="0" class="form-control am-ratio-input" value="${ratio}" oninput="recalcSingleRow(this.closest('.amenity-row'), true)" title="Ratio per Pax" />
+          <div class="ratio-locked-box" title="Ratio terkunci sesuai paket meeting">
+            <span>&#128274;</span>
+            <span class="am-ratio-val">${lockedRatio}</span>
+          </div>
+          <input type="hidden" class="am-ratio-input" value="${lockedRatio}" />
         </div>
         <div>
           <input type="number" class="form-control am-ideal-input" value="${ideal}" readonly style="background:#f1f5f9;" />
@@ -1374,23 +1410,28 @@
     }
 
     function onAmenityItemChange(sel) {
-      const inv = inventory.find(i => i.id === sel.value);
+      const pkgName = document.getElementById('evPackage').value;
       const row = sel.closest('.amenity-row');
-      if (inv && row) {
-        row.querySelector('.am-ratio-input').value = inv.defaultRatio || 1;
-        recalcSingleRow(row, true);
-      }
+      if (!row) return;
+      const lockedRatio = getLockedRatioForItem(sel.value, pkgName);
+      row.dataset.lockedRatio = String(lockedRatio);
+      row.querySelector('.am-ratio-val').textContent = lockedRatio;
+      row.querySelector('.am-ratio-input').value = lockedRatio;
+      recalcSingleRow(row, true);
     }
 
     function recalcSingleRow(row, syncUsedToIdeal) {
       const pax = Math.max(1, Number(document.getElementById('evPax').value || 1));
-      const ratio = Number(row.querySelector('.am-ratio-input').value || 0);
+      const ratio = Number(row.dataset.lockedRatio ?? row.querySelector('.am-ratio-input').value ?? 0);
+      row.querySelector('.am-ratio-val').textContent = ratio;
+      row.querySelector('.am-ratio-input').value = ratio;
+
       const ideal = Math.ceil(pax * ratio);
       row.querySelector('.am-ideal-input').value = ideal;
 
       const usedInput = row.querySelector('.am-used-input');
       if (syncUsedToIdeal) usedInput.value = ideal;
-      const used = Number(usedInput.value || 0);
+      const used = Math.max(0, Number(usedInput.value || 0));
 
       row.querySelector('.am-remark-cell').innerHTML = getRatioBadge(used, ideal);
       updateModalCostPreview();
@@ -1460,7 +1501,6 @@
       e.preventDefault();
       const editId = document.getElementById('editingEventId').value;
 
-      // Jika edit event lama, kembalikan stok lama terlebih dahulu
       if (editId) {
         const oldEv = events.find(x => x.id === editId);
         if (oldEv && oldEv.amenities) {
@@ -1477,7 +1517,7 @@
 
       document.querySelectorAll('#amenityRowsContainer .amenity-row').forEach(row => {
         const invId = row.querySelector('.am-inv-select').value;
-        const ratio = Number(row.querySelector('.am-ratio-input').value || 0);
+        const ratio = Number(row.dataset.lockedRatio ?? row.querySelector('.am-ratio-input').value ?? 0);
         const ideal = Number(row.querySelector('.am-ideal-input').value || 0);
         const used = Number(row.querySelector('.am-used-input').value || 0);
         const inv = inventory.find(i => i.id === invId);
@@ -1517,7 +1557,6 @@
       closeModal('eventModal');
       renderAll();
 
-      // Cek apakah ada stok turun di bawah Par -> tawarkan Auto SR
       const belowPar = inventory.filter(i => i.stock < i.par);
       if (belowPar.length > 0) {
         if (confirm(`Perhatian: Terdapat ${belowPar.length} item Guest Amenities di bawah Par Stock. Buat Store Requisition (SR) otomatis sekarang?`)) {
