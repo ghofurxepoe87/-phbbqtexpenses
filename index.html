@@ -1,4 +1,11 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B3861" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Banquet Expense &amp; Inventory Control — Platinum Hotel &amp; Convention Hall Balikpapan</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -678,105 +685,2484 @@
 
   </main>
 
-<!-- ... existing code ... -->
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-300 z-30 shadow-lg">
+    <div class="grid grid-cols-5 gap-0.5 px-1 pt-1.5">
+      <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#0B3861] font-semibold text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span data-i18n="navDashboard">Dashboard</span>
+      </button>
+      <button onclick="switchTab('events')" id="mob-nav-events" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span data-i18n="navEvents">Events</span>
+      </button>
+      <button onclick="switchTab('inventory')" id="mob-nav-inventory" class="mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-medium text-[10px]">
+        <span id="mob-badge-lowstock" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-amber-500"></span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        <span data-i18n="navInventory">Inventory</span>
+      </button>
+      <button onclick="switchTab('sr')" id="mob-nav-sr" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span data-i18n="navSrOpname">SR &amp; Opname</span>
+      </button>
+      <button onclick="switchTab('summary')" id="mob-nav-summary" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span data-i18n="navSummary">Summary</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: BANQUET EVENT ENTRY & RATIO ENGINE               -->
+  <!-- ========================================================= -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-5xl rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-300 overflow-hidden max-h-[94dvh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="vhp-header-bg text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold">Banquet Event Entry &amp; Amenities Ratio Control</h3>
+          <p class="text-xs text-sky-100">Used supplies automatically deduct stock from Master Inventory; over-ratio setup is flagged in red</p>
+        </div>
+        <button type="button" onclick="closeModal('eventModal')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="eventForm" onsubmit="handleSaveEvent(event)" class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Section 1 -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#0B3861] mb-3">1. Client, Venue &amp; Banquet Package Details</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Event Name *</label>
+              <input type="text" id="evName" required placeholder="e.g. Regional Oil & Gas Summit" class="w-full px-3.5 py-2.5 text-sm text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Company / Organization Name *</label>
+              <input type="text" id="evCompany" required placeholder="e.g. PT Pertamina Hulu Mahakam" class="w-full px-3.5 py-2.5 text-sm text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Event Date *</label>
+              <input type="date" id="evDate" required class="w-full px-3.5 py-2.5 text-sm text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5 mt-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Venue / Function Room *</label>
+              <select id="evVenue" required class="w-full px-3.5 py-2.5 text-sm font-medium text-slate-900 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Package *</label>
+              <select id="evPackage" onchange="onPackageOrPaxChange(true)" required class="w-full px-3.5 py-2.5 text-sm font-medium text-slate-900 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+                <option value="Half Day Meeting">Half Day Meeting</option>
+                <option value="Full Day Meeting">Full Day Meeting</option>
+                <option value="Full Board / Residential">Full Board / Residential</option>
+                <option value="Coffee Break Only">Coffee Break Only</option>
+                <option value="Gala Dinner / Corporate Dinner">Gala Dinner / Corporate Dinner</option>
+                <option value="Wedding Reception">Wedding Reception</option>
+                <option value="Social / Birthday / Gathering">Social / Birthday / Gathering</option>
+                <option value="Custom Package">Custom Package</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Pax Count *</label>
+              <input type="number" id="evPax" min="1" value="60" oninput="onPackageOrPaxChange(false)" required class="w-full px-3.5 py-2.5 text-sm font-medium text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-1">Price / Pax (IDR) *</label>
+              <input type="number" id="evPricePax" min="0" step="1000" value="325000" oninput="recalculateEventTotals()" required class="w-full px-3.5 py-2.5 text-sm font-medium text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            </div>
+          </div>
+
+          <!-- Package Ratio Formula Banner -->
+          <div class="mt-3.5 bg-[#EFF6FF] border border-blue-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs text-slate-800">
+              <span class="font-semibold text-[#0B3861]">Package Ratio Formula:</span>
+              <span id="packageFormulaDesc" class="ml-1">1.0x Mineral Water, 1.0x Stationery Kit, 1.0x Mints &amp; Napkins per Pax</span>
+            </div>
+            <button type="button" onclick="applyIdealPackageRatio()" class="shrink-0 px-3 py-1.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-xs font-medium rounded-lg transition">
+              Apply Ideal Package Ratio
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 2: Staff PIC -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#0B3861] mb-3">2. Staff in Charge (PIC) &amp; Casual Crew Cost</h4>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-semibold text-slate-800 mb-2">Assigned Staff in Charge *</label>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 cursor-pointer hover:border-[#1D63B8]">
+                  <input type="checkbox" name="evStaff" value="Faisal" class="rounded text-[#0F4C81] focus:ring-[#1D63B8]">
+                  <span>Faisal</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 cursor-pointer hover:border-[#1D63B8]">
+                  <input type="checkbox" name="evStaff" value="Octa" class="rounded text-[#0F4C81] focus:ring-[#1D63B8]">
+                  <span>Octa</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 cursor-pointer hover:border-[#1D63B8]">
+                  <input type="checkbox" name="evStaff" value="Dedi" class="rounded text-[#0F4C81] focus:ring-[#1D63B8]">
+                  <span>Dedi</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 cursor-pointer hover:border-[#1D63B8]">
+                  <input type="checkbox" name="evStaff" value="Satar" class="rounded text-[#0F4C81] focus:ring-[#1D63B8]">
+                  <span>Satar</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 cursor-pointer hover:border-[#1D63B8]">
+                  <input type="checkbox" name="evStaff" value="Kila" class="rounded text-[#0F4C81] focus:ring-[#1D63B8]">
+                  <span>Kila</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 cursor-pointer hover:border-[#1D63B8]">
+                  <input type="checkbox" name="evStaff" value="Pardi" class="rounded text-[#0F4C81] focus:ring-[#1D63B8]">
+                  <span>Pardi</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs font-semibold text-amber-950 cursor-pointer">
+                  <input type="checkbox" id="evCustomStaffToggle" onchange="toggleCustomStaff()" class="rounded text-amber-600">
+                  <span>+ Custom Staff</span>
+                </label>
+              </div>
+              <div id="customStaffWrap" class="hidden mt-2.5">
+                <input type="text" id="evCustomStaffInput" placeholder="Write custom staff name(s), separated by comma..." class="w-full px-3.5 py-2 text-xs sm:text-sm text-slate-900 bg-white border border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-800 mb-2">Casual / Extra Crew Cost (IDR)</label>
+              <input type="number" id="evCrewCost" min="0" step="5000" value="0" oninput="recalculateEventTotals()" class="w-full px-3.5 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+              <span class="text-[11px] text-slate-600 block mt-1">Optional casual / daily worker cost</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Meeting Amenities & Guest Supplies Ratio Guardrail -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-[#0B3861]">3. Meeting Amenities &amp; Guest Supplies Allocation (Auto-Ratio Check)</h4>
+              <p class="text-xs text-slate-600">Green = IDEAL within package ratio | Red = OVER exceeds standard ratio for Pax</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleQuickCustomAmenity()" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-lg text-xs font-semibold transition">
+                + Add Custom Amenity
+              </button>
+              <button type="button" onclick="clearEventSupplies()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-medium transition">
+                Reset All to 0
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Inline Custom Amenity Creator -->
+          <div id="quickCustomAmenityBox" class="hidden mb-3 bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold text-indigo-950">Add New Custom Amenity Item (Saved to Master Inventory &amp; Used in Event)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input type="text" id="qCustName" placeholder="Custom item name *" class="sm:col-span-2 px-3 py-2 text-xs bg-white text-slate-900 border border-slate-300 rounded-lg">
+              <input type="text" id="qCustUnit" placeholder="Unit (e.g. Pcs, Box)" value="Pcs" class="px-3 py-2 text-xs bg-white text-slate-900 border border-slate-300 rounded-lg">
+              <input type="number" id="qCustCost" placeholder="Unit Cost (IDR)" value="5000" min="0" class="px-3 py-2 text-xs bg-white text-slate-900 border border-slate-300 rounded-lg">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs text-slate-700">
+                <span>Initial Stock:</span>
+                <input type="number" id="qCustStock" value="100" min="1" class="w-20 px-2.5 py-1 text-xs bg-white text-slate-900 border border-slate-300 rounded-lg">
+                <span>Ratio/Pax:</span>
+                <input type="number" id="qCustRatio" value="1" step="0.1" min="0.1" class="w-20 px-2.5 py-1 text-xs bg-white text-slate-900 border border-slate-300 rounded-lg">
+              </div>
+              <button type="button" onclick="saveQuickCustomAmenity()" class="px-3.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-medium rounded-lg">
+                Save &amp; Add to Event
+              </button>
+            </div>
+          </div>
+
+          <!-- Over-Setup Warning Banner inside Modal -->
+          <div id="overSetupAlert" class="hidden mb-3 bg-rose-50 border border-rose-300 text-rose-900 rounded-xl p-3 flex items-center gap-2.5 text-xs font-medium">
+            <span class="px-2 py-0.5 bg-rose-600 text-white rounded-md font-semibold">OVER</span>
+            <span id="overSetupAlertText">Some amenities exceed the standard package ratio for this Pax count!</span>
+          </div>
+
+          <!-- Filter inside Event Modal -->
+          <div class="flex flex-col sm:flex-row gap-2 mb-2.5">
+            <input type="text" id="evSupplySearch" onkeyup="renderEventSuppliesTable()" placeholder="Filter 100+ amenities by name or category..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            <select id="evSupplyFilterMode" onchange="renderEventSuppliesTable()" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 border border-slate-300 rounded-xl bg-white">
+              <option value="ALL">Show All 100+ Amenities</option>
+              <option value="USED">Show Allocated Only (&gt; 0 Qty)</option>
+              <option value="OVER">Show OVER Ratio Only</option>
+            </select>
+          </div>
+
+          <div class="table-scroll-touch max-h-72 overflow-y-auto border border-slate-300 rounded-xl">
+            <table class="data-table w-full text-left border-collapse min-w-[760px]">
+              <thead class="sticky top-0 z-10">
+                <tr>
+                  <th>Amenity / Supply Item</th>
+                  <th class="text-center">Available</th>
+                  <th class="text-center">Ideal Max</th>
+                  <th class="text-center">Used Qty</th>
+                  <th class="text-center">Ratio Status &amp; Remark</th>
+                  <th class="text-right">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="eventSuppliesBody" class="text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Live Financial Summary Strip -->
+        <div class="bg-[#0B3861] text-white rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-sky-200 block">Estimated Revenue</span>
+            <span id="modalEstRevenue" class="text-base sm:text-lg font-semibold">IDR 0</span>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-sky-200 block">Supplies &amp; Crew Expense</span>
+            <span id="modalEstExpense" class="text-base sm:text-lg font-semibold text-amber-300">IDR 0</span>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-sky-200 block">Expense Ratio %</span>
+            <span id="modalEstRatio" class="text-base sm:text-lg font-semibold text-emerald-300">0.00%</span>
+          </div>
+        </div>
+
+        <!-- Submit Footer -->
+        <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-2 border-t border-slate-200">
+          <button type="button" onclick="closeModal('eventModal')" class="touch-btn px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-sm rounded-xl transition">Cancel</button>
+          <button type="submit" class="touch-btn px-6 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-semibold text-sm rounded-xl shadow transition">Save Event &amp; Deduct Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ADD / EDIT MASTER INVENTORY ITEM                 -->
+  <!-- ========================================================= -->
+  <div id="inventoryModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-300 overflow-hidden">
+      <div class="vhp-header-bg text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="invModalTitle" class="text-base sm:text-lg font-semibold">Add Custom Inventory Item</h3>
+        <button type="button" onclick="closeModal('inventoryModal')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="handleSaveInventoryItem(event)" class="p-5 space-y-4">
+        <input type="hidden" id="invEditId">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">SKU Code *</label>
+            <input type="text" id="invSku" required placeholder="e.g. CUST-101" class="w-full px-3.5 py-2.5 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Category *</label>
+            <select id="invCategory" class="w-full px-3.5 py-2.5 text-sm font-medium text-slate-900 border border-slate-300 rounded-xl bg-white">
+              <option value="Custom Amenities">Custom Amenities</option>
+              <option value="Beverages & Condiments">Beverages &amp; Condiments</option>
+              <option value="Writing & Stationery">Writing &amp; Stationery</option>
+              <option value="Tissue & Table Napkins">Tissue &amp; Table Napkins</option>
+              <option value="Tableware & Glassware">Tableware &amp; Glassware</option>
+              <option value="AV & Presentation">AV &amp; Presentation</option>
+              <option value="Hygiene & Sanitizer">Hygiene &amp; Sanitizer</option>
+              <option value="Signage & VIP">Signage &amp; VIP</option>
+              <option value="Room Setup & Hardware">Room Setup &amp; Hardware</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-800 mb-1">Amenity / Item Name *</label>
+          <input type="text" id="invName" required placeholder="e.g. Platinum VIP Welcome Gift Box" class="w-full px-3.5 py-2.5 text-sm text-slate-900 border border-slate-300 rounded-xl">
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Unit *</label>
+            <input type="text" id="invUnit" required value="Pcs" class="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Unit Cost *</label>
+            <input type="number" id="invCost" min="0" required value="5000" class="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Stock *</label>
+            <input type="number" id="invStock" min="0" required value="100" class="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Min Par *</label>
+            <input type="number" id="invPar" min="1" required value="25" class="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-800 mb-1">Standard Ratio per Pax (e.g. 1 = 1 per pax, 0.1 = 1 per 10 pax)</label>
+          <input type="number" id="invRatio" step="0.01" min="0" value="1" class="w-full px-3.5 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-200">
+          <button type="button" onclick="closeModal('inventoryModal')" class="touch-btn px-4 py-2.5 bg-slate-100 text-slate-800 font-medium text-sm rounded-xl">Cancel</button>
+          <button type="submit" class="touch-btn px-5 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-semibold text-sm rounded-xl">Save Inventory Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: STORE REQUISITION (SR) GENERATOR POP-UP          -->
+  <!-- ========================================================= -->
+  <div id="srModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white w-full max-w-3xl rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-300 overflow-hidden max-h-[92dvh] flex flex-col">
+      <div class="bg-amber-400 text-slate-950 px-5 py-4 flex items-center justify-between shrink-0 border-b border-amber-500">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold">Store Requisition (SR) — Below Par Stock Replenishment</h3>
+          <p class="text-xs text-slate-900">Submit SR to General Store; once delivered, click "Receive SR &amp; Add to Stock" in SR tab</p>
+        </div>
+        <button type="button" onclick="closeModal('srModal')" class="p-2 rounded-xl bg-slate-950/10 hover:bg-slate-950/20 text-slate-950">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Requested By (Banquet PIC) *</label>
+            <input type="text" id="srRequestedBy" value="Faisal — Banquet Supervisor" class="w-full px-3.5 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-800 mb-1">Requisition Notes / Event Urgency</label>
+            <input type="text" id="srNotes" value="Replenish meeting amenities below minimum par stock" class="w-full px-3.5 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+          </div>
+        </div>
+
+        <div class="table-scroll-touch border border-slate-300 rounded-xl max-h-72 overflow-y-auto">
+          <table class="data-table w-full text-left border-collapse min-w-[540px]">
+            <thead class="sticky top-0 z-10">
+              <tr>
+                <th>Item Name</th>
+                <th class="text-center">Current / Par</th>
+                <th class="text-center">SR Order Qty</th>
+                <th class="text-right">Est. Value</th>
+              </tr>
+            </thead>
+            <tbody id="srModalItemsBody" class="text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between bg-slate-100 p-3.5 rounded-xl border border-slate-200">
+          <span class="text-xs font-semibold text-slate-700 uppercase">Total Estimated SR Value</span>
+          <span id="srModalTotalVal" class="text-base font-semibold text-[#0B3861]">IDR 0</span>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-end gap-2.5 bg-slate-50">
+        <button type="button" onclick="closeModal('srModal')" class="touch-btn px-4 py-2.5 bg-white border border-slate-300 text-slate-800 font-medium text-sm rounded-xl">Later</button>
+        <button type="button" onclick="confirmGenerateSR()" class="touch-btn px-5 py-2.5 bg-[#0B3861] hover:bg-[#155799] text-white font-semibold text-sm rounded-xl shadow">Submit SR &amp; Print Voucher</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: RECEIVE SR GOODS INTO WAREHOUSE STOCK            -->
+  <!-- ========================================================= -->
+  <div id="receiveSrModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-300 overflow-hidden max-h-[92dvh] flex flex-col">
+      <div class="bg-emerald-700 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold">Receive Goods from Store Requisition (SR)</h3>
+          <p id="receiveSrSubtitle" class="text-xs text-emerald-100">Verify actual delivered quantities to add directly to Master Inventory stock</p>
+        </div>
+        <button type="button" onclick="closeModal('receiveSrModal')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="receiveSrIdInput">
+        <div>
+          <label class="block text-xs font-semibold text-slate-800 mb-1">Received &amp; Verified By (Banquet Staff) *</label>
+          <input type="text" id="receiveSrVerifiedBy" value="Faisal" class="w-full px-3.5 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl">
+        </div>
+        <div class="table-scroll-touch border border-slate-300 rounded-xl">
+          <table class="data-table w-full text-left border-collapse min-w-[480px]">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th class="text-center">Requested Qty</th>
+                <th class="text-center">Actual Received Qty (+)</th>
+              </tr>
+            </thead>
+            <tbody id="receiveSrItemsBody" class="text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 flex justify-end gap-2.5 bg-slate-50">
+        <button type="button" onclick="closeModal('receiveSrModal')" class="touch-btn px-4 py-2.5 bg-white border border-slate-300 text-slate-800 font-medium text-sm rounded-xl">Cancel</button>
+        <button type="button" onclick="confirmReceiveSRStock()" class="touch-btn px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm rounded-xl shadow">Confirm &amp; Add to Master Stock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Document Container -->
+  <div id="printArea" class="hidden"></div>
+
   <!-- ========================================================= -->
   <!-- APPLICATION JAVASCRIPT                                    -->
   <!-- ========================================================= -->
-<script>
-  // =========================================================================
-  // 0. BILINGUAL DICTIONARY (EN / ID)
-  // =========================================================================
-  const TRANSLATIONS = {
-    en: {
-      appTitle: 'Banquet Expense & Inventory Control',
-      navDashboard: 'Dashboard',
-      navEvents: 'Events',
-      navInventory: 'Inventory',
-      navSrOpname: 'SR & Opname',
-      navSummary: 'Stock Summary',
-      btnResetDemo: 'Reset Demo',
-      alertLowStockTitle: 'Low Stock Alert (Below Minimum Par Stock)',
-      btnCreateSr: 'Create Store Requisition',
-      dashHeading: 'Executive Banquet Dashboard',
-      dashSubheading: 'Real-time integration across Banquet Revenue, Guest Supplies & Crew Cost, Venues, Inventory, and Store Requisitions',
-      btnNewEvent: '+ New Banquet Event',
-      kpiRevenueLabel: 'Banquet Revenue',
-      kpiExpenseLabel: 'Supplies & Crew Cost',
-      kpiRatioLabel: 'Expense Ratio',
-      kpiEventsLabel: 'Total Banquet Events',
-      kpiStockLabel: 'Inventory & SR',
-      chartVenueTitle: 'Revenue & Expense Performance by Venue',
-      chartCatTitle: 'Supplies Expense by Category',
-      ledgerTitle: 'Recent Banquet Event & Cost Ledger',
-      eventsHeading: 'Banquet Events & Amenities Allocation',
-      btnAddEvent: '+ Add Banquet Event',
-      invHeading: 'Master Inventory — Meeting Amenities & Supplies',
-      srHeading: 'Store Requisition (SR) & Stock Opname',
-      sumHeading: 'Warehouse Stock Summary & Movement Ledger'
-    },
-    id: {
-      appTitle: 'Kontrol Biaya Banquet & Inventaris',
-      navDashboard: 'Dasbor',
-      navEvents: 'Acara',
-      navInventory: 'Inventaris',
-      navSrOpname: 'SR & Opname',
-      navSummary: 'Ringkasan Stok',
-      btnResetDemo: 'Reset Demo',
-      alertLowStockTitle: 'Peringatan Stok Rendah (Di Bawah Minimum Par Stock)',
-      btnCreateSr: 'Buat Store Requisition',
-      dashHeading: 'Dasbor Eksekutif Banquet',
-      dashSubheading: 'Integrasi real-time Pendapatan Banquet, Biaya Supplies & Kru, Ruangan, Inventaris, dan Store Requisition',
-      btnNewEvent: '+ Input Event Banquet',
-      kpiRevenueLabel: 'Pendapatan Banquet',
-      kpiExpenseLabel: 'Biaya Supplies & Kru',
-      kpiRatioLabel: 'Rasio Biaya',
-      kpiEventsLabel: 'Total Event Banquet',
-      kpiStockLabel: 'Inventaris & SR',
-      chartVenueTitle: 'Performa Pendapatan & Biaya per Ruangan',
-      chartCatTitle: 'Biaya Supplies per Kategori',
-      ledgerTitle: 'Buku Besar Event Banquet & Biaya Terbaru',
-      eventsHeading: 'Event Banquet & Alokasi Amenities',
-      btnAddEvent: '+ Tambah Event Banquet',
-      invHeading: 'Master Inventaris — Meeting Amenities & Perlengkapan',
-      srHeading: 'Store Requisition (SR) & Stock Opname',
-      sumHeading: 'Ringkasan Stok Gudang & Mutasi Barang'
+  <script>
+    // =========================================================================
+    // 0. BILINGUAL DICTIONARY (EN / ID)
+    // =========================================================================
+    const TRANSLATIONS = {
+      en: {
+        appTitle: 'Banquet Expense & Inventory Control',
+        navDashboard: 'Dashboard',
+        navEvents: 'Events',
+        navInventory: 'Inventory',
+        navSrOpname: 'SR & Opname',
+        navSummary: 'Stock Summary',
+        btnResetDemo: 'Reset Demo',
+        alertLowStockTitle: 'Low Stock Alert (Below Minimum Par Stock)',
+        btnCreateSr: 'Create Store Requisition',
+        dashHeading: 'Executive Banquet Dashboard',
+        dashSubheading: 'Real-time integration across Banquet Revenue, Guest Supplies & Crew Cost, Venues, Inventory, and Store Requisitions',
+        btnNewEvent: '+ New Banquet Event',
+        kpiRevenueLabel: 'Banquet Revenue',
+        kpiExpenseLabel: 'Supplies & Crew Cost',
+        kpiRatioLabel: 'Expense Ratio',
+        kpiEventsLabel: 'Total Banquet Events',
+        kpiStockLabel: 'Inventory & SR',
+        chartVenueTitle: 'Revenue & Expense Performance by Venue',
+        chartCatTitle: 'Supplies Expense by Category',
+        ledgerTitle: 'Recent Banquet Event & Cost Ledger',
+        eventsHeading: 'Banquet Events & Amenities Allocation',
+        btnAddEvent: '+ Add Banquet Event',
+        invHeading: 'Master Inventory — Meeting Amenities & Supplies',
+        srHeading: 'Store Requisition (SR) & Stock Opname',
+        sumHeading: 'Warehouse Stock Summary & Movement Ledger'
+      },
+      id: {
+        appTitle: 'Kontrol Biaya Banquet & Inventaris',
+        navDashboard: 'Dasbor',
+        navEvents: 'Acara',
+        navInventory: 'Inventaris',
+        navSrOpname: 'SR & Opname',
+        navSummary: 'Ringkasan Stok',
+        btnResetDemo: 'Reset Demo',
+        alertLowStockTitle: 'Peringatan Stok Rendah (Di Bawah Minimum Par Stock)',
+        btnCreateSr: 'Buat Store Requisition',
+        dashHeading: 'Dasbor Eksekutif Banquet',
+        dashSubheading: 'Integrasi real-time Pendapatan Banquet, Biaya Supplies & Kru, Ruangan, Inventaris, dan Store Requisition',
+        btnNewEvent: '+ Input Event Banquet',
+        kpiRevenueLabel: 'Pendapatan Banquet',
+        kpiExpenseLabel: 'Biaya Supplies & Kru',
+        kpiRatioLabel: 'Rasio Biaya',
+        kpiEventsLabel: 'Total Event Banquet',
+        kpiStockLabel: 'Inventaris & SR',
+        chartVenueTitle: 'Performa Pendapatan & Biaya per Ruangan',
+        chartCatTitle: 'Biaya Supplies per Kategori',
+        ledgerTitle: 'Buku Besar Event Banquet & Biaya Terbaru',
+        eventsHeading: 'Event Banquet & Alokasi Amenities',
+        btnAddEvent: '+ Tambah Event Banquet',
+        invHeading: 'Master Inventaris — Meeting Amenities & Perlengkapan',
+        srHeading: 'Store Requisition (SR) & Stock Opname',
+        sumHeading: 'Ringkasan Stok Gudang & Mutasi Barang'
+      }
+    };
+
+    let currentLang = localStorage.getItem('ph_bnq_lang') || 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang === 'id' ? 'id' : 'en';
+      localStorage.setItem('ph_bnq_lang', currentLang);
+
+      const btnEn = document.getElementById('lang-btn-en');
+      const btnId = document.getElementById('lang-btn-id');
+      if (btnEn && btnId) {
+        if (currentLang === 'en') {
+          btnEn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#0B3861] transition';
+          btnId.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-white hover:bg-white/10 transition';
+        } else {
+          btnId.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#0B3861] transition';
+          btnEn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-white hover:bg-white/10 transition';
+        }
+      }
+
+      const dict = TRANSLATIONS[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
     }
-  };
 
-  let currentLang = localStorage.getItem('ph_bnq_lang') || 'en';
+    // =========================================================================
+    // 1. VENUES, PACKAGE RATIOS & 100 HOTEL MEETING AMENITIES CATALOG
+    // =========================================================================
+    const PLATINUM_VENUES = [
+      'Convention Hall',
+      'Ballroom 1', 'Ballroom 2', 'Ballroom 3',
+      'Hall 1', 'Hall 2', 'Hall 3',
+      'Rhodium 1', 'Rhodium 2', 'Rhodium 3', 'Rhodium 4', 'Rhodium 5', 'Rhodium 6',
+      'Rhodium 7', 'Rhodium 8', 'Rhodium 9', 'Rhodium 10', 'Rhodium 11', 'Rhodium 12',
+      'Tita 1', 'Tita 2', 'Tita 3', 'Tita 4', 'Tita 5',
+      'Tita 6', 'Tita 7', 'Tita 8', 'Tita 9',
+      'Palladium Restaurant',
+      'Canton Chinese Restaurant',
+      'Sky Lounge',
+      'Rooftop Bar',
+      'Srikandi Restaurant',
+      'Barium Lobby Bar'
+    ];
 
-  function setLanguage(lang) {
-    currentLang = lang === 'id' ? 'id' : 'en';
-    localStorage.setItem('ph_bnq_lang', currentLang);
+    const PACKAGE_RATIO_CONFIG = {
+      'Half Day Meeting': {
+        desc: '1.0x Mineral Water, 1.0x Notepad & Pen, 1.0x Mints & Napkins per Pax (1 Coffee Break + 1 Meal)',
+        multipliers: {
+          'Beverages & Condiments': 1.0,
+          'Writing & Stationery': 1.0,
+          'Tissue & Table Napkins': 1.0,
+          'Tableware & Glassware': 1.0,
+          'AV & Presentation': 1.0,
+          'Hygiene & Sanitizer': 1.0,
+          'Signage & VIP': 1.0,
+          'Room Setup & Hardware': 1.0,
+          'Custom Amenities': 1.0
+        },
+        coreSkus: ['AMN-001', 'AMN-015', 'AMN-016', 'AMN-009', 'AMN-031', 'AMN-032', 'AMN-061']
+      },
+      'Full Day Meeting': {
+        desc: '2.0x Mineral Water & Mints, 1.0x Notepad & Pen, 1.5x Napkins & Stirrers per Pax (2 Coffee Breaks + 1 Meal)',
+        multipliers: {
+          'Beverages & Condiments': 2.0,
+          'Writing & Stationery': 1.0,
+          'Tissue & Table Napkins': 1.5,
+          'Tableware & Glassware': 1.5,
+          'AV & Presentation': 1.2,
+          'Hygiene & Sanitizer': 1.2,
+          'Signage & VIP': 1.0,
+          'Room Setup & Hardware': 1.0,
+          'Custom Amenities': 1.0
+        },
+        coreSkus: ['AMN-001', 'AMN-015', 'AMN-016', 'AMN-009', 'AMN-031', 'AMN-032', 'AMN-045', 'AMN-061', 'AMN-021']
+      },
+      'Full Board / Residential': {
+        desc: '3.0x Mineral Water & Mints, 1.0x Stationery Kit, 2.0x Napkins & Chafing Fuel per Pax (Full Day + Dinner)',
+        multipliers: {
+          'Beverages & Condiments': 3.0,
+          'Writing & Stationery': 1.0,
+          'Tissue & Table Napkins': 2.0,
+          'Tableware & Glassware': 2.0,
+          'AV & Presentation': 1.5,
+          'Hygiene & Sanitizer': 1.5,
+          'Signage & VIP': 1.2,
+          'Room Setup & Hardware': 1.2,
+          'Custom Amenities': 1.5
+        },
+        coreSkus: ['AMN-001', 'AMN-015', 'AMN-016', 'AMN-009', 'AMN-031', 'AMN-032', 'AMN-045', 'AMN-061', 'AMN-086']
+      },
+      'Coffee Break Only': {
+        desc: '1.0x Mineral Water, 1.0x Cocktail Napkin & Stirrer, 0.0x Meeting Stationery per Pax',
+        multipliers: {
+          'Beverages & Condiments': 1.0,
+          'Writing & Stationery': 0.0,
+          'Tissue & Table Napkins': 1.0,
+          'Tableware & Glassware': 1.0,
+          'AV & Presentation': 0.5,
+          'Hygiene & Sanitizer': 0.8,
+          'Signage & VIP': 0.5,
+          'Room Setup & Hardware': 0.5,
+          'Custom Amenities': 1.0
+        },
+        coreSkus: ['AMN-001', 'AMN-009', 'AMN-032', 'AMN-045', 'AMN-061']
+      },
+      'Gala Dinner / Corporate Dinner': {
+        desc: '1.2x Mineral Water, 1.5x Dinner Napkins & Wet Wipes, 1.5x Chafing Fuel & VIP Centerpieces, 0.0x Stationery',
+        multipliers: {
+          'Beverages & Condiments': 1.2,
+          'Writing & Stationery': 0.0,
+          'Tissue & Table Napkins': 1.5,
+          'Tableware & Glassware': 1.5,
+          'AV & Presentation': 1.2,
+          'Hygiene & Sanitizer': 1.5,
+          'Signage & VIP': 1.5,
+          'Room Setup & Hardware': 1.5,
+          'Custom Amenities': 1.0
+        },
+        coreSkus: ['AMN-001', 'AMN-033', 'AMN-046', 'AMN-061', 'AMN-086', 'AMN-076']
+      },
+      'Wedding Reception': {
+        desc: '1.0x Mineral Water, 2.0x Dinner Napkins & Chafing Fuel, 2.0x VIP & Ceremonial Amenities, 0.0x Stationery',
+        multipliers: {
+          'Beverages & Condiments': 1.0,
+          'Writing & Stationery': 0.0,
+          'Tissue & Table Napkins': 2.0,
+          'Tableware & Glassware': 2.0,
+          'AV & Presentation': 1.0,
+          'Hygiene & Sanitizer': 1.5,
+          'Signage & VIP': 2.0,
+          'Room Setup & Hardware': 2.0,
+          'Custom Amenities': 1.5
+        },
+        coreSkus: ['AMN-001', 'AMN-033', 'AMN-061', 'AMN-086', 'AMN-076', 'AMN-078']
+      },
+      'Social / Birthday / Gathering': {
+        desc: '1.0x Mineral Water, 1.2x Napkins & Tableware, 0.0x Stationery per Pax',
+        multipliers: {
+          'Beverages & Condiments': 1.0,
+          'Writing & Stationery': 0.0,
+          'Tissue & Table Napkins': 1.2,
+          'Tableware & Glassware': 1.2,
+          'AV & Presentation': 0.8,
+          'Hygiene & Sanitizer': 1.0,
+          'Signage & VIP': 1.0,
+          'Room Setup & Hardware': 1.0,
+          'Custom Amenities': 1.0
+        },
+        coreSkus: ['AMN-001', 'AMN-032', 'AMN-061', 'AMN-086']
+      },
+      'Custom Package': {
+        desc: 'Flexible 1.5x Multiplier across all selected amenities per Pax',
+        multipliers: {
+          'Beverages & Condiments': 1.5,
+          'Writing & Stationery': 1.5,
+          'Tissue & Table Napkins': 1.5,
+          'Tableware & Glassware': 1.5,
+          'AV & Presentation': 1.5,
+          'Hygiene & Sanitizer': 1.5,
+          'Signage & VIP': 1.5,
+          'Room Setup & Hardware': 1.5,
+          'Custom Amenities': 1.5
+        },
+        coreSkus: ['AMN-001', 'AMN-015', 'AMN-016', 'AMN-009', 'AMN-032']
+      }
+    };
 
-    const btnEn = document.getElementById('lang-btn-en');
-    const btnId = document.getElementById('lang-btn-id');
-    if (btnEn && btnId) {
-      if (currentLang === 'en') {
-        btnEn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#0B3861] transition';
-        btnId.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-white hover:bg-white/10 transition';
-      } else {
-        btnId.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#0B3861] transition';
-        btnEn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-white hover:bg-white/10 transition';
+    const RAW_100_AMENITIES = [
+      // 1-14: Beverages & Condiments
+      ['AMN-001', 'Mineral Water Bottle 330ml (Platinum Custom Label)', 'Beverages & Condiments', 'Btl', 2300, 1800, 500, 1.0],
+      ['AMN-002', 'Mineral Water Bottle 600ml (Speaker / VIP)', 'Beverages & Condiments', 'Btl', 3400, 450, 120, 0.15],
+      ['AMN-003', 'Sparkling Mineral Water Glass 330ml (VVIP)', 'Beverages & Condiments', 'Btl', 14500, 120, 30, 0.05],
+      ['AMN-004', 'Mineral Water Gallon 19L (Coffee/Tea Urn)', 'Beverages & Condiments', 'Gal', 19000, 55, 15, 0.03],
+      ['AMN-005', 'Infused Water Lemon & Mint Dispenser Pack', 'Beverages & Condiments', 'Pack', 25000, 35, 10, 0.02],
+      ['AMN-006', 'White Sugar Stick Sachet 8g', 'Beverages & Condiments', 'Sachet', 450, 2200, 600, 1.0],
+      ['AMN-007', 'Brown Palm Sugar Stick Sachet 8g', 'Beverages & Condiments', 'Sachet', 550, 1600, 400, 0.5],
+      ['AMN-008', 'Non-Dairy Creamer Sachet 5g', 'Beverages & Condiments', 'Sachet', 600, 1600, 400, 0.5],
+      ['AMN-009', 'Mint Candy Individually Wrapped (Platinum)', 'Beverages & Condiments', 'Pcs', 450, 4200, 1000, 2.0],
+      ['AMN-010', 'Eucalyptus Herbal Throat Lozenges', 'Beverages & Condiments', 'Pcs', 650, 1800, 500, 0.5],
+      ['AMN-011', 'Ginger Tamarind Candy (Permen Jahe)', 'Beverages & Condiments', 'Pcs', 500, 2000, 500, 0.5],
+      ['AMN-012', 'English Breakfast Tea Bag Envelope', 'Beverages & Condiments', 'Bag', 1800, 800, 200, 0.3],
+      ['AMN-013', 'Jasmine Green Tea Bag Envelope', 'Beverages & Condiments', 'Bag', 1800, 750, 200, 0.25],
+      ['AMN-014', 'Premium Arabica Coffee Sachet (Backup)', 'Beverages & Condiments', 'Sachet', 2400, 600, 150, 0.25],
+
+      // 15-30: Writing & Stationery
+      ['AMN-015', 'Banquet Notepad A5 (Platinum Gold Embossed)', 'Writing & Stationery', 'Pcs', 4200, 1200, 350, 1.0],
+      ['AMN-016', 'Banquet Ballpoint Pen Exclusive (Platinum Logo)', 'Writing & Stationery', 'Pcs', 2800, 1400, 400, 1.0],
+      ['AMN-017', 'Wooden HB Pencil with Eraser (Seminar Kit)', 'Writing & Stationery', 'Pcs', 1500, 800, 200, 0.3],
+      ['AMN-018', 'Acrylic Table Tent Name Card Holder A5', 'Writing & Stationery', 'Pcs', 18000, 180, 50, 0.08],
+      ['AMN-019', 'Blank Ivory Tent Card Insert Paper (160gsm)', 'Writing & Stationery', 'Sheet', 900, 1000, 250, 0.1],
+      ['AMN-020', 'Flipchart Paper Pad (60 x 90 cm, 25 Sheets)', 'Writing & Stationery', 'Pad', 38000, 45, 15, 0.02],
+      ['AMN-021', 'Whiteboard Marker Black (Snowman BG-12)', 'Writing & Stationery', 'Pcs', 8500, 120, 36, 0.04],
+      ['AMN-022', 'Whiteboard Marker Blue (Snowman BG-12)', 'Writing & Stationery', 'Pcs', 8500, 100, 30, 0.03],
+      ['AMN-023', 'Whiteboard Marker Red (Snowman BG-12)', 'Writing & Stationery', 'Pcs', 8500, 80, 24, 0.02],
+      ['AMN-024', 'Permanent Marker Black (for Flipchart)', 'Writing & Stationery', 'Pcs', 9000, 90, 24, 0.02],
+      ['AMN-025', 'Magnetic Whiteboard Eraser', 'Writing & Stationery', 'Pcs', 12000, 50, 15, 0.02],
+      ['AMN-026', 'Sticky Notes Post-It Pad 3x3 Yellow', 'Writing & Stationery', 'Pad', 6500, 150, 40, 0.05],
+      ['AMN-027', 'Highlighter Marker Pen (Assorted Colors)', 'Writing & Stationery', 'Pcs', 7500, 120, 30, 0.03],
+      ['AMN-028', 'Seminar Folder / Map Document Platinum', 'Writing & Stationery', 'Pcs', 6800, 600, 150, 0.25],
+      ['AMN-029', 'ID Card Lanyard + Plastic Holder (Committee)', 'Writing & Stationery', 'Set', 5500, 300, 80, 0.05],
+      ['AMN-030', 'Attendance Registration Logbook & Clipboard', 'Writing & Stationery', 'Set', 22000, 40, 12, 0.02],
+
+      // 31-44: Tissue & Table Napkins
+      ['AMN-031', 'Facial Tissue Box 180 Sheets (Banquet Table)', 'Tissue & Table Napkins', 'Box', 8500, 280, 80, 0.12],
+      ['AMN-032', 'Cocktail Paper Napkin White Embossed (2-Ply)', 'Tissue & Table Napkins', 'Pcs', 280, 6000, 1500, 2.0],
+      ['AMN-033', 'Dinner Paper Napkin Folded Gold/Ivory', 'Tissue & Table Napkins', 'Pcs', 650, 3500, 800, 1.0],
+      ['AMN-034', 'Paper Coaster Absorbent (Platinum Crest)', 'Tissue & Table Napkins', 'Pcs', 750, 2500, 600, 1.0],
+      ['AMN-035', 'Glass Rim Cover / Hygienic Paper Cap', 'Tissue & Table Napkins', 'Pcs', 350, 3000, 800, 1.0],
+      ['AMN-036', 'Paper Placemat Menu / Event Program Sheet', 'Tissue & Table Napkins', 'Sheet', 1200, 1500, 400, 0.4],
+      ['AMN-037', 'Paper Doily Lace Round 10 Inch (Pastry Tray)', 'Tissue & Table Napkins', 'Pcs', 350, 2500, 600, 0.3],
+      ['AMN-038', 'Disposable Non-Woven Table Runner Roll (Gold)', 'Tissue & Table Napkins', 'Roll', 45000, 35, 10, 0.02],
+      ['AMN-039', 'Cloth Napkin Cotton Satin (Laundry Fee)', 'Tissue & Table Napkins', 'Pcs', 2500, 1200, 300, 0.5],
+      ['AMN-040', 'Round Table Cloth 240cm Damask (Laundry Fee)', 'Tissue & Table Napkins', 'Pcs', 12000, 180, 50, 0.1],
+      ['AMN-041', 'Rectangular Conference Table Cloth (Laundry Fee)', 'Tissue & Table Napkins', 'Pcs', 9500, 220, 60, 0.15],
+      ['AMN-042', 'Table Skirting Pleated Satin (Laundry Fee)', 'Tissue & Table Napkins', 'Pcs', 15000, 120, 35, 0.05],
+      ['AMN-043', 'Banquet Chair Cover Stretch Spandex (Laundry Fee)', 'Tissue & Table Napkins', 'Pcs', 4500, 1000, 300, 0.5],
+      ['AMN-044', 'Chair Sash Ribbon Organza (Gold / Champagne)', 'Tissue & Table Napkins', 'Pcs', 3500, 800, 200, 0.3],
+
+      // 45-56: Tableware & Glassware
+      ['AMN-045', 'Wooden Coffee Stirrer Individually Wrapped', 'Tableware & Glassware', 'Pcs', 180, 5000, 1200, 1.0],
+      ['AMN-046', 'Hygienic Toothpick Paper Wrapped', 'Tableware & Glassware', 'Pcs', 120, 6000, 1500, 1.0],
+      ['AMN-047', 'Paper Hot Coffee Cup 8oz + Lid', 'Tableware & Glassware', 'Pcs', 1200, 1000, 300, 0.4],
+      ['AMN-048', 'Heavy-Duty Plastic Spoon & Fork Wrapped Set', 'Tableware & Glassware', 'Set', 1100, 2000, 500, 0.25],
+      ['AMN-049', 'Disposable Bamboo Chopsticks Wrapped', 'Tableware & Glassware', 'Pair', 750, 1500, 400, 0.2],
+      ['AMN-050', 'Cocktail Bamboo Skewer / Fruit Pick 12cm', 'Tableware & Glassware', 'Pcs', 220, 3000, 800, 0.4],
+      ['AMN-051', 'Plastic Drinking Straw Paper Wrapped (Hygienic)', 'Tableware & Glassware', 'Pcs', 200, 4000, 1000, 0.5],
+      ['AMN-052', 'Paper Lunch Box Kraft Food Grade (Meal Box)', 'Tableware & Glassware', 'Pcs', 3200, 1200, 300, 0.15],
+      ['AMN-053', 'Disposable Soup Bowl Paper 12oz + Lid', 'Tableware & Glassware', 'Set', 1800, 800, 200, 0.15],
+      ['AMN-054', 'Takeaway Cake / Pastry Box Window', 'Tableware & Glassware', 'Pcs', 2600, 600, 150, 0.1],
+      ['AMN-055', 'Crystal Glass Candy Dish + Stainless Tongs', 'Tableware & Glassware', 'Set', 28000, 80, 25, 0.04],
+      ['AMN-056', 'Buffet Food Label Tent Card (Allergen & Menu)', 'Tableware & Glassware', 'Pcs', 1500, 600, 150, 0.15],
+
+      // 57-66: AV & Presentation
+      ['AMN-057', 'Alkaline AA Battery (Wireless Mic / Pointer)', 'AV & Presentation', 'Pcs', 5500, 350, 100, 0.08],
+      ['AMN-058', 'Alkaline AAA Battery (Presenter Clicker / Remote)', 'AV & Presentation', 'Pcs', 5000, 250, 80, 0.05],
+      ['AMN-059', '9V Alkaline Battery (Clip-On / Headset Mic)', 'AV & Presentation', 'Pcs', 18000, 80, 24, 0.02],
+      ['AMN-060', 'Disposable Microphone Foam Cover (Sanitary)', 'AV & Presentation', 'Pcs', 2500, 400, 100, 0.08],
+      ['AMN-061', 'Laser Pointer & Wireless Slide Clicker Kit', 'AV & Presentation', 'Set', 15000, 40, 12, 0.02],
+      ['AMN-062', 'Gaffer Tape Black Matte 2 Inch (Stage Cable)', 'AV & Presentation', 'Roll', 48000, 40, 12, 0.02],
+      ['AMN-063', 'Cable Ties Nylon 20cm Pack (100 pcs)', 'AV & Presentation', 'Pack', 15000, 50, 15, 0.01],
+      ['AMN-064', 'HDMI High-Speed Cable 5m Backup', 'AV & Presentation', 'Pcs', 65000, 25, 8, 0.01],
+      ['AMN-065', 'USB-C to HDMI Multiport Adapter', 'AV & Presentation', 'Pcs', 95000, 20, 6, 0.01],
+      ['AMN-066', 'Extension Power Strip 4-Socket Surge Protector', 'AV & Presentation', 'Pcs', 75000, 35, 10, 0.02],
+
+      // 67-75: Hygiene & Sanitizer
+      ['AMN-067', 'Refreshing Wet Towel Tissue Single Pack (Platinum)', 'Hygiene & Sanitizer', 'Pcs', 950, 3500, 900, 1.0],
+      ['AMN-068', 'Hand Sanitizer Gel Pump 500ml (Entrance & Buffet)', 'Hygiene & Sanitizer', 'Btl', 28000, 75, 25, 0.04],
+      ['AMN-069', 'Alcohol Disinfectant Spray 250ml (Mic & Podium)', 'Hygiene & Sanitizer', 'Btl', 22000, 60, 20, 0.03],
+      ['AMN-070', 'Food-Grade Nitrile Gloves Black (Box of 100)', 'Hygiene & Sanitizer', 'Box', 68000, 45, 15, 0.02],
+      ['AMN-071', 'Disposable Hairnet / Chef Bouffant Cap (100 pcs)', 'Hygiene & Sanitizer', 'Pack', 32000, 35, 10, 0.01],
+      ['AMN-072', '3-Ply Surgical Face Mask Box (Banquet Crew)', 'Hygiene & Sanitizer', 'Box', 25000, 40, 12, 0.01],
+      ['AMN-073', 'Heavy-Duty Garbage Bag Black 90x120cm (Pack)', 'Hygiene & Sanitizer', 'Pack', 26000, 90, 30, 0.04],
+      ['AMN-074', 'Air Freshener Automatic Refill Can (Ballroom/Hall)', 'Hygiene & Sanitizer', 'Can', 34000, 45, 15, 0.02],
+      ['AMN-075', 'Cold Scented Oshibori Towel (VVIP Welcome)', 'Hygiene & Sanitizer', 'Pcs', 3200, 400, 100, 0.1],
+
+      // 76-85: Signage & VIP
+      ['AMN-076', 'Fresh Table Flower Centerpiece (Round/VIP Table)', 'Signage & VIP', 'Vase', 85000, 50, 15, 0.05],
+      ['AMN-077', 'Podium / Stage Standing Flower Arrangement', 'Signage & VIP', 'Set', 350000, 18, 6, 0.01],
+      ['AMN-078', 'VIP Fresh Fruit Basket Arrangement', 'Signage & VIP', 'Basket', 125000, 25, 8, 0.02],
+      ['AMN-079', 'Mini Dark Chocolate Praline (VIP Table Amenity)', 'Signage & VIP', 'Pcs', 3500, 400, 100, 0.1],
+      ['AMN-080', 'Medjool Dates / Kurma VIP Hospitality Pack', 'Signage & VIP', 'Pack', 12000, 150, 40, 0.05],
+      ['AMN-081', 'Ceremonial Ribbon Cutting Kit (Gold Scissors & Tray)', 'Signage & VIP', 'Set', 150000, 12, 4, 0.01],
+      ['AMN-082', 'Traditional Gong & Mallet Opening Ceremony Set', 'Signage & VIP', 'Set', 200000, 10, 3, 0.01],
+      ['AMN-083', 'VIP Guest Book Hardcover Velvet + Gold Pen', 'Signage & VIP', 'Set', 95000, 25, 8, 0.01],
+      ['AMN-084', 'Printed Standing Banner / Easel Frame Display', 'Signage & VIP', 'Set', 45000, 30, 10, 0.02],
+      ['AMN-085', 'Table Number & Reserved Acrylic Stand Set', 'Signage & VIP', 'Set', 16000, 100, 30, 0.05],
+
+      // 86-100: Room Setup & Hardware
+      ['AMN-086', 'Sterno Gel Chafing Dish Fuel Can (200g)', 'Room Setup & Hardware', 'Can', 9500, 420, 120, 0.18],
+      ['AMN-087', 'Aluminum Foil Roll Catering Grade 30cm x 7.6m', 'Room Setup & Hardware', 'Roll', 28000, 65, 20, 0.02],
+      ['AMN-088', 'Cling Film Food Wrap Roll 30cm x 30m', 'Room Setup & Hardware', 'Roll', 24000, 70, 20, 0.02],
+      ['AMN-089', 'Portable Butane Gas Cartridge (Live Cooking Station)', 'Room Setup & Hardware', 'Can', 21000, 60, 20, 0.03],
+      ['AMN-090', 'Ice Cube Food Grade Bag 5kg (Beverage Station)', 'Room Setup & Hardware', 'Bag', 12000, 80, 25, 0.04],
+      ['AMN-091', 'Masking Tape 1 Inch (Stage & Floor Marking)', 'Room Setup & Hardware', 'Roll', 9500, 80, 25, 0.03],
+      ['AMN-092', 'Double-Sided Foam Tape (Signage & Backdrop)', 'Room Setup & Hardware', 'Roll', 11000, 75, 20, 0.02],
+      ['AMN-093', 'Paper Clips & Binder Clips Assorted Box', 'Room Setup & Hardware', 'Box', 8000, 60, 15, 0.02],
+      ['AMN-094', 'Podium Acrylic Logo Plate & Mic Windscreen', 'Room Setup & Hardware', 'Set', 35000, 20, 6, 0.01],
+      ['AMN-095', 'Velvet Stanchion Rope & Brass Post Liner', 'Room Setup & Hardware', 'Set', 25000, 30, 10, 0.01],
+      ['AMN-096', 'Butter Cookies Mini Sachet (2 pcs/pack)', 'Room Setup & Hardware', 'Pack', 2800, 500, 150, 0.2],
+      ['AMN-097', 'Fruit Hard Candy Assorted (Meeting Bowl)', 'Room Setup & Hardware', 'Pcs', 400, 3000, 800, 0.8],
+      ['AMN-098', 'Sugar-Free Peppermint Pastilles', 'Room Setup & Hardware', 'Pcs', 750, 1200, 300, 0.25],
+      ['AMN-099', 'Roasted Peanuts / Cashew Mini Bowl Portion', 'Room Setup & Hardware', 'Portion', 6500, 200, 50, 0.05],
+      ['AMN-100', 'First Aid Mini Kit & Headache Relief Sachet', 'Room Setup & Hardware', 'Set', 15000, 30, 10, 0.01]
+    ];
+
+    function buildInitialInventory() {
+      return RAW_100_AMENITIES.map(r => ({
+        id: r[0],
+        sku: r[0],
+        name: r[1],
+        category: r[2],
+        unit: r[3],
+        unitCost: r[4],
+        openingStock: r[5],
+        stock: r[5],
+        parStock: r[6],
+        defaultRatio: r[7],
+        isCustom: false
+      }));
+    }
+
+    const DEFAULT_EVENTS = [
+      {
+        id: 'EVT-2026-001',
+        date: '2026-12-03',
+        name: 'Kalimantan Energy & Upstream Summit',
+        company: 'PT Pertamina Hulu Mahakam',
+        venue: 'Convention Hall',
+        package: 'Full Day Meeting',
+        pax: 250,
+        pricePax: 450000,
+        staff: ['Faisal', 'Octa', 'Dedi'],
+        crewCost: 600000,
+        overItemsCount: 0,
+        suppliesUsed: [
+          { itemId: 'AMN-001', qty: 500, unitCost: 2300, idealMax: 500, isOver: false },
+          { itemId: 'AMN-015', qty: 250, unitCost: 4200, idealMax: 250, isOver: false },
+          { itemId: 'AMN-016', qty: 250, unitCost: 2800, idealMax: 250, isOver: false },
+          { itemId: 'AMN-009', qty: 500, unitCost: 450, idealMax: 500, isOver: false },
+          { itemId: 'AMN-031', qty: 30, unitCost: 8500, idealMax: 45, isOver: false }
+        ]
+      },
+      {
+        id: 'EVT-2026-002',
+        date: '2026-12-05',
+        name: 'Mining Safety & Leadership Workshop',
+        company: 'PT Pamapersada Nusantara',
+        venue: 'Rhodium 1',
+        package: 'Half Day Meeting',
+        pax: 80,
+        pricePax: 325000,
+        staff: ['Satar', 'Kila'],
+        crewCost: 0,
+        overItemsCount: 0,
+        suppliesUsed: [
+          { itemId: 'AMN-001', qty: 80, unitCost: 2300, idealMax: 80, isOver: false },
+          { itemId: 'AMN-015', qty: 80, unitCost: 4200, idealMax: 80, isOver: false },
+          { itemId: 'AMN-016', qty: 80, unitCost: 2800, idealMax: 80, isOver: false },
+          { itemId: 'AMN-009', qty: 160, unitCost: 450, idealMax: 160, isOver: false }
+        ]
+      },
+      {
+        id: 'EVT-2026-003',
+        date: '2026-12-06',
+        name: 'Corporate Appreciation Gala Dinner',
+        company: 'Bank Mandiri Area Balikpapan',
+        venue: 'Ballroom 1',
+        package: 'Gala Dinner / Corporate Dinner',
+        pax: 150,
+        pricePax: 520000,
+        staff: ['Faisal', 'Pardi', 'Octa'],
+        crewCost: 450000,
+        overItemsCount: 0,
+        suppliesUsed: [
+          { itemId: 'AMN-001', qty: 180, unitCost: 2300, idealMax: 180, isOver: false },
+          { itemId: 'AMN-033', qty: 225, unitCost: 650, idealMax: 225, isOver: false },
+          { itemId: 'AMN-086', qty: 36, unitCost: 9500, idealMax: 41, isOver: false },
+          { itemId: 'AMN-076', qty: 11, unitCost: 85000, idealMax: 12, isOver: false }
+        ]
+      }
+    ];
+
+    const DEFAULT_SRS = [
+      {
+        id: 'SR-2026-101',
+        date: '2026-12-06',
+        requestedBy: 'Faisal — Banquet Supervisor',
+        notes: 'Buffer stock replenishment for Rhodium & Ballroom events',
+        status: 'PENDING',
+        receivedAt: null,
+        verifiedBy: null,
+        items: [
+          { itemId: 'AMN-001', name: 'Mineral Water Bottle 330ml (Platinum Custom Label)', unit: 'Btl', qtyOrder: 600, qtyReceived: 0, unitCost: 2300 },
+          { itemId: 'AMN-015', name: 'Banquet Notepad A5 (Platinum Gold Embossed)', unit: 'Pcs', qtyOrder: 300, qtyReceived: 0, unitCost: 4200 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & INITIALIZATION
+    // =========================================================================
+    const STORAGE_KEY = 'phb_banquet_expense_v5_crisp';
+    let appState = {
+      inventory: [],
+      events: [],
+      srs: []
+    };
+
+    let venueChartInstance = null;
+    let categoryChartInstance = null;
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          appState = JSON.parse(saved);
+          if (Array.isArray(appState.inventory) && appState.inventory.length > 0) {
+            return;
+          }
+        } catch (e) {
+          console.warn('Resetting state due to parse error:', e);
+        }
+      }
+
+      appState.inventory = buildInitialInventory();
+      appState.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+      appState.srs = JSON.parse(JSON.stringify(DEFAULT_SRS));
+
+      // Apply initial event deductions
+      appState.events.forEach(ev => {
+        (ev.suppliesUsed || []).forEach(su => {
+          const item = appState.inventory.find(i => i.id === su.itemId);
+          if (item) {
+            item.stock = Math.max(0, item.stock - su.qty);
+          }
+        });
+      });
+
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function resetDemoData() {
+      if (!confirm('Reset all demo data back to initial state (100 amenities, 3 events, and 1 pending SR)?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      loadState();
+      refreshAllViews();
+      showToast('Demo data restored to initial state.', 'info');
+    }
+
+    // =========================================================================
+    // 3. HELPERS & NAVIGATION
+    // =========================================================================
+    function formatIDR(num) {
+      return 'IDR ' + Math.round(num || 0).toLocaleString('en-US');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = type === 'warning'
+        ? 'bg-amber-400 text-slate-950 border-amber-500'
+        : type === 'error'
+          ? 'bg-rose-600 text-white border-rose-700'
+          : 'bg-[#0B3861] text-white border-sky-400/30';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3500);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.desk-nav-btn').forEach(btn => {
+        btn.className = 'desk-nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-white hover:bg-white/15 transition-all flex items-center gap-1.5';
+      });
+      const activeDesk = document.getElementById('desk-nav-' + tabName);
+      if (activeDesk) {
+        activeDesk.className = 'desk-nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all bg-white text-[#0B3861] shadow-xs flex items-center gap-1.5';
+      }
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        btn.className = 'mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-medium text-[10px]';
+      });
+      const activeMob = document.getElementById('mob-nav-' + tabName);
+      if (activeMob) {
+        activeMob.className = 'mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[#0B3861] font-semibold text-[10px]';
+      }
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'events') renderEventsTable();
+      if (tabName === 'inventory') renderInventoryTable();
+      if (tabName === 'sr') {
+        renderSRTable();
+        renderOpnameList();
+      }
+      if (tabName === 'summary') renderStockSummary();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function populateVenues() {
+      const evVenue = document.getElementById('evVenue');
+      const filterVenue = document.getElementById('eventVenueFilter');
+      if (evVenue) {
+        evVenue.innerHTML = PLATINUM_VENUES.map(v => `<option value="${v}">${v}</option>`).join('');
+      }
+      if (filterVenue) {
+        filterVenue.innerHTML = `<option value="ALL">All Venues (${PLATINUM_VENUES.length})</option>` +
+          PLATINUM_VENUES.map(v => `<option value="${v}">${v}</option>`).join('');
       }
     }
 
-    const dict = TRANSLATIONS[currentLang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-  }
+    function getLowStockItems() {
+      return appState.inventory.filter(item => item.stock < item.parStock);
+    }
 
-  // =========================================================================
-  // 1. VENUES, STAFF, RATIO FORMULAS & 100 HOTEL MEETING AMENITIES CATALOG
-  // =========================================================================
-<!-- ... existing code ... -->
-  window.addEventListener('DOMContentLoaded', () => {
-    loadState();
-    setLanguage(currentLang);
-    refreshAllViews();
-  });
-</script>
+    function updateBadgesAndAlerts() {
+      const lowItems = getLowStockItems();
+      const pendingSRs = appState.srs.filter(s => s.status !== 'RECEIVED');
+
+      document.getElementById('desk-badge-events').textContent = appState.events.length;
+      document.getElementById('desk-badge-sr').textContent = pendingSRs.length;
+
+      const deskLowBadge = document.getElementById('desk-badge-lowstock');
+      const mobLowDot = document.getElementById('mob-badge-lowstock');
+      const banner = document.getElementById('criticalStockBanner');
+
+      if (lowItems.length > 0) {
+        deskLowBadge.textContent = lowItems.length;
+        deskLowBadge.classList.remove('hidden');
+        mobLowDot.classList.remove('hidden');
+        banner.classList.remove('hidden');
+
+        const preview = lowItems.slice(0, 4).map(i => `${i.name} (${i.stock}/${i.parStock} ${i.unit})`).join(', ');
+        const more = lowItems.length > 4 ? ` +${lowItems.length - 4} more` : '';
+        document.getElementById('criticalStockBannerText').textContent =
+          `${lowItems.length} item(s) below Minimum Par Stock: ${preview}${more}.`;
+      } else {
+        deskLowBadge.classList.add('hidden');
+        mobLowDot.classList.add('hidden');
+        banner.classList.add('hidden');
+      }
+    }
+
+    function getEventFinancials(ev) {
+      const revenue = (ev.pax || 0) * (ev.pricePax || 0);
+      const suppliesCost = (ev.suppliesUsed || []).reduce((sum, s) => sum + (s.qty * s.unitCost), 0);
+      const totalExpense = suppliesCost + (ev.crewCost || 0);
+      const ratio = revenue > 0 ? (totalExpense / revenue) * 100 : 0;
+      return { revenue, suppliesCost, totalExpense, ratio };
+    }
+
+    // =========================================================================
+    // 4. TAB 1: DASHBOARD & ANALYTICS CHARTS
+    // =========================================================================
+    function renderDashboard() {
+      const periodSelect = document.getElementById('dashPeriodFilter');
+      const prevPeriod = periodSelect.value;
+      const months = new Set();
+      appState.events.forEach(ev => {
+        if (ev.date && ev.date.length >= 7) months.add(ev.date.slice(0, 7));
+      });
+      periodSelect.innerHTML = '<option value="ALL">All Periods</option>' +
+        Array.from(months).sort().reverse().map(m => `<option value="${m}">${m}</option>`).join('');
+      if (Array.from(months).includes(prevPeriod)) periodSelect.value = prevPeriod;
+
+      const selectedPeriod = periodSelect.value;
+      const search = (document.getElementById('dashSearchInput').value || '').toLowerCase();
+
+      const periodEvents = selectedPeriod === 'ALL'
+        ? appState.events
+        : appState.events.filter(e => e.date.startsWith(selectedPeriod));
+
+      let totalRev = 0, totalExp = 0, totalPax = 0;
+      const venueMap = {};
+      const catMap = {};
+      const itemUsageCostMap = {};
+
+      periodEvents.forEach(ev => {
+        const fin = getEventFinancials(ev);
+        totalRev += fin.revenue;
+        totalExp += fin.totalExpense;
+        totalPax += (ev.pax || 0);
+
+        if (!venueMap[ev.venue]) venueMap[ev.venue] = { rev: 0, exp: 0 };
+        venueMap[ev.venue].rev += fin.revenue;
+        venueMap[ev.venue].exp += fin.totalExpense;
+
+        (ev.suppliesUsed || []).forEach(su => {
+          const item = appState.inventory.find(i => i.id === su.itemId);
+          const cat = item ? item.category : 'Custom Amenities';
+          const cost = su.qty * su.unitCost;
+          catMap[cat] = (catMap[cat] || 0) + cost;
+
+          if (!itemUsageCostMap[su.itemId]) {
+            itemUsageCostMap[su.itemId] = {
+              name: item ? item.name : su.itemId,
+              unit: item ? item.unit : 'Pcs',
+              qty: 0,
+              cost: 0
+            };
+          }
+          itemUsageCostMap[su.itemId].qty += su.qty;
+          itemUsageCostMap[su.itemId].cost += cost;
+        });
+
+        if (ev.crewCost > 0) {
+          catMap['Casual Crew'] = (catMap['Casual Crew'] || 0) + ev.crewCost;
+        }
+      });
+
+      const overallRatio = totalRev > 0 ? (totalExp / totalRev) * 100 : 0;
+      const avgPaxCost = totalPax > 0 ? totalExp / totalPax : 0;
+
+      document.getElementById('kpiRevenue').textContent = formatIDR(totalRev);
+      document.getElementById('kpiPaxTotal').textContent = `${totalPax.toLocaleString()} Total Pax served`;
+      document.getElementById('kpiExpense').textContent = formatIDR(totalExp);
+      document.getElementById('kpiAvgCostPax').textContent = `Avg ${formatIDR(avgPaxCost)} / Pax`;
+      document.getElementById('kpiCostRatio').textContent = overallRatio.toFixed(2) + '%';
+
+      const badge = document.getElementById('kpiRatioBadge');
+      if (overallRatio <= 6.0) {
+        badge.textContent = 'Ideal (≤6%)';
+        badge.className = 'px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        badge.textContent = 'Over (>6%)';
+        badge.className = 'px-2 py-0.5 text-[11px] font-semibold rounded-full bg-rose-100 text-rose-800';
+      }
+
+      document.getElementById('kpiEventCount').textContent = `${periodEvents.length} Events`;
+      const topVenue = Object.entries(venueMap).sort((a, b) => b[1].rev - a[1].rev)[0];
+      document.getElementById('kpiTopVenue').textContent = topVenue ? `Top: ${topVenue[0]}` : 'Top: -';
+
+      const stockVal = appState.inventory.reduce((s, i) => s + (i.stock * i.unitCost), 0);
+      const lowCount = getLowStockItems().length;
+      document.getElementById('kpiStockValue').textContent = formatIDR(stockVal);
+      const lowTxt = document.getElementById('kpiLowStockText');
+      if (lowCount > 0) {
+        lowTxt.textContent = `${lowCount} items below Par Stock!`;
+        lowTxt.className = 'text-xs font-semibold text-amber-700 mt-1';
+      } else {
+        lowTxt.textContent = `All ${appState.inventory.length} items above Par`;
+        lowTxt.className = 'text-xs font-semibold text-emerald-700 mt-1';
+      }
+
+      // Render Charts
+      Chart.defaults.font.family = "'Montserrat', sans-serif";
+      Chart.defaults.font.weight = 500;
+      Chart.defaults.color = '#334155';
+
+      const vLabels = Object.keys(venueMap);
+      const ctxVenue = document.getElementById('venueChart').getContext('2d');
+      if (venueChartInstance) venueChartInstance.destroy();
+      venueChartInstance = new Chart(ctxVenue, {
+        type: 'bar',
+        data: {
+          labels: vLabels.length ? vLabels : ['No Events'],
+          datasets: [
+            {
+              label: 'Revenue (IDR)',
+              data: vLabels.length ? vLabels.map(v => venueMap[v].rev) : [0],
+              backgroundColor: '#0B3861',
+              borderRadius: 6,
+              maxBarThickness: 36
+            },
+            {
+              label: 'Supplies & Crew Expense (IDR)',
+              data: vLabels.length ? vLabels.map(v => venueMap[v].exp) : [0],
+              backgroundColor: '#0284C7',
+              borderRadius: 6,
+              maxBarThickness: 36
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#E2E8F0' },
+              ticks: { callback: v => v >= 1000000 ? (v / 1000000).toFixed(0) + 'M' : v }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      const cLabels = Object.keys(catMap);
+      const ctxCat = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(ctxCat, {
+        type: 'doughnut',
+        data: {
+          labels: cLabels.length ? cLabels : ['No Expense'],
+          datasets: [{
+            data: cLabels.length ? Object.values(catMap) : [1],
+            backgroundColor: ['#0B3861', '#1D63B8', '#0284C7', '#059669', '#D97706', '#4F46E5', '#DB2777', '#475569'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Render Ledger Table
+      const filteredLedger = periodEvents.filter(ev =>
+        ev.company.toLowerCase().includes(search) ||
+        ev.name.toLowerCase().includes(search) ||
+        ev.venue.toLowerCase().includes(search) ||
+        (ev.staff || []).join(' ').toLowerCase().includes(search)
+      ).sort((a, b) => b.date.localeCompare(a.date));
+
+      const ledgerBody = document.getElementById('dashLedgerBody');
+      if (!filteredLedger.length) {
+        ledgerBody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-slate-500">No banquet events found.</td></tr>';
+      } else {
+        ledgerBody.innerHTML = filteredLedger.slice(0, 8).map(ev => {
+          const fin = getEventFinancials(ev);
+          const rClass = fin.ratio <= 6 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
+          return `
+            <tr>
+              <td>
+                <div class="font-semibold text-slate-900">${ev.company}</div>
+                <div class="text-xs text-slate-600">${ev.date} &bull; ${ev.name}</div>
+              </td>
+              <td>
+                <div class="font-medium text-slate-800">${ev.venue} (${ev.pax} Pax)</div>
+                <div class="text-xs text-slate-600">PIC: ${(ev.staff || []).join(', ')}</div>
+              </td>
+              <td class="text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(fin.revenue)}</td>
+              <td class="text-right font-medium text-slate-800 whitespace-nowrap">${formatIDR(fin.totalExpense)}</td>
+              <td class="text-center whitespace-nowrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${rClass}">${fin.ratio.toFixed(2)}%</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Top Consumed Items
+      const topItems = Object.values(itemUsageCostMap).sort((a, b) => b.cost - a.cost).slice(0, 5);
+      const topListEl = document.getElementById('topConsumedList');
+      if (!topItems.length) {
+        topListEl.innerHTML = '<p class="text-xs text-slate-500">No supplies consumed in this period.</p>';
+      } else {
+        const maxCost = topItems[0].cost || 1;
+        topListEl.innerHTML = topItems.map(it => {
+          const pct = Math.min(100, Math.round((it.cost / maxCost) * 100));
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-800 mb-1">
+                <span class="truncate pr-2">${it.name}</span>
+                <span class="font-semibold text-[#0B3861] shrink-0">${formatIDR(it.cost)}</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div class="bg-[#1D63B8] h-2 rounded-full" style="width:${pct}%"></div>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${it.qty.toLocaleString()} ${it.unit} consumed</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // 5. TAB 2: BANQUET EVENTS & DYNAMIC RATIO ENGINE
+    // =========================================================================
+    function getIdealMaxForItem(item, pkgName, pax) {
+      const cfg = PACKAGE_RATIO_CONFIG[pkgName] || PACKAGE_RATIO_CONFIG['Half Day Meeting'];
+      const mult = cfg.multipliers[item.category] !== undefined ? cfg.multipliers[item.category] : 1.0;
+      const base = typeof item.defaultRatio === 'number' ? item.defaultRatio : 1.0;
+      if (mult <= 0 || base <= 0) return 0;
+      const raw = pax * base * mult;
+      if (base <= 0.05 && raw > 0 && raw < 1) return 1;
+      return Math.ceil(raw);
+    }
+
+    function renderEventsTable() {
+      const search = (document.getElementById('eventSearch').value || '').toLowerCase();
+      const venue = document.getElementById('eventVenueFilter').value;
+      const pkg = document.getElementById('eventPackageFilter').value;
+
+      const filtered = appState.events.filter(ev => {
+        const mSearch = ev.company.toLowerCase().includes(search) ||
+          ev.name.toLowerCase().includes(search) ||
+          (ev.staff || []).join(' ').toLowerCase().includes(search);
+        const mVenue = venue === 'ALL' || ev.venue === venue;
+        const mPkg = pkg === 'ALL' || ev.package === pkg;
+        return mSearch && mVenue && mPkg;
+      }).sort((a, b) => b.date.localeCompare(a.date));
+
+      const tbody = document.getElementById('eventsTableBody');
+      const mobCards = document.getElementById('eventsMobileCards');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-8 text-slate-500">No matching banquet events found.</td></tr>';
+        mobCards.innerHTML = '<div class="executive-card p-6 text-center text-sm text-slate-500">No matching banquet events found.</div>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(ev => {
+        const fin = getEventFinancials(ev);
+        const overCount = ev.overItemsCount || (ev.suppliesUsed || []).filter(s => s.isOver).length;
+        const setupBadge = overCount > 0
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300">OVER (${overCount})</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">IDEAL</span>`;
+        const costBadge = fin.ratio <= 6
+          ? 'bg-emerald-100 text-emerald-800'
+          : 'bg-rose-100 text-rose-800';
+
+        return `
+          <tr>
+            <td>
+              <div class="font-semibold text-[#0F4C81] text-xs">${ev.id} &bull; ${ev.date}</div>
+              <div class="font-semibold text-slate-900">${ev.name}</div>
+            </td>
+            <td class="font-medium text-slate-800">${ev.company}</td>
+            <td>
+              <div class="font-medium text-slate-900">${ev.package}</div>
+              <div class="text-xs text-slate-600">${ev.pax} Pax @ ${formatIDR(ev.pricePax)}</div>
+            </td>
+            <td>
+              <div class="font-semibold text-slate-900">${ev.venue}</div>
+              <div class="text-xs text-slate-600">PIC: ${(ev.staff || []).join(', ')}</div>
+            </td>
+            <td class="text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(fin.revenue)}</td>
+            <td class="text-right font-medium text-slate-800 whitespace-nowrap">${formatIDR(fin.totalExpense)}</td>
+            <td class="text-center whitespace-nowrap">${setupBadge}</td>
+            <td class="text-center whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${costBadge}">${fin.ratio.toFixed(2)}%</span>
+            </td>
+            <td class="text-center whitespace-nowrap">
+              <button onclick="deleteEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 transition">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobCards.innerHTML = filtered.map(ev => {
+        const fin = getEventFinancials(ev);
+        const overCount = ev.overItemsCount || (ev.suppliesUsed || []).filter(s => s.isOver).length;
+        return `
+          <div class="executive-card p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-[#0F4C81]">${ev.id} &bull; ${ev.date}</span>
+                <h4 class="font-semibold text-slate-900 text-sm mt-0.5">${ev.company}</h4>
+                <p class="text-xs text-slate-600">${ev.name}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${overCount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
+                ${overCount > 0 ? 'OVER (' + overCount + ')' : 'IDEAL'}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div><span class="text-slate-500 block">Venue</span><span class="font-semibold text-slate-900">${ev.venue}</span></div>
+              <div><span class="text-slate-500 block">Package</span><span class="font-semibold text-slate-900">${ev.package} (${ev.pax})</span></div>
+              <div><span class="text-slate-500 block">Revenue</span><span class="font-semibold text-slate-900">${formatIDR(fin.revenue)}</span></div>
+              <div><span class="text-slate-500 block">Cost (${fin.ratio.toFixed(1)}%)</span><span class="font-semibold text-amber-800">${formatIDR(fin.totalExpense)}</span></div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1">
+              <span class="text-slate-700 font-medium">PIC: ${(ev.staff || []).join(', ')}</span>
+              <button onclick="deleteEvent('${ev.id}')" class="text-rose-700 font-semibold px-2 py-1">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteEvent(eventId) {
+      const idx = appState.events.findIndex(e => e.id === eventId);
+      if (idx === -1) return;
+      if (!confirm('Delete this banquet event and restore all deducted supplies back to Master Inventory?')) return;
+
+      const ev = appState.events[idx];
+      (ev.suppliesUsed || []).forEach(su => {
+        const item = appState.inventory.find(i => i.id === su.itemId);
+        if (item) item.stock += su.qty;
+      });
+      appState.events.splice(idx, 1);
+      saveState();
+      refreshAllViews();
+      showToast('Banquet event deleted & stock restored.', 'info');
+    }
+
+    // Event Modal & Ratio Logic
+    let draftEventSupplies = {};
+
+    function openEventModal() {
+      document.getElementById('eventForm').reset();
+      document.getElementById('evDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('evPax').value = 60;
+      document.getElementById('evPricePax').value = 325000;
+      document.getElementById('evCrewCost').value = 0;
+      document.getElementById('customStaffWrap').classList.add('hidden');
+      document.getElementById('quickCustomAmenityBox').classList.add('hidden');
+      document.getElementById('evSupplySearch').value = '';
+      document.getElementById('evSupplyFilterMode').value = 'ALL';
+
+      draftEventSupplies = {};
+      onPackageOrPaxChange(true);
+      document.getElementById('eventModal').classList.remove('hidden');
+    }
+
+    function toggleCustomStaff() {
+      const checked = document.getElementById('evCustomStaffToggle').checked;
+      const wrap = document.getElementById('customStaffWrap');
+      if (checked) {
+        wrap.classList.remove('hidden');
+        document.getElementById('evCustomStaffInput').focus();
+      } else {
+        wrap.classList.add('hidden');
+        document.getElementById('evCustomStaffInput').value = '';
+      }
+    }
+
+    function toggleQuickCustomAmenity() {
+      const box = document.getElementById('quickCustomAmenityBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('qCustName').focus();
+      }
+    }
+
+    function saveQuickCustomAmenity() {
+      const name = document.getElementById('qCustName').value.trim();
+      const unit = document.getElementById('qCustUnit').value.trim() || 'Pcs';
+      const cost = Math.max(0, Number(document.getElementById('qCustCost').value) || 0);
+      const stock = Math.max(1, Number(document.getElementById('qCustStock').value) || 50);
+      const ratio = Math.max(0.1, Number(document.getElementById('qCustRatio').value) || 1);
+
+      if (!name) {
+        showToast('Please enter a custom amenity name.', 'error');
+        return;
+      }
+
+      const sku = 'CUST-' + String(appState.inventory.length + 1).padStart(3, '0');
+      const pax = Math.max(1, Number(document.getElementById('evPax').value) || 1);
+
+      const newItem = {
+        id: sku,
+        sku,
+        name,
+        category: 'Custom Amenities',
+        unit,
+        unitCost: cost,
+        openingStock: stock,
+        stock,
+        parStock: Math.max(5, Math.ceil(stock * 0.25)),
+        defaultRatio: ratio,
+        isCustom: true
+      };
+
+      appState.inventory.unshift(newItem);
+      const ideal = Math.ceil(pax * ratio);
+      draftEventSupplies[sku] = Math.min(stock, ideal);
+      saveState();
+
+      document.getElementById('qCustName').value = '';
+      document.getElementById('quickCustomAmenityBox').classList.add('hidden');
+      renderEventSuppliesTable();
+      recalculateEventTotals();
+      showToast(`Custom item "${name}" added to Master Inventory & allocated!`);
+    }
+
+    function onPackageOrPaxChange(autoApply) {
+      const pkg = document.getElementById('evPackage').value;
+      const pax = Math.max(1, Number(document.getElementById('evPax').value) || 1);
+      const cfg = PACKAGE_RATIO_CONFIG[pkg] || PACKAGE_RATIO_CONFIG['Half Day Meeting'];
+
+      document.getElementById('packageFormulaDesc').textContent = `${pkg} (${pax} Pax): ${cfg.desc}`;
+
+      if (autoApply) {
+        applyIdealPackageRatio(true);
+      } else {
+        renderEventSuppliesTable();
+        recalculateEventTotals();
+      }
+    }
+
+    function applyIdealPackageRatio(silent = false) {
+      const pkg = document.getElementById('evPackage').value;
+      const pax = Math.max(1, Number(document.getElementById('evPax').value) || 1);
+      const cfg = PACKAGE_RATIO_CONFIG[pkg] || PACKAGE_RATIO_CONFIG['Half Day Meeting'];
+      const coreSet = new Set(cfg.coreSkus);
+
+      draftEventSupplies = {};
+      appState.inventory.forEach(item => {
+        if (coreSet.has(item.id) || item.isCustom) {
+          const ideal = getIdealMaxForItem(item, pkg, pax);
+          if (ideal > 0) {
+            draftEventSupplies[item.id] = Math.min(item.stock, ideal);
+          }
+        }
+      });
+
+      renderEventSuppliesTable();
+      recalculateEventTotals();
+      if (!silent) {
+        showToast(`Ideal amenity quantities applied for ${pkg} (${pax} Pax).`);
+      }
+    }
+
+    function clearEventSupplies() {
+      draftEventSupplies = {};
+      renderEventSuppliesTable();
+      recalculateEventTotals();
+    }
+
+    function onDraftSupplyChange(itemId, val) {
+      const qty = Math.max(0, parseInt(val, 10) || 0);
+      if (qty === 0) {
+        delete draftEventSupplies[itemId];
+      } else {
+        draftEventSupplies[itemId] = qty;
+      }
+      renderEventSuppliesTable();
+      recalculateEventTotals();
+    }
+
+    function renderEventSuppliesTable() {
+      const tbody = document.getElementById('eventSuppliesBody');
+      const pkg = document.getElementById('evPackage').value;
+      const pax = Math.max(1, Number(document.getElementById('evPax').value) || 1);
+      const search = (document.getElementById('evSupplySearch').value || '').toLowerCase();
+      const mode = document.getElementById('evSupplyFilterMode').value;
+
+      let overCount = 0;
+      const rows = [];
+
+      appState.inventory.forEach(item => {
+        const usedQty = draftEventSupplies[item.id] || 0;
+        const idealMax = getIdealMaxForItem(item, pkg, pax);
+        const isOver = usedQty > 0 && usedQty > idealMax;
+        if (isOver) overCount++;
+
+        const matchSearch = item.name.toLowerCase().includes(search) ||
+          item.sku.toLowerCase().includes(search) ||
+          item.category.toLowerCase().includes(search);
+        if (!matchSearch) return;
+        if (mode === 'USED' && usedQty === 0) return;
+        if (mode === 'OVER' && !isOver) return;
+
+        const subtotal = usedQty * item.unitCost;
+        let remarkHtml = '<span class="text-xs text-slate-400">&mdash;</span>';
+
+        if (usedQty > 0) {
+          if (isOver) {
+            const diff = usedQty - idealMax;
+            const pct = idealMax > 0 ? Math.round((diff / idealMax) * 100) : 100;
+            remarkHtml = `
+              <div class="inline-flex flex-col items-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-600 text-white">
+                  OVER (+${diff} / +${pct}%)
+                </span>
+                <span class="text-[11px] font-semibold text-rose-700 mt-0.5">Exceeds package ratio!</span>
+              </div>
+            `;
+          } else {
+            remarkHtml = `
+              <div class="inline-flex flex-col items-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  IDEAL
+                </span>
+                <span class="text-[11px] font-medium text-emerald-700 mt-0.5">Within standard ratio</span>
+              </div>
+            `;
+          }
+        }
+
+        const rowClass = isOver ? 'bg-rose-50' : (usedQty > 0 ? 'bg-emerald-50/40' : '');
+
+        rows.push(`
+          <tr class="${rowClass}">
+            <td>
+              <div class="font-semibold text-slate-900 text-xs">${item.name}</div>
+              <div class="text-[11px] text-slate-600">${item.sku} &bull; ${item.category} &bull; ${formatIDR(item.unitCost)}/${item.unit}</div>
+            </td>
+            <td class="text-center font-medium whitespace-nowrap ${item.stock < item.parStock ? 'text-amber-700 font-semibold' : 'text-slate-700'}">
+              ${item.stock} ${item.unit}
+            </td>
+            <td class="text-center whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-900 font-semibold text-xs">${idealMax} ${item.unit}</span>
+            </td>
+            <td class="text-center">
+              <input
+                type="number"
+                min="0"
+                max="${item.stock}"
+                value="${usedQty}"
+                onchange="onDraftSupplyChange('${item.id}', this.value)"
+                class="w-20 text-center border ${isOver ? 'border-rose-500 bg-rose-100 text-rose-950 font-semibold' : 'border-slate-300 bg-white text-slate-900 font-medium'} rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#1D63B8]"
+              />
+            </td>
+            <td class="text-center whitespace-nowrap">${remarkHtml}</td>
+            <td class="text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(subtotal)}</td>
+          </tr>
+        `);
+      });
+
+      tbody.innerHTML = rows.length
+        ? rows.join('')
+        : '<tr><td colspan="6" class="text-center py-6 text-slate-500">No amenities match current filter.</td></tr>';
+
+      const overAlert = document.getElementById('overSetupAlert');
+      if (overCount > 0) {
+        overAlert.classList.remove('hidden');
+        document.getElementById('overSetupAlertText').textContent =
+          `Over-Setup Guardrail: ${overCount} item(s) exceed the standard ratio for ${pkg} (${pax} Pax). Review highlighted red rows.`;
+      } else {
+        overAlert.classList.add('hidden');
+      }
+    }
+
+    function recalculateEventTotals() {
+      const pax = Number(document.getElementById('evPax').value) || 0;
+      const pricePax = Number(document.getElementById('evPricePax').value) || 0;
+      const crewCost = Number(document.getElementById('evCrewCost').value) || 0;
+
+      let supCost = 0;
+      Object.entries(draftEventSupplies).forEach(([id, qty]) => {
+        const item = appState.inventory.find(i => i.id === id);
+        if (item && qty > 0) supCost += qty * item.unitCost;
+      });
+
+      const rev = pax * pricePax;
+      const exp = supCost + crewCost;
+      const ratio = rev > 0 ? (exp / rev) * 100 : 0;
+
+      document.getElementById('modalEstRevenue').textContent = formatIDR(rev);
+      document.getElementById('modalEstExpense').textContent = formatIDR(exp);
+      const rEl = document.getElementById('modalEstRatio');
+      rEl.textContent = ratio.toFixed(2) + '%';
+      rEl.className = ratio <= 6
+        ? 'text-base sm:text-lg font-semibold text-emerald-300'
+        : 'text-base sm:text-lg font-semibold text-rose-300';
+    }
+
+    function handleSaveEvent(e) {
+      e.preventDefault();
+      const name = document.getElementById('evName').value.trim();
+      const company = document.getElementById('evCompany').value.trim();
+      const date = document.getElementById('evDate').value;
+      const venue = document.getElementById('evVenue').value;
+      const pkg = document.getElementById('evPackage').value;
+      const pax = Math.max(1, Number(document.getElementById('evPax').value) || 1);
+      const pricePax = Math.max(0, Number(document.getElementById('evPricePax').value) || 0);
+      const crewCost = Math.max(0, Number(document.getElementById('evCrewCost').value) || 0);
+
+      const staff = Array.from(document.querySelectorAll('input[name="evStaff"]:checked')).map(cb => cb.value);
+      if (document.getElementById('evCustomStaffToggle').checked) {
+        const customRaw = document.getElementById('evCustomStaffInput').value.trim();
+        if (customRaw) {
+          customRaw.split(',').map(s => s.trim()).filter(Boolean).forEach(s => staff.push(s));
+        }
+      }
+      if (!staff.length) {
+        showToast('Please select at least one Staff in Charge (PIC).', 'error');
+        return;
+      }
+
+      const suppliesUsed = [];
+      let overItemsCount = 0;
+
+      Object.entries(draftEventSupplies).forEach(([id, qty]) => {
+        const item = appState.inventory.find(i => i.id === id);
+        if (item && qty > 0) {
+          const actual = Math.min(item.stock, qty);
+          const idealMax = getIdealMaxForItem(item, pkg, pax);
+          const isOver = actual > idealMax;
+          if (isOver) overItemsCount++;
+
+          item.stock = Math.max(0, item.stock - actual);
+          suppliesUsed.push({
+            itemId: item.id,
+            qty: actual,
+            unitCost: item.unitCost,
+            idealMax,
+            isOver
+          });
+        }
+      });
+
+      const nextId = 'EVT-2026-' + String(appState.events.length + 1).padStart(3, '0');
+      appState.events.unshift({
+        id: nextId,
+        date,
+        name,
+        company,
+        venue,
+        package: pkg,
+        pax,
+        pricePax,
+        staff,
+        crewCost,
+        overItemsCount,
+        suppliesUsed
+      });
+
+      saveState();
+      closeModal('eventModal');
+      refreshAllViews();
+
+      const lowItems = getLowStockItems();
+      if (lowItems.length > 0) {
+        showToast(`Event saved! ${lowItems.length} item(s) fell below Par Stock — opening SR Pop-up.`, 'warning');
+        setTimeout(() => openSRModal(false), 450);
+      } else {
+        showToast('Banquet event saved & inventory stock deducted automatically!');
+      }
+    }
+
+    // =========================================================================
+    // 6. TAB 3: MASTER INVENTORY MANAGEMENT (100+ ITEMS & CUSTOM)
+    // =========================================================================
+    function renderInventoryTable() {
+      const search = (document.getElementById('invSearch').value || '').toLowerCase();
+      const cat = document.getElementById('invCategoryFilter').value;
+      const status = document.getElementById('invStatusFilter').value;
+
+      const filtered = appState.inventory.filter(item => {
+        const mSearch = item.name.toLowerCase().includes(search) ||
+          item.sku.toLowerCase().includes(search) ||
+          item.unit.toLowerCase().includes(search);
+        const mCat = cat === 'ALL' || item.category === cat;
+        const isLow = item.stock < item.parStock;
+        const mStatus = status === 'ALL' || (status === 'LOW' && isLow) || (status === 'SAFE' && !isLow);
+        return mSearch && mCat && mStatus;
+      });
+
+      const tbody = document.getElementById('inventoryTableBody');
+      const mobCards = document.getElementById('inventoryMobileCards');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-slate-500">No inventory items found.</td></tr>';
+        mobCards.innerHTML = '<div class="executive-card p-6 text-center text-sm text-slate-500">No inventory items found.</div>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isLow = item.stock < item.parStock;
+        const stockVal = item.stock * item.unitCost;
+        return `
+          <tr class="${isLow ? 'bg-amber-50/70' : ''}">
+            <td>
+              <div class="font-semibold text-[#0F4C81] text-xs">${item.sku}</div>
+              <div class="font-semibold text-slate-900">${item.name}</div>
+            </td>
+            <td class="text-slate-700 font-medium whitespace-nowrap">${item.category}</td>
+            <td class="text-right font-medium text-slate-800 whitespace-nowrap">${formatIDR(item.unitCost)}</td>
+            <td class="text-center font-semibold whitespace-nowrap ${isLow ? 'text-amber-800' : 'text-slate-900'}">${item.stock} ${item.unit}</td>
+            <td class="text-center text-slate-600 font-medium whitespace-nowrap">${item.parStock} ${item.unit}</td>
+            <td class="text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(stockVal)}</td>
+            <td class="text-center whitespace-nowrap">
+              ${isLow
+                ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200 text-amber-950">Below Par (SR)</span>'
+                : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Healthy</span>'}
+            </td>
+            <td class="text-center whitespace-nowrap">
+              <button onclick="openInventoryModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0F4C81] hover:bg-blue-50 border border-blue-200 transition">Edit</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobCards.innerHTML = filtered.map(item => {
+        const isLow = item.stock < item.parStock;
+        return `
+          <div class="executive-card p-4 ${isLow ? 'border-amber-400 bg-amber-50/40' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-[#0F4C81]">${item.sku} &bull; ${item.category}</span>
+                <h4 class="font-semibold text-slate-900 text-sm mt-0.5">${item.name}</h4>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${isLow ? 'bg-amber-200 text-amber-950' : 'bg-emerald-100 text-emerald-800'}">
+                ${isLow ? 'Below Par' : 'Healthy'}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-slate-200">
+              <span>Stock: <strong class="font-semibold text-slate-900">${item.stock}</strong> / Par ${item.parStock} ${item.unit}</span>
+              <div class="flex items-center gap-3">
+                <span class="font-medium text-slate-700">${formatIDR(item.unitCost)}</span>
+                <button onclick="openInventoryModal('${item.id}')" class="text-[#0F4C81] font-semibold">Edit</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openInventoryModal(editId) {
+      const title = document.getElementById('invModalTitle');
+      if (editId) {
+        const item = appState.inventory.find(i => i.id === editId);
+        if (!item) return;
+        title.textContent = 'Edit Inventory Item';
+        document.getElementById('invEditId').value = item.id;
+        document.getElementById('invSku').value = item.sku;
+        document.getElementById('invName').value = item.name;
+        document.getElementById('invCategory').value = item.category;
+        document.getElementById('invUnit').value = item.unit;
+        document.getElementById('invCost').value = item.unitCost;
+        document.getElementById('invStock').value = item.stock;
+        document.getElementById('invPar').value = item.parStock;
+        document.getElementById('invRatio').value = item.defaultRatio || 1;
+      } else {
+        title.textContent = 'Add Custom Inventory Item';
+        document.getElementById('invEditId').value = '';
+        document.getElementById('invSku').value = 'CUST-' + String(appState.inventory.length + 1).padStart(3, '0');
+        document.getElementById('invName').value = '';
+        document.getElementById('invCategory').value = 'Custom Amenities';
+        document.getElementById('invUnit').value = 'Pcs';
+        document.getElementById('invCost').value = 5000;
+        document.getElementById('invStock').value = 100;
+        document.getElementById('invPar').value = 25;
+        document.getElementById('invRatio').value = 1;
+      }
+      document.getElementById('inventoryModal').classList.remove('hidden');
+    }
+
+    function handleSaveInventoryItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('invEditId').value;
+      const sku = document.getElementById('invSku').value.trim();
+      const name = document.getElementById('invName').value.trim();
+      const category = document.getElementById('invCategory').value;
+      const unit = document.getElementById('invUnit').value.trim();
+      const unitCost = Math.max(0, Number(document.getElementById('invCost').value) || 0);
+      const stock = Math.max(0, Number(document.getElementById('invStock').value) || 0);
+      const parStock = Math.max(1, Number(document.getElementById('invPar').value) || 1);
+      const defaultRatio = Math.max(0, Number(document.getElementById('invRatio').value) || 0);
+
+      if (editId) {
+        const item = appState.inventory.find(i => i.id === editId);
+        if (item) {
+          Object.assign(item, { sku, name, category, unit, unitCost, stock, parStock, defaultRatio });
+        }
+      } else {
+        appState.inventory.unshift({
+          id: sku,
+          sku,
+          name,
+          category,
+          unit,
+          unitCost,
+          openingStock: stock,
+          stock,
+          parStock,
+          defaultRatio,
+          isCustom: true
+        });
+      }
+
+      saveState();
+      closeModal('inventoryModal');
+      refreshAllViews();
+      showToast('Master Inventory item saved successfully.');
+    }
+
+    // =========================================================================
+    // 7. TAB 4: STORE REQUISITION (SR) & PHYSICAL STOCK OPNAME
+    // =========================================================================
+    let draftSRItems = [];
+
+    function openSRModal(includeFallback = false) {
+      const lowItems = getLowStockItems();
+      const list = lowItems.length > 0
+        ? lowItems
+        : (includeFallback ? appState.inventory.slice(0, 10) : []);
+
+      if (!list.length) {
+        showToast('All inventory items are healthy above Minimum Par Stock!', 'info');
+        return;
+      }
+
+      draftSRItems = list.map(item => ({
+        itemId: item.id,
+        name: item.name,
+        unit: item.unit,
+        currentStock: item.stock,
+        parStock: item.parStock,
+        unitCost: item.unitCost,
+        qtyOrder: Math.max(10, (item.parStock * 2) - item.stock)
+      }));
+
+      renderSRModalItems();
+      document.getElementById('srModal').classList.remove('hidden');
+    }
+
+    function updateDraftSRQty(idx, val) {
+      draftSRItems[idx].qtyOrder = Math.max(0, parseInt(val, 10) || 0);
+      renderSRModalItems();
+    }
+
+    function renderSRModalItems() {
+      const tbody = document.getElementById('srModalItemsBody');
+      let total = 0;
+
+      tbody.innerHTML = draftSRItems.map((row, idx) => {
+        const val = row.qtyOrder * row.unitCost;
+        total += val;
+        return `
+          <tr>
+            <td>
+              <div class="font-semibold text-slate-900">${row.name}</div>
+              <div class="text-[11px] text-slate-500">${row.itemId}</div>
+            </td>
+            <td class="text-center font-medium">
+              <span class="text-amber-800 font-semibold">${row.currentStock}</span> / ${row.parStock} ${row.unit}
+            </td>
+            <td class="text-center">
+              <input type="number" min="0" value="${row.qtyOrder}" onchange="updateDraftSRQty(${idx}, this.value)" class="w-20 text-center border border-slate-300 rounded-lg px-2 py-1 text-xs font-semibold text-slate-900">
+            </td>
+            <td class="text-right font-semibold text-slate-900">${formatIDR(val)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('srModalTotalVal').textContent = formatIDR(total);
+    }
+
+    function confirmGenerateSR() {
+      const reqBy = document.getElementById('srRequestedBy').value.trim() || 'Banquet Operations PIC';
+      const notes = document.getElementById('srNotes').value.trim() || 'Par stock replenishment';
+      const valid = draftSRItems.filter(i => i.qtyOrder > 0);
+
+      if (!valid.length) {
+        showToast('Please enter at least 1 SR order quantity.', 'error');
+        return;
+      }
+
+      const srId = 'SR-2026-' + String(101 + appState.srs.length);
+      appState.srs.unshift({
+        id: srId,
+        date: new Date().toISOString().slice(0, 10),
+        requestedBy: reqBy,
+        notes,
+        status: 'PENDING',
+        receivedAt: null,
+        verifiedBy: null,
+        items: valid.map(i => ({
+          itemId: i.itemId,
+          name: i.name,
+          unit: i.unit,
+          qtyOrder: i.qtyOrder,
+          qtyReceived: 0,
+          unitCost: i.unitCost
+        }))
+      });
+
+      saveState();
+      closeModal('srModal');
+      refreshAllViews();
+      showToast(`Store Requisition ${srId} created! Click "Receive SR & Add to Stock" once delivered.`);
+      printSRVoucher(srId);
+    }
+
+    function renderSRTable() {
+      const tbody = document.getElementById('srTableBody');
+      if (!appState.srs.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-slate-500">No Store Requisitions generated yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = appState.srs.map(sr => {
+        const isRec = sr.status === 'RECEIVED';
+        const estCost = sr.items.reduce((s, i) => s + ((isRec ? (i.qtyReceived || i.qtyOrder) : i.qtyOrder) * i.unitCost), 0);
+        const itemsSummary = sr.items.map(i =>
+          `<div class="text-xs"><span class="font-medium text-slate-800">${i.name}</span>: <strong class="font-semibold text-[#0F4C81]">+${isRec ? (i.qtyReceived || i.qtyOrder) : i.qtyOrder} ${i.unit}</strong></div>`
+        ).join('');
+
+        return `
+          <tr class="${isRec ? 'bg-emerald-50/40' : 'bg-amber-50/40'}">
+            <td>
+              <div class="font-semibold text-[#0B3861]">${sr.id}</div>
+              <div class="text-xs text-slate-600">${sr.date}</div>
+              <div class="text-[11px] text-slate-500">By: ${sr.requestedBy}</div>
+            </td>
+            <td class="space-y-1">${itemsSummary}</td>
+            <td class="text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(estCost)}</td>
+            <td class="text-center whitespace-nowrap">
+              ${isRec
+                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">RECEIVED (${sr.receivedAt})</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-200 text-amber-950">PENDING DELIVERY</span>`}
+            </td>
+            <td class="text-center whitespace-nowrap space-y-1.5">
+              ${!isRec ? `
+                <button onclick="openReceiveSRModal('${sr.id}')" class="block w-full px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+                  Receive SR &amp; Add to Stock
+                </button>
+              ` : ''}
+              <button onclick="printSRVoucher('${sr.id}')" class="block w-full px-3 py-1.5 rounded-lg bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-xs font-medium transition">
+                Print SR Voucher
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openReceiveSRModal(srId) {
+      const sr = appState.srs.find(s => s.id === srId);
+      if (!sr || sr.status === 'RECEIVED') return;
+
+      document.getElementById('receiveSrIdInput').value = sr.id;
+      document.getElementById('receiveSrSubtitle').textContent = `${sr.id} — Verify delivered quantities from General Store`;
+      const tbody = document.getElementById('receiveSrItemsBody');
+
+      tbody.innerHTML = sr.items.map((item, idx) => `
+        <tr>
+          <td>
+            <div class="font-semibold text-slate-900">${item.name}</div>
+            <div class="text-[11px] text-slate-500">${item.itemId}</div>
+          </td>
+          <td class="text-center font-medium text-slate-700">${item.qtyOrder} ${item.unit}</td>
+          <td class="text-center">
+            <input type="number" min="0" data-rec-idx="${idx}" value="${item.qtyOrder}" class="w-24 text-center border border-emerald-400 bg-emerald-50 rounded-lg px-2 py-1 text-xs font-semibold text-emerald-950">
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('receiveSrModal').classList.remove('hidden');
+    }
+
+    function confirmReceiveSRStock() {
+      const srId = document.getElementById('receiveSrIdInput').value;
+      const verifiedBy = document.getElementById('receiveSrVerifiedBy').value.trim() || 'Banquet PIC';
+      const sr = appState.srs.find(s => s.id === srId);
+      if (!sr || sr.status === 'RECEIVED') return;
+
+      const inputs = document.querySelectorAll('input[data-rec-idx]');
+      inputs.forEach(inp => {
+        const idx = Number(inp.getAttribute('data-rec-idx'));
+        const recQty = Math.max(0, parseInt(inp.value, 10) || 0);
+        sr.items[idx].qtyReceived = recQty;
+
+        const invItem = appState.inventory.find(i => i.id === sr.items[idx].itemId);
+        if (invItem && recQty > 0) {
+          invItem.stock += recQty;
+        }
+      });
+
+      sr.status = 'RECEIVED';
+      sr.receivedAt = new Date().toISOString().slice(0, 10);
+      sr.verifiedBy = verifiedBy;
+
+      saveState();
+      closeModal('receiveSrModal');
+      refreshAllViews();
+      showToast(`SR ${sr.id} received & verified by ${verifiedBy}! Master Inventory stock updated.`);
+    }
+
+    // Physical Stock Opname
+    function renderOpnameList() {
+      const filter = (document.getElementById('opnameFilterInput').value || '').toLowerCase();
+      const container = document.getElementById('opnameListContainer');
+      const items = appState.inventory.filter(i =>
+        i.name.toLowerCase().includes(filter) || i.sku.toLowerCase().includes(filter)
+      );
+
+      container.innerHTML = items.map(item => `
+        <div class="p-3 flex items-center justify-between gap-2 bg-white hover:bg-slate-50">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 text-xs truncate">${item.name}</div>
+            <div class="text-[11px] text-slate-600">${item.sku} &bull; System: <strong>${item.stock}</strong> &bull; Par: ${item.parStock} ${item.unit}</div>
+          </div>
+          <input
+            type="number"
+            min="0"
+            data-opname-id="${item.id}"
+            value="${item.stock}"
+            oninput="updateOpnameVarianceCount()"
+            class="w-20 text-center border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-900 shrink-0"
+          />
+        </div>
+      `).join('');
+
+      updateOpnameVarianceCount();
+    }
+
+    function updateOpnameVarianceCount() {
+      let changed = 0;
+      document.querySelectorAll('input[data-opname-id]').forEach(inp => {
+        const id = inp.getAttribute('data-opname-id');
+        const val = parseInt(inp.value, 10) || 0;
+        const item = appState.inventory.find(i => i.id === id);
+        if (item && val !== item.stock) changed++;
+      });
+      document.getElementById('opnameVarianceSummary').textContent = `${changed} item(s) changed`;
+    }
+
+    function saveStockOpname() {
+      document.querySelectorAll('input[data-opname-id]').forEach(inp => {
+        const id = inp.getAttribute('data-opname-id');
+        const val = Math.max(0, parseInt(inp.value, 10) || 0);
+        const item = appState.inventory.find(i => i.id === id);
+        if (item) item.stock = val;
+      });
+
+      saveState();
+      refreshAllViews();
+
+      const lowItems = getLowStockItems();
+      if (lowItems.length > 0) {
+        showToast(`Opname synced! ${lowItems.length} item(s) below Par Stock — opening SR Pop-up.`, 'warning');
+        openSRModal(false);
+      } else {
+        showToast('Physical Stock Opname synced! All items are above Par Stock.');
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 5: COMPREHENSIVE WAREHOUSE STOCK SUMMARY & AUDIT TRAIL
+    // =========================================================================
+    function getStockMovements() {
+      const inMap = {};
+      const outMap = {};
+      const auditLogs = [];
+
+      appState.srs.forEach(sr => {
+        if (sr.status === 'RECEIVED') {
+          (sr.items || []).forEach(it => {
+            const qty = it.qtyReceived || it.qtyOrder || 0;
+            inMap[it.itemId] = (inMap[it.itemId] || 0) + qty;
+            auditLogs.push({
+              date: sr.receivedAt || sr.date,
+              ref: sr.id,
+              type: 'SR IN (+)',
+              itemName: it.name,
+              qtyChange: '+' + qty + ' ' + it.unit,
+              isPositive: true,
+              note: `Verified by ${sr.verifiedBy || sr.requestedBy}`
+            });
+          });
+        }
+      });
+
+      appState.events.forEach(ev => {
+        (ev.suppliesUsed || []).forEach(su => {
+          outMap[su.itemId] = (outMap[su.itemId] || 0) + (su.qty || 0);
+          const item = appState.inventory.find(i => i.id === su.itemId);
+          auditLogs.push({
+            date: ev.date,
+            ref: ev.id,
+            type: 'EVENT OUT (-)',
+            itemName: item ? item.name : su.itemId,
+            qtyChange: '-' + su.qty + ' ' + (item ? item.unit : 'Pcs'),
+            isPositive: false,
+            note: `${ev.company} (${ev.venue})`
+          });
+        });
+      });
+
+      auditLogs.sort((a, b) => b.date.localeCompare(a.date));
+      return { inMap, outMap, auditLogs };
+    }
+
+    function renderStockSummary() {
+      const { inMap, outMap, auditLogs } = getStockMovements();
+
+      let totalVal = 0, totalUnits = 0;
+      let recVal = 0, recUnits = 0;
+      let consVal = 0, consUnits = 0;
+      let healthyCount = 0, lowCount = 0, outCount = 0;
+
+      const catSummary = {};
+
+      appState.inventory.forEach(item => {
+        const srIn = inMap[item.id] || 0;
+        const evOut = outMap[item.id] || 0;
+        const val = item.stock * item.unitCost;
+
+        totalVal += val;
+        totalUnits += item.stock;
+        recVal += srIn * item.unitCost;
+        recUnits += srIn;
+        consVal += evOut * item.unitCost;
+        consUnits += evOut;
+
+        if (item.stock === 0) outCount++;
+        if (item.stock < item.parStock) lowCount++;
+        else healthyCount++;
+
+        if (!catSummary[item.category]) {
+          catSummary[item.category] = { skus: 0, srIn: 0, evOut: 0, balance: 0, val: 0 };
+        }
+        catSummary[item.category].skus++;
+        catSummary[item.category].srIn += srIn;
+        catSummary[item.category].evOut += evOut;
+        catSummary[item.category].balance += item.stock;
+        catSummary[item.category].val += val;
+      });
+
+      document.getElementById('sumKpiValuation').textContent = formatIDR(totalVal);
+      document.getElementById('sumKpiTotalUnits').textContent = `${totalUnits.toLocaleString()} total units in warehouse`;
+      document.getElementById('sumKpiReceivedVal').textContent = formatIDR(recVal);
+      document.getElementById('sumKpiReceivedUnits').textContent = `+${recUnits.toLocaleString()} units stocked from SR`;
+      document.getElementById('sumKpiConsumedVal').textContent = formatIDR(consVal);
+      document.getElementById('sumKpiConsumedUnits').textContent = `-${consUnits.toLocaleString()} units issued to events`;
+      document.getElementById('sumKpiHealthyCount').textContent = `${healthyCount} Healthy`;
+      document.getElementById('sumKpiLowCount').textContent = `${lowCount} Below Par`;
+      document.getElementById('sumKpiOutCount').textContent = `${outCount} item(s) out of stock (0 qty)`;
+
+      // Category Summary Table
+      document.getElementById('categorySummaryBody').innerHTML = Object.entries(catSummary).map(([cat, d]) => `
+        <tr>
+          <td class="font-semibold text-slate-900">${cat}</td>
+          <td class="text-center font-medium text-slate-700">${d.skus}</td>
+          <td class="text-right font-semibold text-emerald-700">+${d.srIn.toLocaleString()}</td>
+          <td class="text-right font-semibold text-[#0F4C81]">-${d.evOut.toLocaleString()}</td>
+          <td class="text-right font-semibold text-slate-900">${d.balance.toLocaleString()}</td>
+          <td class="text-right font-semibold text-slate-900">${formatIDR(d.val)}</td>
+        </tr>
+      `).join('');
+
+      // Itemized Balance Table
+      const search = (document.getElementById('sumSearchInput').value || '').toLowerCase();
+      const catFilter = document.getElementById('sumCategoryFilter').value;
+      const statusFilter = document.getElementById('sumStatusFilter').value;
+
+      const filteredItems = appState.inventory.filter(item => {
+        const evOut = outMap[item.id] || 0;
+        const isLow = item.stock < item.parStock;
+        const mSearch = item.name.toLowerCase().includes(search) || item.sku.toLowerCase().includes(search);
+        const mCat = catFilter === 'ALL' || item.category === catFilter;
+        const mStatus = statusFilter === 'ALL' ||
+          (statusFilter === 'LOW' && isLow) ||
+          (statusFilter === 'HEALTHY' && !isLow) ||
+          (statusFilter === 'HIGH_USAGE' && evOut > 0);
+        return mSearch && mCat && mStatus;
+      });
+
+      document.getElementById('itemizedSummaryBody').innerHTML = filteredItems.map(item => {
+        const srIn = inMap[item.id] || 0;
+        const evOut = outMap[item.id] || 0;
+        const opening = typeof item.openingStock === 'number' ? item.openingStock : (item.stock + evOut - srIn);
+        const isLow = item.stock < item.parStock;
+
+        return `
+          <tr class="${isLow ? 'bg-amber-50/60' : ''}">
+            <td>
+              <div class="font-semibold text-[#0F4C81] text-xs">${item.sku}</div>
+              <div class="font-semibold text-slate-900">${item.name}</div>
+            </td>
+            <td class="text-slate-700 font-medium whitespace-nowrap">${item.category}</td>
+            <td class="text-center text-slate-600">${item.unit}</td>
+            <td class="text-right font-medium text-slate-700">${opening}</td>
+            <td class="text-right font-semibold text-emerald-700">${srIn > 0 ? '+' + srIn : '0'}</td>
+            <td class="text-right font-semibold text-[#0F4C81]">${evOut > 0 ? '-' + evOut : '0'}</td>
+            <td class="text-right font-semibold ${isLow ? 'text-amber-800' : 'text-slate-900'}">${item.stock}</td>
+            <td class="text-right text-slate-600">${item.parStock}</td>
+            <td class="text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(item.stock * item.unitCost)}</td>
+            <td class="text-center whitespace-nowrap">
+              ${isLow
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-200 text-amber-950">Below Par</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Healthy</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Audit Trail Table
+      const auditBody = document.getElementById('movementAuditBody');
+      if (!auditLogs.length) {
+        auditBody.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-500">No stock movements recorded yet.</td></tr>';
+      } else {
+        auditBody.innerHTML = auditLogs.slice(0, 40).map(log => `
+          <tr>
+            <td class="whitespace-nowrap">
+              <div class="font-semibold text-slate-900">${log.date}</div>
+              <div class="text-xs text-[#0F4C81] font-medium">${log.ref}</div>
+            </td>
+            <td class="whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${log.isPositive ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-900'}">
+                ${log.type}
+              </span>
+            </td>
+            <td class="font-medium text-slate-900">${log.itemName}</td>
+            <td class="text-right font-semibold whitespace-nowrap ${log.isPositive ? 'text-emerald-700' : 'text-rose-700'}">${log.qtyChange}</td>
+            <td class="text-slate-600 text-xs">${log.note}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function exportStockSummaryCSV() {
+      const { inMap, outMap } = getStockMovements();
+      const rows = [
+        ['SKU', 'Amenity Name', 'Category', 'Unit', 'Unit Cost', 'Opening Stock', 'SR Received (+)', 'Events Used (-)', 'Current Stock', 'Min Par', 'Stock Value (IDR)', 'Status']
+      ];
+      appState.inventory.forEach(item => {
+        const srIn = inMap[item.id] || 0;
+        const evOut = outMap[item.id] || 0;
+        const opening = typeof item.openingStock === 'number' ? item.openingStock : (item.stock + evOut - srIn);
+        rows.push([
+          item.sku, item.name, item.category, item.unit, item.unitCost,
+          opening, srIn, evOut, item.stock, item.parStock,
+          item.stock * item.unitCost,
+          item.stock < item.parStock ? 'Below Par (SR Needed)' : 'Healthy'
+        ]);
+      });
+
+      const csv = 'data:text/csv;charset=utf-8,' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = encodeURI(csv);
+      a.download = `Platinum_Balikpapan_Stock_Summary_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Warehouse Stock Summary CSV exported!');
+    }
+
+    // =========================================================================
+    // 9. PRINT VOUCHERS & EXECUTIVE REPORT
+    // =========================================================================
+    function printSRVoucher(srId) {
+      const sr = appState.srs.find(s => s.id === srId);
+      if (!sr) return;
+      const totalVal = sr.items.reduce((s, i) => s + (i.qtyOrder * i.unitCost), 0);
+
+      const printArea = document.getElementById('printArea');
+      printArea.classList.remove('hidden');
+      printArea.innerHTML = `
+        <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 780px; margin: 0 auto; color: #0f172a;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #0B3861; padding-bottom: 14px; margin-bottom: 18px;">
+            <div style="display:flex; align-items:center; gap: 14px;">
+              <img src="./logo.png" alt="Platinum Hotel Balikpapan" style="height: 44px; width: auto; object-fit: contain;" onerror="this.style.display='none'" />
+              <div>
+                <div style="font-size: 11px; letter-spacing: 0.1em; color: #155799; font-weight: 600;">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</div>
+                <div style="font-size: 18px; font-weight: 700; color: #0B3861; margin-top: 2px;">BANQUET STORE REQUISITION (SR)</div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size: 12px;">
+              <div><strong>SR No:</strong> ${sr.id}</div>
+              <div><strong>Date:</strong> ${sr.date}</div>
+              <div><strong>Dept:</strong> F&amp;B Banquet Operations</div>
+            </div>
+          </div>
+          <div style="font-size: 12.5px; margin-bottom: 16px; line-height: 1.7;">
+            <div><strong>Requested By:</strong> ${sr.requestedBy}</div>
+            <div><strong>Status:</strong> ${sr.status}</div>
+            <div><strong>Notes:</strong> ${sr.notes}</div>
+          </div>
+          <table style="width:100%; border-collapse: collapse; font-size: 12px; margin-bottom: 22px;">
+            <thead>
+              <tr style="background:#f1f5f9; border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1;">
+                <th style="padding:9px; text-align:left;">No</th>
+                <th style="padding:9px; text-align:left;">SKU</th>
+                <th style="padding:9px; text-align:left;">Amenity / Supply Description</th>
+                <th style="padding:9px; text-align:right;">Order Qty</th>
+                <th style="padding:9px; text-align:right;">Unit Cost</th>
+                <th style="padding:9px; text-align:right;">Total Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sr.items.map((item, i) => `
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                  <td style="padding:8px;">${i + 1}</td>
+                  <td style="padding:8px;">${item.itemId}</td>
+                  <td style="padding:8px;">${item.name}</td>
+                  <td style="padding:8px; text-align:right; font-weight:600;">${item.qtyOrder} ${item.unit}</td>
+                  <td style="padding:8px; text-align:right;">${formatIDR(item.unitCost)}</td>
+                  <td style="padding:8px; text-align:right; font-weight:600;">${formatIDR(item.qtyOrder * item.unitCost)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr style="background:#f8fafc; font-weight:700;">
+                <td colspan="5" style="padding:10px; text-align:right;">TOTAL ESTIMATED REQUISITION:</td>
+                <td style="padding:10px; text-align:right;">${formatIDR(totalVal)}</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; text-align:center; font-size: 12px;">
+            <div>
+              <div>Requested By,</div>
+              <div style="height: 54px;"></div>
+              <div style="border-top: 1px solid #64748b; padding-top: 4px;">Banquet Operations PIC</div>
+            </div>
+            <div>
+              <div>Approved By,</div>
+              <div style="height: 54px;"></div>
+              <div style="border-top: 1px solid #64748b; padding-top: 4px;">Food &amp; Beverage Manager</div>
+            </div>
+            <div>
+              <div>Issued / Received By,</div>
+              <div style="height: 54px;"></div>
+              <div style="border-top: 1px solid #64748b; padding-top: 4px;">General Store / Cost Control</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        window.print();
+        printArea.classList.add('hidden');
+      }, 200);
+    }
+
+    function openPrintExecutiveReport() {
+      let totalRev = 0, totalExp = 0, totalPax = 0;
+      appState.events.forEach(ev => {
+        const fin = getEventFinancials(ev);
+        totalRev += fin.revenue;
+        totalExp += fin.totalExpense;
+        totalPax += ev.pax;
+      });
+      const ratio = totalRev > 0 ? ((totalExp / totalRev) * 100).toFixed(2) : '0.00';
+
+      const printArea = document.getElementById('printArea');
+      printArea.classList.remove('hidden');
+      printArea.innerHTML = `
+        <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 820px; margin: 0 auto; color: #0f172a;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #0B3861; padding-bottom: 12px; margin-bottom: 16px;">
+            <div style="display:flex; align-items:center; gap: 14px;">
+              <img src="./logo.png" alt="Platinum Hotel Balikpapan" style="height: 44px; width: auto; object-fit: contain;" onerror="this.style.display='none'" />
+              <div>
+                <div style="font-size: 11px; letter-spacing: 0.1em; color: #155799; font-weight: 600;">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</div>
+                <div style="font-size: 17px; font-weight: 700; color: #0B3861; margin-top: 2px;">EXECUTIVE BANQUET EXPENSE &amp; INVENTORY REPORT</div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size: 12px;">Printed: ${new Date().toLocaleDateString()}</div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; font-size: 12px;">
+            <div style="border:1px solid #cbd5e1; padding:10px; border-radius:8px;"><strong>Revenue</strong><br/>${formatIDR(totalRev)}</div>
+            <div style="border:1px solid #cbd5e1; padding:10px; border-radius:8px;"><strong>Supplies &amp; Crew</strong><br/>${formatIDR(totalExp)}</div>
+            <div style="border:1px solid #cbd5e1; padding:10px; border-radius:8px;"><strong>Expense Ratio</strong><br/>${ratio}%</div>
+            <div style="border:1px solid #cbd5e1; padding:10px; border-radius:8px;"><strong>Total Pax</strong><br/>${totalPax} Pax</div>
+          </div>
+          <table style="width:100%; border-collapse: collapse; font-size: 11.5px;">
+            <thead>
+              <tr style="background:#f1f5f9; border-bottom:1px solid #cbd5e1;">
+                <th style="padding:8px; text-align:left;">Date</th>
+                <th style="padding:8px; text-align:left;">Company / Event</th>
+                <th style="padding:8px; text-align:left;">Venue</th>
+                <th style="padding:8px; text-align:left;">Package (Pax)</th>
+                <th style="padding:8px; text-align:right;">Revenue</th>
+                <th style="padding:8px; text-align:right;">Expense</th>
+                <th style="padding:8px; text-align:right;">Ratio</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.events.map(ev => {
+                const fin = getEventFinancials(ev);
+                return `
+                  <tr style="border-bottom:1px solid #e2e8f0;">
+                    <td style="padding:7px;">${ev.date}</td>
+                    <td style="padding:7px;">${ev.company} &mdash; ${ev.name}</td>
+                    <td style="padding:7px;">${ev.venue}</td>
+                    <td style="padding:7px;">${ev.package} (${ev.pax})</td>
+                    <td style="padding:7px; text-align:right;">${formatIDR(fin.revenue)}</td>
+                    <td style="padding:7px; text-align:right;">${formatIDR(fin.totalExpense)}</td>
+                    <td style="padding:7px; text-align:right;">${fin.ratio.toFixed(2)}%</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      setTimeout(() => {
+        window.print();
+        printArea.classList.add('hidden');
+      }, 200);
+    }
+
+    function exportAllCSV() {
+      const rows = [
+        ['Event ID', 'Date', 'Company', 'Event Name', 'Venue', 'Package', 'Pax', 'Price/Pax', 'Revenue', 'Supplies Cost', 'Crew Cost', 'Total Expense', 'Expense Ratio (%)', 'Over-Setup Items', 'Staff PIC']
+      ];
+      appState.events.forEach(ev => {
+        const fin = getEventFinancials(ev);
+        const overCount = ev.overItemsCount || (ev.suppliesUsed || []).filter(s => s.isOver).length;
+        rows.push([
+          ev.id, ev.date, ev.company, ev.name, ev.venue, ev.package,
+          ev.pax, ev.pricePax, fin.revenue, fin.suppliesCost, ev.crewCost,
+          fin.totalExpense, fin.ratio.toFixed(2), overCount, (ev.staff || []).join('; ')
+        ]);
+      });
+
+      const csv = 'data:text/csv;charset=utf-8,' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = encodeURI(csv);
+      a.download = `Platinum_Balikpapan_Banquet_Expense_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Banquet Expense CSV ledger downloaded!');
+    }
+
+    function refreshAllViews() {
+      populateVenues();
+      updateBadgesAndAlerts();
+      renderDashboard();
+      renderEventsTable();
+      renderInventoryTable();
+      renderSRTable();
+      renderOpnameList();
+      renderStockSummary();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setLanguage(currentLang);
+      refreshAllViews();
+    });
+  </script>
 </body>
 </html>
