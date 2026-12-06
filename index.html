@@ -1,6 +1,5 @@
-```html
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
@@ -45,12 +44,10 @@
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    /* VHP Cloud Corporate Header */
     .vhp-header-bg {
       background: var(--vhp-gradient);
       padding-top: var(--safe-top);
     }
-    /* Mobile Bottom Navigation Safe-Area & Touch Targets */
     .mobile-bottom-nav {
       padding-bottom: calc(0.45rem + var(--safe-bottom));
     }
@@ -62,7 +59,6 @@
         padding-bottom: 2.5rem;
       }
     }
-    /* Prevent iOS Safari Auto-Zoom on Input Focus (<16px) & Enforce 44px Touch Target */
     button, a, select, input, textarea {
       touch-action: manipulation;
     }
@@ -79,12 +75,10 @@
         min-height: 44px;
       }
     }
-    /* Smooth Touch Horizontal Scroll for Tables */
     .table-scroll-touch {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -99,7 +93,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
-    /* Print Styling for Official SR & Executive Reports */
     @media print {
       body * {
         visibility: hidden;
@@ -125,29 +118,29 @@
   <div id="toastContainer" class="fixed top-4 md:bottom-5 md:top-auto right-4 left-4 md:left-auto z-50 flex flex-col gap-2 md:max-w-sm pointer-events-none"></div>
 
   <!-- ========================================================= -->
-  <!-- VHP CLOUD CORPORATE TOP HEADER & DESKTOP NAVIGATION       -->
+  <!-- VHP CLOUD CORPORATE HEADER & NAVIGATION                   -->
   <!-- ========================================================= -->
   <header class="vhp-header-bg text-white sticky top-0 z-30 shadow-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-[70px] gap-3">
         <!-- Brand Identity -->
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/15 border border-white/25 backdrop-blur-xs flex items-center justify-center font-extrabold text-white text-base sm:text-lg shadow-inner shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-white text-base sm:text-lg shadow-inner shrink-0">
             PH
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-sky-200 truncate">Platinum Hotel & Convention Hall Balikpapan</span>
-            </div>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-sky-200 block truncate">
+              Platinum Hotel & Convention Hall Balikpapan
+            </span>
             <h1 class="text-sm sm:text-base lg:text-lg font-extrabold text-white tracking-tight truncate">
               Banquet Expense & Inventory Control
             </h1>
           </div>
         </div>
 
-        <!-- Desktop Top Navigation Tabs (>= 768px) -->
+        <!-- Desktop Top Navigation -->
         <nav class="hidden md:flex items-center gap-1.5 bg-[#082A49]/60 p-1.5 rounded-2xl border border-white/10">
-          <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="desk-nav-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all bg-white text-[#0F4C81] shadow-xs flex items-center gap-2">
+          <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="desk-nav-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all bg-white text-[#0F4C81] shadow-xs flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             Dashboard
           </button>
@@ -160,7 +153,7 @@
 
           <button onclick="switchTab('inventory')" id="desk-nav-inventory" class="desk-nav-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            Inventory
+            Inventory (100+)
             <span id="desk-badge-lowstock" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-amber-400 text-slate-950 font-extrabold animate-pulse">0</span>
           </button>
 
@@ -176,10 +169,10 @@
           <button onclick="openPrintExecutiveReport()" title="Print Executive Report" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
           </button>
-          <button onclick="exportAllCSV()" title="Export CSV / Excel" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+          <button onclick="exportAllCSV()" title="Export CSV Report" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           </button>
-          <button onclick="confirmResetDemo()" title="Reset Demo Data" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-500/80 text-xs font-semibold text-sky-100 hover:text-white border border-white/15 transition">
+          <button onclick="resetDemoData()" title="Reset Demo Data" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-500/80 text-xs font-semibold text-sky-100 hover:text-white border border-white/15 transition">
             Reset Demo
           </button>
         </div>
@@ -188,51 +181,51 @@
   </header>
 
   <!-- ========================================================= -->
-  <!-- MAIN CONTENT CONTAINER (iOS, ANDROID & PC RESPONSIVE)     -->
+  <!-- MAIN CONTENT CONTAINER                                    -->
   <!-- ========================================================= -->
   <main class="main-viewport-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 space-y-6">
 
-    <!-- Critical Low Stock Alert Banner (Dynamic) -->
+    <!-- Low Stock Alert Banner -->
     <div id="criticalStockBanner" class="hidden bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 rounded-2xl p-4 shadow-md border border-amber-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
       <div class="flex items-start sm:items-center gap-3">
         <div class="p-2.5 bg-slate-950/10 rounded-xl shrink-0">
           <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
         </div>
         <div>
-          <h3 class="font-extrabold text-sm sm:text-base text-slate-950">Peringatan Stok Minimum (Below Par Stock)!</h3>
-          <p id="criticalStockBannerText" class="text-xs sm:text-sm text-slate-900 font-medium mt-0.5">Terdapat item guest supplies di bawah batas minimum stock opname.</p>
+          <h3 class="font-extrabold text-sm sm:text-base text-slate-950">Low Stock Alert (Below Minimum Par Stock)!</h3>
+          <p id="criticalStockBannerText" class="text-xs sm:text-sm text-slate-900 font-medium mt-0.5">
+            Some meeting amenities or guest supplies are below minimum par stock.
+          </p>
         </div>
       </div>
-      <button onclick="openSRAutoModal()" class="touch-btn w-full sm:w-auto shrink-0 px-4 py-2.5 bg-[#0F4C81] hover:bg-[#0B3861] text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
+      <button onclick="openSRModal()" class="touch-btn w-full sm:w-auto shrink-0 px-4 py-2.5 bg-[#0F4C81] hover:bg-[#0B3861] text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        Generate SR Sekarang
+        Create Store Requisition
       </button>
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: DASHBOARD UTAMA                                    -->
+    <!-- TAB 1: EXECUTIVE BANQUET DASHBOARD                        -->
     <!-- ========================================================= -->
     <section id="tab-dashboard" class="tab-section space-y-6">
-      <!-- Header Bar -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Executive Banquet Dashboard</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Integrasi real-time Revenue, Guest Supplies Cost, dan Monitoring Stok Gudang</p>
+          <p class="text-xs sm:text-sm text-slate-600">Real-time integration across Banquet Revenue, Guest Supplies & Crew Cost, Venues, Inventory, and Store Requisitions</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <select id="dashMonthFilter" onchange="renderDashboard()" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-            <option value="ALL">Semua Periode</option>
+          <select id="dashPeriodFilter" onchange="renderDashboard()" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+            <option value="ALL">All Periods</option>
           </select>
           <button onclick="switchTab('events'); openEventModal();" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Input Event Baru
+            New Banquet Event
           </button>
         </div>
       </div>
 
-      <!-- KPI Summary Cards -->
+      <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
-        <!-- KPI 1: Total Revenue -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Banquet Revenue</span>
@@ -240,11 +233,10 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </span>
           </div>
-          <div id="kpiRevenue" class="text-xl font-extrabold text-slate-900 truncate">Rp 0</div>
-          <div id="kpiPaxTotal" class="text-xs text-slate-500 mt-1">Total 0 Pax dilayani</div>
+          <div id="kpiRevenue" class="text-xl font-extrabold text-slate-900 truncate">IDR 0</div>
+          <div id="kpiPaxTotal" class="text-xs text-slate-500 mt-1">0 Total Pax served</div>
         </div>
 
-        <!-- KPI 2: Total Banquet Expense -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Supplies & Crew Cost</span>
@@ -252,26 +244,24 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
             </span>
           </div>
-          <div id="kpiExpense" class="text-xl font-extrabold text-slate-900 truncate">Rp 0</div>
-          <div id="kpiAvgCostPax" class="text-xs text-slate-500 mt-1">Avg Rp 0 / Pax</div>
+          <div id="kpiExpense" class="text-xl font-extrabold text-slate-900 truncate">IDR 0</div>
+          <div id="kpiAvgCostPax" class="text-xs text-slate-500 mt-1">Avg IDR 0 / Pax</div>
         </div>
 
-        <!-- KPI 3: Cost Ratio % -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Expense Ratio</span>
-            <span id="kpiRatioIcon" class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
             </span>
           </div>
           <div class="flex items-baseline gap-2">
-            <span id="kpiCostRatio" class="text-xl font-extrabold text-slate-900">0.0%</span>
+            <span id="kpiCostRatio" class="text-xl font-extrabold text-slate-900">0.00%</span>
             <span id="kpiRatioBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700">Ideal</span>
           </div>
-          <div class="text-xs text-slate-500 mt-1">Benchmark USALI: 3.0% – 6.0%</div>
+          <div class="text-xs text-slate-500 mt-1">USALI Benchmark: 3.0% – 6.0%</div>
         </div>
 
-        <!-- KPI 4: Total Events -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Banquet Events</span>
@@ -283,7 +273,6 @@
           <div id="kpiTopVenue" class="text-xs text-slate-500 mt-1 truncate">Top Venue: -</div>
         </div>
 
-        <!-- KPI 5: Inventory Value & Alerts -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Inventory & SR</span>
@@ -291,31 +280,27 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             </span>
           </div>
-          <div id="kpiStockValue" class="text-xl font-extrabold text-slate-900 truncate">Rp 0</div>
-          <div id="kpiLowStockText" class="text-xs font-semibold text-amber-600 mt-1">0 item perlu SR</div>
+          <div id="kpiStockValue" class="text-xl font-extrabold text-slate-900 truncate">IDR 0</div>
+          <div id="kpiLowStockText" class="text-xs font-semibold text-amber-600 mt-1">0 items need SR</div>
         </div>
       </div>
 
-      <!-- Visual Charts Row -->
+      <!-- Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Chart 1: Revenue vs Expense per Venue -->
         <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="font-bold text-slate-900">Performa Revenue & Expense per Venue</h3>
-              <p class="text-xs text-slate-500">Perbandingan pendapatan paket vs pengeluaran guest supplies</p>
-            </div>
+          <div class="mb-4">
+            <h3 class="font-bold text-slate-900">Revenue & Expense Performance by Venue</h3>
+            <p class="text-xs text-slate-500">Package revenue vs. meeting amenities & crew expense across venues</p>
           </div>
           <div class="h-64 w-full">
             <canvas id="venueChart"></canvas>
           </div>
         </div>
 
-        <!-- Chart 2: Expense Breakdown by Category -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
           <div class="mb-4">
-            <h3 class="font-bold text-slate-900">Proporsi Biaya Supplies</h3>
-            <p class="text-xs text-slate-500">Distribusi pemakaian berdasarkan kategori</p>
+            <h3 class="font-bold text-slate-900">Supplies Expense by Category</h3>
+            <p class="text-xs text-slate-500">Cost distribution across banquet & meeting categories</p>
           </div>
           <div class="h-64 w-full flex items-center justify-center">
             <canvas id="categoryChart"></canvas>
@@ -323,22 +308,21 @@
         </div>
       </div>
 
-      <!-- Bottom Grid: Recent Event Ledger & Top Consumed Items -->
+      <!-- Ledger & Top Consumed Items -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Recent Transactions Table -->
         <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-slate-900">Ledger Transaksi & Biaya Event Terbaru</h3>
-              <p class="text-xs text-slate-500">Otomatis memotong stok Master Inventory setiap event disimpan</p>
+              <h3 class="font-bold text-slate-900">Recent Banquet Event & Cost Ledger</h3>
+              <p class="text-xs text-slate-500">Automatically deducts stock from Master Inventory when saved</p>
             </div>
-            <input type="text" id="dashSearchInput" onkeyup="renderDashboard()" placeholder="Cari perusahaan / venue / PIC..." class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8] w-full sm:w-60">
+            <input type="text" id="dashSearchInput" onkeyup="renderDashboard()" placeholder="Search company, venue, or PIC..." class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8] w-full sm:w-64">
           </div>
           <div class="table-scroll-touch">
-            <table class="w-full text-left border-collapse min-w-[600px]">
+            <table class="w-full text-left border-collapse min-w-[620px]">
               <thead>
                 <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                  <th class="py-3 px-4">Tanggal & Event</th>
+                  <th class="py-3 px-4">Date & Event</th>
                   <th class="py-3 px-4">Venue & PIC</th>
                   <th class="py-3 px-4 text-right">Revenue</th>
                   <th class="py-3 px-4 text-right">Total Cost</th>
@@ -350,79 +334,68 @@
           </div>
         </div>
 
-        <!-- Top Consumed Items -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            <h3 class="font-bold text-slate-900">Top Pemakaian Guest Supplies</h3>
-            <p class="text-xs text-slate-500 mb-4">Item dengan tingkat konsumsi tertinggi</p>
+            <h3 class="font-bold text-slate-900">Top Consumed Meeting Amenities</h3>
+            <p class="text-xs text-slate-500 mb-4">Highest cost-driving supplies across events</p>
             <div id="topConsumedList" class="space-y-3.5"></div>
           </div>
           <button onclick="switchTab('inventory')" class="touch-btn mt-5 w-full py-2.5 px-4 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-bold text-xs rounded-xl transition">
-            Lihat Semua Master Inventory →
+            Open Full 100+ Master Inventory →
           </button>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: MANAJEMEN EVENT & GUEST SUPPLIES CALCULATOR        -->
+    <!-- TAB 2: BANQUET EVENTS & SUPPLIES CALCULATOR               -->
     <!-- ========================================================= -->
     <section id="tab-events" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Manajemen Event & Pemakaian Supplies</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Input detail perusahaan, package, venue, Staff PIC, dan kalkulasi otomatis guest supplies</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Banquet Events & Amenities Allocation</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Manage company events, packages, venues, staff in charge, and automatic inventory stock deduction</p>
         </div>
-        <button onclick="openEventModal()" class="touch-btn px-5 py-3 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-md shadow-blue-900/15 transition flex items-center justify-center gap-2">
+        <button onclick="openEventModal()" class="touch-btn px-5 py-3 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          Buat Event Banquet Baru
+          Add Banquet Event
         </button>
       </div>
 
       <!-- Filters -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row gap-3">
-        <input type="text" id="eventSearch" onkeyup="renderEventsTable()" placeholder="Cari nama event, perusahaan, atau Staff PIC..." class="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-        <select id="eventVenueFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">Semua Venue</option>
-          <option value="Grand Golden Ballroom">Grand Golden Ballroom</option>
-          <option value="Convention Hall">Convention Hall</option>
-          <option value="Rhodium 1 - 12">Rhodium 1 - 12</option>
-          <option value="Sky Lounge">Sky Lounge</option>
-          <option value="Rooftop Bar">Rooftop Bar</option>
-          <option value="Palladium Restaurant">Palladium Restaurant</option>
-          <option value="Canton Chinese Restaurant">Canton Chinese Restaurant</option>
-          <option value="Srikandi Restaurant">Srikandi Restaurant</option>
-        </select>
+        <input type="text" id="eventSearch" onkeyup="renderEventsTable()" placeholder="Search event name, company, or Staff in Charge..." class="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+        <select id="eventVenueFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]"></select>
         <select id="eventPackageFilter" onchange="renderEventsTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">Semua Package</option>
+          <option value="ALL">All Packages</option>
           <option value="Half Day Meeting">Half Day Meeting</option>
           <option value="Full Day Meeting">Full Day Meeting</option>
           <option value="Fullboard Meeting">Fullboard Meeting</option>
-          <option value="Fullboard Residential">Fullboard Residential</option>
-          <option value="Gala Dinner">Gala Dinner</option>
-          <option value="Coffee Break / Box">Coffee Break / Box</option>
-          <option value="Wedding Package">Wedding Package</option>
+          <option value="Full Board Residential">Full Board Residential</option>
+          <option value="Banquet Dinner">Banquet Dinner</option>
+          <option value="Meeting Box">Meeting Box</option>
+          <option value="Wedding Banquet">Wedding Banquet</option>
           <option value="Custom Package">Custom Package</option>
         </select>
       </div>
 
-      <!-- Mobile Card View for Events (< 768px) -->
+      <!-- Mobile Cards (< 768px) -->
       <div id="eventsMobileCards" class="grid grid-cols-1 gap-3.5 md:hidden"></div>
 
-      <!-- Desktop Events Table (>= 768px) -->
+      <!-- Desktop Table (>= 768px) -->
       <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="table-scroll-touch">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                <th class="py-3.5 px-4">Tanggal & Event</th>
-                <th class="py-3.5 px-4">Perusahaan / Client</th>
+                <th class="py-3.5 px-4">Date & Event</th>
+                <th class="py-3.5 px-4">Company / Client</th>
                 <th class="py-3.5 px-4">Package & Pax</th>
                 <th class="py-3.5 px-4">Venue & Staff PIC</th>
                 <th class="py-3.5 px-4 text-right">Revenue</th>
-                <th class="py-3.5 px-4 text-right">Guest Supplies Cost</th>
+                <th class="py-3.5 px-4 text-right">Supplies & Crew Cost</th>
                 <th class="py-3.5 px-4 text-center">Cost %</th>
-                <th class="py-3.5 px-4 text-center">Aksi</th>
+                <th class="py-3.5 px-4 text-center">Actions</th>
               </tr>
             </thead>
             <tbody id="eventsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -432,41 +405,47 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: MASTER INVENTORY & STOCK OPNAME                    -->
+    <!-- TAB 3: MASTER INVENTORY (100 MEETING AMENITIES + CUSTOM)  -->
     <!-- ========================================================= -->
     <section id="tab-inventory" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Master Inventory Banquet</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Kontrol stok guest supplies, par stock minimum, harga satuan, dan integrasi otomatis SR</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Master Inventory — Meeting Amenities & Supplies</h2>
+          <p class="text-xs sm:text-sm text-slate-600">100 standard hotel banquet & meeting amenity items plus custom items, par levels, and SR stock additions</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <button onclick="openSRAutoModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
+          <button onclick="openSRModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            Cek Low Stock & SR
+            Create / Low Stock SR
           </button>
           <button onclick="openInventoryModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
             <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Tambah Item Baru
+            + Add Custom Item
           </button>
         </div>
       </div>
 
-      <!-- Search & Category Filter -->
+      <!-- Search & Filters -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row gap-3">
-        <input type="text" id="invSearch" onkeyup="renderInventoryTable()" placeholder="Cari SKU atau nama item..." class="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+        <input type="text" id="invSearch" onkeyup="renderInventoryTable()" placeholder="Search SKU or amenity name..." class="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
         <select id="invCategoryFilter" onchange="renderInventoryTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">Semua Kategori</option>
-          <option value="Mineral Water">Mineral Water</option>
-          <option value="Stationery">Stationery (Notepad & Pen)</option>
-          <option value="Candy/Mint">Candy / Mint</option>
-          <option value="Meeting Amenities">Meeting Amenities</option>
-          <option value="Consumables">Consumables & Tissue</option>
+          <option value="ALL">All Categories (100 Items)</option>
+          <option value="Beverages & Hydration">Beverages & Hydration</option>
+          <option value="Stationery & Writing">Stationery & Writing</option>
+          <option value="Table & Tissue Essentials">Table & Tissue Essentials</option>
+          <option value="Conference & Presentation Supplies">Conference & Presentation Supplies</option>
+          <option value="Audio-Visual & Tech Accessories">Audio-Visual & Tech Accessories</option>
+          <option value="Dining, Buffet & Coffee Service">Dining, Buffet & Coffee Service</option>
+          <option value="Room & Delegate Comfort">Room & Delegate Comfort</option>
+          <option value="Hygiene & Safety">Hygiene & Safety</option>
+          <option value="Event Signage & Logistics">Event Signage & Logistics</option>
+          <option value="Banquet Crew & Ops Supplies">Banquet Crew & Ops Supplies</option>
+          <option value="Custom Amenities">Custom Amenities</option>
         </select>
         <select id="invStatusFilter" onchange="renderInventoryTable()" class="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
-          <option value="ALL">Semua Status Stok</option>
-          <option value="LOW">Low Stock (&lt; Par Level)</option>
-          <option value="SAFE">Stok Aman</option>
+          <option value="ALL">All Stock Status</option>
+          <option value="LOW">Low Stock (&lt; Min Par)</option>
+          <option value="SAFE">Healthy Stock</option>
         </select>
       </div>
 
@@ -479,14 +458,14 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                <th class="py-3.5 px-4">SKU & Nama Item</th>
-                <th class="py-3.5 px-4">Kategori</th>
+                <th class="py-3.5 px-4">SKU & Item Name</th>
+                <th class="py-3.5 px-4">Category</th>
                 <th class="py-3.5 px-4 text-right">Unit Cost</th>
-                <th class="py-3.5 px-4 text-center">Stok Sistem</th>
-                <th class="py-3.5 px-4 text-center">Par Stock (Min)</th>
-                <th class="py-3.5 px-4 text-right">Nilai Aset Stok</th>
+                <th class="py-3.5 px-4 text-center">Current Stock</th>
+                <th class="py-3.5 px-4 text-center">Min Par</th>
+                <th class="py-3.5 px-4 text-right">Stock Value</th>
                 <th class="py-3.5 px-4 text-center">Status</th>
-                <th class="py-3.5 px-4 text-center">Aksi</th>
+                <th class="py-3.5 px-4 text-center">Actions</th>
               </tr>
             </thead>
             <tbody id="inventoryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -502,32 +481,30 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Store Requisition (SR) & Stock Opname</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Rekonsiliasi stok fisik harian/bulanan dan pengajuan permintaan barang ke General Store</p>
+          <p class="text-xs sm:text-sm text-slate-600">Create/approve Store Requisitions to replenish stock, and reconcile physical Stock Opname counts</p>
         </div>
-        <button onclick="openSRAutoModal(true)" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
+        <button onclick="openSRModal(true)" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          Buat SR Manual / Custom
+          + New Store Requisition (SR)
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left 7 Cols: Store Requisition List -->
+        <!-- SR List -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
-          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-slate-900">Daftar Store Requisition (SR)</h3>
-              <p class="text-xs text-slate-500">Klik "Terima Barang" untuk otomatis menambah stok ke Master Inventory</p>
-            </div>
+          <div class="p-5 border-b border-slate-100">
+            <h3 class="font-bold text-slate-900">Store Requisition (SR) Log</h3>
+            <p class="text-xs text-slate-500">Click "Approve & Add Stock" or "Receive Stock" to immediately add SR quantities into Master Inventory</p>
           </div>
           <div class="table-scroll-touch flex-1">
-            <table class="w-full text-left border-collapse min-w-[540px]">
+            <table class="w-full text-left border-collapse min-w-[560px]">
               <thead>
                 <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                  <th class="py-3 px-4">No. SR & Tanggal</th>
-                  <th class="py-3 px-4">Item Diminta</th>
-                  <th class="py-3 px-4 text-right">Est. Biaya</th>
+                  <th class="py-3 px-4">SR Number & Date</th>
+                  <th class="py-3 px-4">Requested Items</th>
+                  <th class="py-3 px-4 text-right">Est. Cost</th>
                   <th class="py-3 px-4 text-center">Status</th>
-                  <th class="py-3 px-4 text-center">Aksi</th>
+                  <th class="py-3 px-4 text-center">Actions</th>
                 </tr>
               </thead>
               <tbody id="srTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -535,26 +512,28 @@
           </div>
         </div>
 
-        <!-- Right 5 Cols: Quick Stock Opname Reconciliation -->
+        <!-- Stock Opname -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h3 class="font-bold text-slate-900">Quick Stock Opname Fisik</h3>
-                <p class="text-xs text-slate-500">Input hasil hitung fisik. Jika &lt; Par Stock, pop-up SR muncul otomatis.</p>
+                <h3 class="font-bold text-slate-900">Physical Stock Opname</h3>
+                <p class="text-xs text-slate-500">Enter physical counts. Any item below Par Stock triggers an SR pop-up.</p>
               </div>
               <span class="px-2.5 py-1 bg-[#EFF6FF] text-[#0F4C81] font-bold text-xs rounded-lg">Live Sync</span>
             </div>
+
+            <input type="text" id="opnameFilterInput" onkeyup="renderOpnameList()" placeholder="Filter item in Stock Opname..." class="w-full mb-3 px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
 
             <div class="max-h-[420px] overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100" id="opnameListContainer"></div>
           </div>
 
           <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="text-xs text-slate-500">
-              Total Selisih Opname: <span id="opnameVarianceSummary" class="font-bold text-slate-800">0 item</span>
+              Variances: <span id="opnameVarianceSummary" class="font-bold text-slate-800">0 items changed</span>
             </div>
             <button onclick="saveStockOpname()" class="touch-btn w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition">
-              Simpan & Sinkronkan Opname
+              Save & Sync Opname
             </button>
           </div>
         </div>
@@ -564,7 +543,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MOBILE BOTTOM NAVIGATION BAR (< 768px, iOS & Android)     -->
+  <!-- MOBILE BOTTOM NAVIGATION (< 768px)                        -->
   <!-- ========================================================= -->
   <nav class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
     <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
@@ -594,14 +573,14 @@
   </nav>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: FORM EVENT & AUTO GUEST SUPPLIES CALCULATOR      -->
+  <!-- MODAL 1: EVENT FORM & MEETING AMENITIES CALCULATOR        -->
   <!-- ========================================================= -->
   <div id="eventModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
     <div class="bg-white rounded-3xl max-w-4xl mx-auto shadow-2xl border border-slate-200 overflow-hidden my-2 sm:my-4">
       <div class="px-5 sm:px-6 py-4 vhp-header-bg text-white flex items-center justify-between">
         <div>
-          <h3 id="eventModalTitle" class="text-base sm:text-lg font-extrabold">Input Event Banquet Baru</h3>
-          <p class="text-xs text-sky-100">Pemakaian guest supplies akan otomatis memotong stok di Master Inventory</p>
+          <h3 id="eventModalTitle" class="text-base sm:text-lg font-extrabold">Banquet Event Entry</h3>
+          <p class="text-xs text-sky-100">Used supplies automatically deduct stock from Master Inventory</p>
         </div>
         <button onclick="closeEventModal()" class="p-2 rounded-xl text-sky-100 hover:text-white hover:bg-white/15">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -611,68 +590,59 @@
       <form id="eventForm" onsubmit="handleSaveEvent(event)" class="p-5 sm:p-6 space-y-6">
         <input type="hidden" id="editEventId" value="" />
 
-        <!-- Section A: Detail Event & Perusahaan -->
+        <!-- Section 1: Event, Company, Venue & Package -->
         <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-3">1. Informasi Client, Package & Venue</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-3">1. Client, Venue & Banquet Package Details</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Event / Acara *</label>
-              <input type="text" id="evName" required placeholder="Contoh: Raker Tahunan Region Kaltim" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Event Name *</label>
+              <input type="text" id="evName" required placeholder="e.g. Kalimantan Regional Annual Meeting" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Perusahaan / Instansi *</label>
-              <input type="text" id="evCompany" required placeholder="Contoh: PT Pertamina Hulu Mahakam" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Organization Name *</label>
+              <input type="text" id="evCompany" required placeholder="e.g. PT Pertamina Hulu Mahakam" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Event *</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Event Date *</label>
               <input type="date" id="evDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Venue / Ruangan *</label>
-              <select id="evVenue" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
-                <option value="Grand Golden Ballroom">Grand Golden Ballroom</option>
-                <option value="Convention Hall">Convention Hall</option>
-                <option value="Rhodium 1 - 12">Rhodium 1 - 12</option>
-                <option value="Sky Lounge">Sky Lounge</option>
-                <option value="Rooftop Bar">Rooftop Bar</option>
-                <option value="Palladium Restaurant">Palladium Restaurant</option>
-                <option value="Canton Chinese Restaurant">Canton Chinese Restaurant</option>
-                <option value="Srikandi Restaurant">Srikandi Restaurant</option>
-              </select>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Venue / Function Room *</label>
+              <select id="evVenue" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Banquet Package *</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Package *</label>
               <select id="evPackage" onchange="onPackageOrPaxChange()" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
                 <option value="Half Day Meeting" data-price="325000">Half Day Meeting</option>
                 <option value="Full Day Meeting" data-price="425000">Full Day Meeting</option>
                 <option value="Fullboard Meeting" data-price="575000">Fullboard Meeting</option>
-                <option value="Fullboard Residential" data-price="1150000">Fullboard Residential</option>
-                <option value="Gala Dinner" data-price="450000">Gala Dinner</option>
-                <option value="Coffee Break / Box" data-price="150000">Coffee Break / Box</option>
-                <option value="Wedding Package" data-price="380000">Wedding Package</option>
+                <option value="Full Board Residential" data-price="1150000">Full Board Residential</option>
+                <option value="Banquet Dinner" data-price="450000">Banquet Dinner</option>
+                <option value="Meeting Box" data-price="150000">Meeting Box</option>
+                <option value="Wedding Banquet" data-price="380000">Wedding Banquet</option>
                 <option value="Custom Package" data-price="250000">Custom Package</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Pax *</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Pax Count *</label>
                 <input type="number" id="evPax" min="1" value="50" oninput="recalculateEventTotals()" required class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Harga / Pax (Rp) *</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Price / Pax (IDR) *</label>
                 <input type="number" id="evPrice" min="0" step="1000" value="325000" oninput="recalculateEventTotals()" required class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Section B: Staff In Charge (Faisal, Octa, Dedi, Satar, Kila, Pardi + Custom) -->
+        <!-- Section 2: Staff in Charge + Custom Staff -->
         <div class="bg-[#EFF6FF]/60 p-4 rounded-2xl border border-blue-200/80">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-3">2. Staff In Charge (PIC) & Extra Casual Crew</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-3">2. Staff in Charge (PIC) & Casual Crew Cost</h4>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="md:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-2">Pilih Staff In Charge Bertugas</label>
-              <div class="flex flex-wrap gap-2 mb-2.5" id="staffCheckboxes">
+              <label class="block text-xs font-semibold text-slate-700 mb-2">Assigned Staff in Charge</label>
+              <div class="flex flex-wrap gap-2 mb-2.5">
                 <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer hover:border-[#1D63B8] transition">
                   <input type="checkbox" value="Faisal" class="staff-cb w-4 h-4 accent-[#0F4C81]" checked> Faisal
                 </label>
@@ -692,48 +662,48 @@
                   <input type="checkbox" value="Pardi" class="staff-cb w-4 h-4 accent-[#0F4C81]"> Pardi
                 </label>
                 <label class="inline-flex items-center gap-2 px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs sm:text-sm font-bold text-amber-900 cursor-pointer hover:border-amber-500 transition">
-                  <input type="checkbox" id="staffCustomToggle" onchange="toggleCustomStaffInput()" class="w-4 h-4 accent-amber-600"> + Lainnya / Custom
+                  <input type="checkbox" id="staffCustomToggle" onchange="toggleCustomStaffInput()" class="w-4 h-4 accent-amber-600"> + Custom Staff
                 </label>
               </div>
               <div id="customStaffWrapper" class="hidden mt-2">
-                <input type="text" id="evCustomStaff" placeholder="Ketik nama staff tambahan (pisahkan koma jika lebih dari satu)..." class="w-full px-3.5 py-2.5 text-sm bg-white border border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <input type="text" id="evCustomStaff" placeholder="Type additional staff names manually (comma-separated if multiple)..." class="w-full px-3.5 py-2.5 text-sm bg-white border border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Biaya Casual / Extra Crew (Rp)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Casual / Extra Crew Cost (IDR)</label>
               <input type="number" id="evCrewCost" min="0" step="10000" value="0" oninput="recalculateEventTotals()" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
-              <p class="text-[11px] text-slate-500 mt-1">Opsional jika menyewa DW / Casual</p>
+              <p class="text-[11px] text-slate-500 mt-1">Optional casual / daily worker cost</p>
             </div>
           </div>
         </div>
 
-        <!-- Section C: Guest Supplies Consumption (Master Inventory Integration) -->
+        <!-- Section 3: Meeting Amenities & Supplies Allocation -->
         <div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81]">3. Kebutuhan Guest Supplies (Terintegrasi Master Inventory)</h4>
-              <p class="text-xs text-slate-500">Otomatis memotong stok gudang & memunculkan SR jika stok akhir &lt; Par Level</p>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81]">3. Meeting Amenities & Guest Supplies Used</h4>
+              <p class="text-xs text-slate-500">Select from 100+ inventory items or type a custom item directly in the row</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="autoFillIdealSupplies()" class="touch-btn px-3 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-blue-200">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                Auto-Fill Standar Paket
+                Auto-Fill Package Standard
               </button>
               <button type="button" onclick="addSupplyRow()" class="touch-btn px-3 py-2 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-semibold text-xs rounded-xl transition">
-                + Tambah Item
+                + Add Supply Row
               </button>
             </div>
           </div>
 
           <div class="border border-slate-200 rounded-2xl overflow-hidden">
             <div class="table-scroll-touch">
-              <table class="w-full text-left border-collapse min-w-[600px]">
+              <table class="w-full text-left border-collapse min-w-[660px]">
                 <thead>
                   <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
-                    <th class="py-2.5 px-3">Pilih Item Master Inventory</th>
-                    <th class="py-2.5 px-3 text-center">Stok Tersedia</th>
-                    <th class="py-2.5 px-3 text-center w-28">Qty Dipakai</th>
-                    <th class="py-2.5 px-3 text-right">Harga Satuan</th>
+                    <th class="py-2.5 px-3">Master Inventory Item / Custom</th>
+                    <th class="py-2.5 px-3 text-center">Available Stock</th>
+                    <th class="py-2.5 px-3 text-center w-28">Qty Used</th>
+                    <th class="py-2.5 px-3 text-right">Unit Cost</th>
                     <th class="py-2.5 px-3 text-right">Subtotal Cost</th>
                     <th class="py-2.5 px-3 text-center w-12"></th>
                   </tr>
@@ -744,32 +714,32 @@
           </div>
         </div>
 
-        <!-- Live Financial Summary Box -->
+        <!-- Financial Summary Bar -->
         <div class="vhp-header-bg text-white rounded-2xl p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center shadow-inner">
           <div>
             <div class="text-[11px] text-sky-200 uppercase font-semibold">Total Revenue</div>
-            <div id="modalTotalRevenue" class="text-base sm:text-lg font-extrabold text-white">Rp 0</div>
+            <div id="modalTotalRevenue" class="text-base sm:text-lg font-extrabold text-white">IDR 0</div>
           </div>
           <div>
             <div class="text-[11px] text-sky-200 uppercase font-semibold">Total Expense</div>
-            <div id="modalTotalExpense" class="text-base sm:text-lg font-extrabold text-amber-300">Rp 0</div>
+            <div id="modalTotalExpense" class="text-base sm:text-lg font-extrabold text-amber-300">IDR 0</div>
           </div>
           <div>
             <div class="text-[11px] text-sky-200 uppercase font-semibold">Cost Ratio</div>
-            <div id="modalCostRatio" class="text-base sm:text-lg font-extrabold text-emerald-300">0.0%</div>
+            <div id="modalCostRatio" class="text-base sm:text-lg font-extrabold text-emerald-300">0.00%</div>
           </div>
           <div>
             <div class="text-[11px] text-sky-200 uppercase font-semibold">Net Contribution</div>
-            <div id="modalNetProfit" class="text-base sm:text-lg font-extrabold text-sky-200">Rp 0</div>
+            <div id="modalNetProfit" class="text-base sm:text-lg font-extrabold text-sky-200">IDR 0</div>
           </div>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-2">
           <button type="button" onclick="closeEventModal()" class="touch-btn w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
-            Batal
+            Cancel
           </button>
-          <button type="submit" class="touch-btn w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-extrabold text-sm shadow-lg shadow-blue-900/20 transition">
-            Simpan Event & Potong Stok
+          <button type="submit" class="touch-btn w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-extrabold text-sm shadow-lg transition">
+            Save Event & Deduct Stock
           </button>
         </div>
       </form>
@@ -777,12 +747,12 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: ADD / EDIT MASTER INVENTORY ITEM                 -->
+  <!-- MODAL 2: ADD / EDIT MASTER INVENTORY ITEM (CUSTOM ITEM)   -->
   <!-- ========================================================= -->
   <div id="inventoryModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg mx-auto shadow-2xl border border-slate-200 overflow-hidden my-6 sm:my-8">
       <div class="px-6 py-4 vhp-header-bg text-white flex items-center justify-between">
-        <h3 id="invModalTitle" class="text-base sm:text-lg font-bold">Tambah Item Master Inventory</h3>
+        <h3 id="invModalTitle" class="text-base sm:text-lg font-bold">Add Custom Inventory Item</h3>
         <button onclick="closeInventoryModal()" class="p-2 rounded-xl text-sky-100 hover:text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -791,63 +761,71 @@
         <input type="hidden" id="editInvId" value="" />
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Kode SKU *</label>
-            <input type="text" id="invSku" required placeholder="BNQ-011" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">SKU Code *</label>
+            <input type="text" id="invSku" required placeholder="BNQ-101" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
             <select id="invCategory" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
-              <option value="Mineral Water">Mineral Water</option>
-              <option value="Stationery">Stationery</option>
-              <option value="Candy/Mint">Candy/Mint</option>
-              <option value="Meeting Amenities">Meeting Amenities</option>
-              <option value="Consumables">Consumables</option>
+              <option value="Custom Amenities">Custom Amenities</option>
+              <option value="Beverages & Hydration">Beverages & Hydration</option>
+              <option value="Stationery & Writing">Stationery & Writing</option>
+              <option value="Table & Tissue Essentials">Table & Tissue Essentials</option>
+              <option value="Conference & Presentation Supplies">Conference & Presentation Supplies</option>
+              <option value="Audio-Visual & Tech Accessories">Audio-Visual & Tech Accessories</option>
+              <option value="Dining, Buffet & Coffee Service">Dining, Buffet & Coffee Service</option>
+              <option value="Room & Delegate Comfort">Room & Delegate Comfort</option>
+              <option value="Hygiene & Safety">Hygiene & Safety</option>
+              <option value="Event Signage & Logistics">Event Signage & Logistics</option>
+              <option value="Banquet Crew & Ops Supplies">Banquet Crew & Ops Supplies</option>
             </select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang / Guest Supplies *</label>
-          <input type="text" id="invName" required placeholder="Contoh: Mineral Water Botol 330ml" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Amenity / Supply Item Name *</label>
+          <input type="text" id="invName" required placeholder="Type custom item name (e.g. VIP Delegate Leather Folder)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Satuan (Unit) *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Unit *</label>
             <select id="invUnit" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
-              <option value="Btl">Btl (Botol)</option>
               <option value="Pcs">Pcs</option>
+              <option value="Btl">Btl (Bottle)</option>
               <option value="Box">Box</option>
               <option value="Pack">Pack</option>
-              <option value="Rim">Rim</option>
-              <option value="Can">Can / Kaleng</option>
+              <option value="Roll">Roll</option>
+              <option value="Set">Set</option>
+              <option value="Can">Can</option>
+              <option value="Pad">Pad</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Satuan / Unit Cost (Rp) *</label>
-            <input type="number" id="invCost" min="0" step="50" required placeholder="2200" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Unit Cost (IDR) *</label>
+            <input type="number" id="invCost" min="0" step="50" required placeholder="5000" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
           </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Stok Saat Ini *</label>
-            <input type="number" id="invStock" min="0" required placeholder="500" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Current Stock *</label>
+            <input type="number" id="invStock" min="0" required placeholder="200" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Minimum Par Stock (Reorder) *</label>
-            <input type="number" id="invPar" min="1" required placeholder="150" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Minimum Par Stock *</label>
+            <input type="number" id="invPar" min="1" required placeholder="50" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1D63B8] focus:outline-none">
           </div>
         </div>
         <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-3">
-          <button type="button" onclick="closeInventoryModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
-          <button type="submit" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0F4C81] text-white text-sm font-bold hover:bg-[#1D63B8]">Simpan Item</button>
+          <button type="button" onclick="closeInventoryModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0F4C81] text-white text-sm font-bold hover:bg-[#1D63B8]">Save Item</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 3: POP-UP STORE REQUISITION (SR) AUTOMATIC ALERT    -->
+  <!-- MODAL 3: STORE REQUISITION (SR) POP-UP & REPLENISHMENT     -->
   <!-- ========================================================= -->
-  <div id="srAutoModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
+  <div id="srModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-2xl mx-auto shadow-2xl border-2 border-amber-500 overflow-hidden my-4 sm:my-6">
       <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -855,96 +833,250 @@
             <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           </div>
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold">Auto Alert: Store Requisition (SR) Diperlukan!</h3>
-            <p class="text-xs text-slate-900 font-medium">Stok aktual berada di bawah batas Minimum Par Stock Opname</p>
+            <h3 class="text-base sm:text-lg font-extrabold">Store Requisition (SR) — Stock Replenishment</h3>
+            <p class="text-xs text-slate-900 font-medium">Request items to replenish Master Inventory (can be added to stock immediately or received later)</p>
           </div>
         </div>
-        <button onclick="closeSRAutoModal()" class="p-2 rounded-xl text-slate-900 hover:bg-slate-950/10">
+        <button onclick="closeSRModal()" class="p-2 rounded-xl text-slate-900 hover:bg-slate-950/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="p-5 sm:p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Dokumen SR</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">SR Document No.</label>
             <input type="text" id="srNumberInput" readonly class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl text-slate-800">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Prepared By (Banquet PIC)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Prepared By (PIC)</label>
             <input type="text" id="srRequesterInput" value="Faisal - Banquet PIC" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Inventory Stock Action</label>
+            <select id="srImmediateAddSelect" class="w-full px-3 py-2 text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+              <option value="true">Add Stock to Inventory Now</option>
+              <option value="false">Save as Pending SR</option>
+            </select>
           </div>
         </div>
 
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Daftar Item yang Diajukan ke General Store</span>
-            <span class="text-xs text-slate-500">Qty rekomendasi target 2x Par Stock</span>
-          </div>
-          <div class="border border-slate-200 rounded-2xl overflow-hidden max-h-64 overflow-y-auto table-scroll-touch">
-            <table class="w-full text-left border-collapse min-w-[460px]">
-              <thead>
-                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
-                  <th class="py-2.5 px-3">Item</th>
-                  <th class="py-2.5 px-3 text-center">Sisa / Par</th>
-                  <th class="py-2.5 px-3 text-center w-28">Order Qty</th>
-                  <th class="py-2.5 px-3 text-right">Est. Cost</th>
-                </tr>
-              </thead>
-              <tbody id="srModalItemsBody" class="divide-y divide-slate-100 text-sm"></tbody>
-            </table>
-          </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="srSearchInput" onkeyup="filterSRModalRows()" placeholder="Filter items in this SR..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+          <button type="button" onclick="addSRCustomLine()" class="touch-btn px-3.5 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-[#0F4C81] font-bold text-xs rounded-xl border border-blue-200">
+            + Add Item Line
+          </button>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden max-h-64 overflow-y-auto table-scroll-touch">
+          <table class="w-full text-left border-collapse min-w-[500px]">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                <th class="py-2.5 px-3">Item</th>
+                <th class="py-2.5 px-3 text-center">Stock / Par</th>
+                <th class="py-2.5 px-3 text-center w-28">Order Qty</th>
+                <th class="py-2.5 px-3 text-right">Est. Cost</th>
+              </tr>
+            </thead>
+            <tbody id="srModalItemsBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
         </div>
 
         <div class="flex items-center justify-between bg-[#EFF6FF] border border-blue-200 rounded-2xl p-4">
-          <span class="text-xs sm:text-sm font-bold text-[#0F4C81]">Total Estimasi Pengajuan SR:</span>
-          <span id="srModalTotalCost" class="text-base sm:text-lg font-extrabold text-[#0F4C81]">Rp 0</span>
+          <span class="text-xs sm:text-sm font-bold text-[#0F4C81]">Total Estimated SR Cost:</span>
+          <span id="srModalTotalCost" class="text-base sm:text-lg font-extrabold text-[#0F4C81]">IDR 0</span>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
-          <button type="button" onclick="closeSRAutoModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
-            Nanti Saja
+          <button type="button" onclick="closeSRModal()" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            Close
           </button>
-          <button type="button" onclick="submitStoreRequisition()" class="touch-btn px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm shadow-lg shadow-blue-900/20 transition flex items-center justify-center gap-2">
+          <button type="button" onclick="submitStoreRequisition()" class="touch-btn px-6 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Terbitkan & Simpan SR
+            Submit SR & Update Inventory
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- HIDDEN PRINT AREA FOR OFFICIAL SR VOUCHER & EXEC REPORT   -->
-  <!-- ========================================================= -->
+  <!-- Hidden Print Container -->
   <div id="printArea" class="hidden"></div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
   <!-- ========================================================= -->
   <script>
     // =========================================================================
-    // 1. INITIAL DEFAULT DEMO DATA (PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN)
+    // 1. VENUES, STAFF & 100 HOTEL MEETING AMENITIES CATALOG
     // =========================================================================
-    const PRESET_STAFF_LIST = ['Faisal', 'Octa', 'Dedi', 'Satar', 'Kila', 'Pardi'];
+    const PRESET_STAFF = ['Faisal', 'Octa', 'Dedi', 'Satar', 'Kila', 'Pardi'];
 
-    const DEFAULT_INVENTORY = [
-      { id: 'inv-1', sku: 'BNQ-MW330', name: 'Mineral Water Botol 330ml (Custom Label)', category: 'Mineral Water', unit: 'Btl', cost: 2200, stock: 680, par: 300 },
-      { id: 'inv-2', sku: 'BNQ-MW600', name: 'Mineral Water Botol 600ml VIP', category: 'Mineral Water', unit: 'Btl', cost: 3100, stock: 240, par: 120 },
-      { id: 'inv-3', sku: 'BNQ-NTP01', name: 'Banquet Notepad A5 Platinum Logo', category: 'Stationery', unit: 'Pcs', cost: 3800, stock: 420, par: 200 },
-      { id: 'inv-4', sku: 'BNQ-PEN01', name: 'Banquet Ballpoint Pen Exclusive', category: 'Stationery', unit: 'Pcs', cost: 2500, stock: 450, par: 200 },
-      { id: 'inv-5', sku: 'BNQ-MNT01', name: 'Mint Candy / Permen Pelega Tenggorokan', category: 'Candy/Mint', unit: 'Pcs', cost: 350, stock: 1200, par: 500 },
-      { id: 'inv-6', sku: 'BNQ-FLP01', name: 'Flipchart Paper Roll / Sheet', category: 'Meeting Amenities', unit: 'Pack', cost: 45000, stock: 18, par: 10 },
-      { id: 'inv-7', sku: 'BNQ-MRK01', name: 'Whiteboard Marker Snowman (Black/Blue)', category: 'Meeting Amenities', unit: 'Pcs', cost: 8500, stock: 36, par: 20 },
-      { id: 'inv-8', sku: 'BNQ-TIS01', name: 'Facial Tissue Box Banquet Table', category: 'Consumables', unit: 'Box', cost: 11500, stock: 85, par: 40 },
-      { id: 'inv-9', sku: 'BNQ-WET01', name: 'Refreshing Wet Wipes / Tissue Basah VIP', category: 'Consumables', unit: 'Pcs', cost: 950, stock: 310, par: 150 },
-      { id: 'inv-10', sku: 'BNQ-STR01', name: 'Sterno Gel Chafing Dish Fuel', category: 'Consumables', unit: 'Can', cost: 14000, stock: 65, par: 40 }
+    const HOTEL_VENUES = [
+      'Grand Golden Ballroom',
+      'Convention Hall',
+      'Ballroom 1',
+      'Ballroom 2',
+      'Ballroom 3',
+      'Hall 1',
+      'Hall 2',
+      'Hall 3',
+      'Rhodium 1',
+      'Rhodium 2',
+      'Rhodium 3',
+      'Rhodium 4',
+      'Rhodium 5',
+      'Rhodium 6',
+      'Rhodium 7',
+      'Rhodium 8',
+      'Rhodium 9',
+      'Rhodium 10',
+      'Rhodium 11',
+      'Rhodium 12',
+      'Tita 1',
+      'Tita 2',
+      'Tita 3',
+      'Tita 4',
+      'Tita 5',
+      'Tita 6',
+      'Tita 7',
+      'Tita 8',
+      'Tita 9',
+      'Sky Lounge',
+      'Rooftop Bar',
+      'Canton Chinese Restaurant',
+      'Palladium Restaurant',
+      'Srikandi Restaurant',
+      'Barium Lobby Bar'
+    ];
+
+    // 100 Comprehensive Hotel & Banquet Meeting Amenities Items
+    const MASTER_AMENITIES_100 = [
+      // 1-12: Beverages & Hydration
+      { id: 'inv-001', sku: 'BNQ-001', name: 'Mineral Water Bottle 330ml (Hotel Branded)', category: 'Beverages & Hydration', unit: 'Btl', cost: 2200, stock: 720, par: 300 },
+      { id: 'inv-002', sku: 'BNQ-002', name: 'Mineral Water Bottle 600ml VIP Delegate', category: 'Beverages & Hydration', unit: 'Btl', cost: 3100, stock: 320, par: 150 },
+      { id: 'inv-003', sku: 'BNQ-003', name: 'Sparkling Water Bottle 330ml VIP', category: 'Beverages & Hydration', unit: 'Btl', cost: 6500, stock: 140, par: 60 },
+      { id: 'inv-004', sku: 'BNQ-004', name: 'Infused Water Pitcher Carafe Refill', category: 'Beverages & Hydration', unit: 'Set', cost: 12000, stock: 45, par: 20 },
+      { id: 'inv-005', sku: 'BNQ-005', name: 'Assorted Tea Bags Box (Black, Green, Chamomile)', category: 'Beverages & Hydration', unit: 'Box', cost: 28000, stock: 40, par: 15 },
+      { id: 'inv-006', sku: 'BNQ-006', name: 'Premium Ground Arabica Coffee Pack', category: 'Beverages & Hydration', unit: 'Pack', cost: 68000, stock: 28, par: 12 },
+      { id: 'inv-007', sku: 'BNQ-007', name: 'Instant Coffee Stick Sachet Box', category: 'Beverages & Hydration', unit: 'Box', cost: 24000, stock: 35, par: 15 },
+      { id: 'inv-008', sku: 'BNQ-008', name: 'Non-Dairy Coffee Creamer Sachet Box', category: 'Beverages & Hydration', unit: 'Box', cost: 18500, stock: 38, par: 15 },
+      { id: 'inv-009', sku: 'BNQ-009', name: 'White & Brown Sugar Sachet Box', category: 'Beverages & Hydration', unit: 'Box', cost: 16000, stock: 42, par: 18 },
+      { id: 'inv-010', sku: 'BNQ-010', name: 'Low-Calorie Sweetener Sachet Box', category: 'Beverages & Hydration', unit: 'Box', cost: 29000, stock: 25, par: 10 },
+      { id: 'inv-011', sku: 'BNQ-011', name: 'Fresh Orange / Guava Juice Concentrate', category: 'Beverages & Hydration', unit: 'Can', cost: 42000, stock: 30, par: 12 },
+      { id: 'inv-012', sku: 'BNQ-012', name: 'Hot Chocolate Powder Tin', category: 'Beverages & Hydration', unit: 'Can', cost: 54000, stock: 20, par: 10 },
+
+      // 13-24: Stationery & Writing
+      { id: 'inv-013', sku: 'BNQ-013', name: 'Banquet Notepad A5 Branded', category: 'Stationery & Writing', unit: 'Pcs', cost: 3800, stock: 550, par: 250 },
+      { id: 'inv-014', sku: 'BNQ-014', name: 'Executive Hardcover Conference Notebook A5', category: 'Stationery & Writing', unit: 'Pcs', cost: 14500, stock: 180, par: 80 },
+      { id: 'inv-015', sku: 'BNQ-015', name: 'Banquet Ballpoint Pen Black', category: 'Stationery & Writing', unit: 'Pcs', cost: 2500, stock: 600, par: 250 },
+      { id: 'inv-016', sku: 'BNQ-016', name: 'Executive Rollerball Pen VIP', category: 'Stationery & Writing', unit: 'Pcs', cost: 12000, stock: 150, par: 60 },
+      { id: 'inv-017', sku: 'BNQ-017', name: 'Wooden Lead Pencil with Eraser', category: 'Stationery & Writing', unit: 'Pcs', cost: 1800, stock: 400, par: 150 },
+      { id: 'inv-018', sku: 'BNQ-018', name: 'Fluorescent Highlighter Pen (Yellow/Pink/Green)', category: 'Stationery & Writing', unit: 'Pcs', cost: 6500, stock: 140, par: 60 },
+      { id: 'inv-019', sku: 'BNQ-019', name: 'Self-Stick Memo Pad / Sticky Notes Pack', category: 'Stationery & Writing', unit: 'Pack', cost: 9500, stock: 120, par: 50 },
+      { id: 'inv-020', sku: 'BNQ-020', name: 'Delegate Folder / Document Portfolio', category: 'Stationery & Writing', unit: 'Pcs', cost: 8500, stock: 240, par: 100 },
+      { id: 'inv-021', sku: 'BNQ-021', name: 'A4 Copy Paper Ream (80gsm)', category: 'Stationery & Writing', unit: 'Pack', cost: 52000, stock: 36, par: 15 },
+      { id: 'inv-022', sku: 'BNQ-022', name: 'Correction Tape Roller', category: 'Stationery & Writing', unit: 'Pcs', cost: 9000, stock: 75, par: 30 },
+      { id: 'inv-023', sku: 'BNQ-023', name: 'Paper Clips & Binder Clips Assortment Box', category: 'Stationery & Writing', unit: 'Box', cost: 11000, stock: 65, par: 25 },
+      { id: 'inv-024', sku: 'BNQ-024', name: 'Desk Stapler & Staples Box', category: 'Stationery & Writing', unit: 'Set', cost: 19500, stock: 45, par: 20 },
+
+      // 25-34: Table & Tissue Essentials
+      { id: 'inv-025', sku: 'BNQ-025', name: 'Facial Tissue Box Banquet Table', category: 'Table & Tissue Essentials', unit: 'Box', cost: 11500, stock: 130, par: 50 },
+      { id: 'inv-026', sku: 'BNQ-026', name: 'Pocket Facial Tissue Pack', category: 'Table & Tissue Essentials', unit: 'Pack', cost: 2200, stock: 450, par: 200 },
+      { id: 'inv-027', sku: 'BNQ-027', name: 'Refreshing Wet Wipe / Scented Towel Sachet', category: 'Table & Tissue Essentials', unit: 'Pcs', cost: 950, stock: 650, par: 250 },
+      { id: 'inv-028', sku: 'BNQ-028', name: 'Cocktail Napkin / Beverage Napkin Pack', category: 'Table & Tissue Essentials', unit: 'Pack', cost: 14500, stock: 95, par: 40 },
+      { id: 'inv-029', sku: 'BNQ-029', name: 'Dinner Napkin 2-Ply / Linen Fold Pack', category: 'Table & Tissue Essentials', unit: 'Pack', cost: 21000, stock: 80, par: 35 },
+      { id: 'inv-030', sku: 'BNQ-030', name: 'Paper Coaster / Beverage Mat Pack', category: 'Table & Tissue Essentials', unit: 'Pack', cost: 12500, stock: 90, par: 40 },
+      { id: 'inv-031', sku: 'BNQ-031', name: 'Toothpick Dispenser / Wrapped Toothpicks Box', category: 'Table & Tissue Essentials', unit: 'Box', cost: 8500, stock: 110, par: 45 },
+      { id: 'inv-032', sku: 'BNQ-032', name: 'Table Mint Candy Bowl / Wrapped Mints', category: 'Table & Tissue Essentials', unit: 'Pcs', cost: 350, stock: 1800, par: 600 },
+      { id: 'inv-033', sku: 'BNQ-033', name: 'Herbal Throat Lozenge / Candy Pack', category: 'Table & Tissue Essentials', unit: 'Pack', cost: 7500, stock: 140, par: 60 },
+      { id: 'inv-034', sku: 'BNQ-034', name: 'Disposable Table Runner / Placemat Roll', category: 'Table & Tissue Essentials', unit: 'Roll', cost: 38000, stock: 30, par: 12 },
+
+      // 35-46: Conference & Presentation Supplies
+      { id: 'inv-035', sku: 'BNQ-035', name: 'Flipchart Pad / Easel Paper Roll', category: 'Conference & Presentation Supplies', unit: 'Roll', cost: 45000, stock: 35, par: 15 },
+      { id: 'inv-036', sku: 'BNQ-036', name: 'Whiteboard Marker Black / Blue / Red', category: 'Conference & Presentation Supplies', unit: 'Pcs', cost: 8500, stock: 90, par: 40 },
+      { id: 'inv-037', sku: 'BNQ-037', name: 'Whiteboard Eraser Magnetic Felt', category: 'Conference & Presentation Supplies', unit: 'Pcs', cost: 14000, stock: 45, par: 20 },
+      { id: 'inv-038', sku: 'BNQ-038', name: 'Permanent Marker Chisel Tip', category: 'Conference & Presentation Supplies', unit: 'Pcs', cost: 9000, stock: 85, par: 35 },
+      { id: 'inv-039', sku: 'BNQ-039', name: 'Masking Tape / Painter Tape Roll', category: 'Conference & Presentation Supplies', unit: 'Roll', cost: 11500, stock: 60, par: 25 },
+      { id: 'inv-040', sku: 'BNQ-040', name: 'Double-Sided Foam Tape Roll', category: 'Conference & Presentation Supplies', unit: 'Roll', cost: 13500, stock: 55, par: 25 },
+      { id: 'inv-041', sku: 'BNQ-041', name: 'Clear Packing / Scotch Tape Roll', category: 'Conference & Presentation Supplies', unit: 'Roll', cost: 8500, stock: 70, par: 30 },
+      { id: 'inv-042', sku: 'BNQ-042', name: 'Blue Tack / Reusable Mounting Putty Pack', category: 'Conference & Presentation Supplies', unit: 'Pack', cost: 16500, stock: 50, par: 20 },
+      { id: 'inv-043', sku: 'BNQ-043', name: 'Name Tent Card / Table Tent Blank A4', category: 'Conference & Presentation Supplies', unit: 'Pcs', cost: 2200, stock: 500, par: 200 },
+      { id: 'inv-044', sku: 'BNQ-044', name: 'Delegate Badge / Lanyard ID Holder Set', category: 'Conference & Presentation Supplies', unit: 'Set', cost: 6500, stock: 300, par: 120 },
+      { id: 'inv-045', sku: 'BNQ-045', name: 'Voting / Ballot Box Seal & Cards Set', category: 'Conference & Presentation Supplies', unit: 'Set', cost: 25000, stock: 25, par: 10 },
+      { id: 'inv-046', sku: 'BNQ-046', name: 'Evaluation & Feedback Form Pad', category: 'Conference & Presentation Supplies', unit: 'Pad', cost: 15000, stock: 60, par: 25 },
+
+      // 47-56: Audio-Visual & Tech Accessories
+      { id: 'inv-047', sku: 'BNQ-047', name: 'AA Alkaline Battery Pack (4-Pack)', category: 'Audio-Visual & Tech Accessories', unit: 'Pack', cost: 24000, stock: 75, par: 30 },
+      { id: 'inv-048', sku: 'BNQ-048', name: 'AAA Alkaline Battery Pack (4-Pack)', category: 'Audio-Visual & Tech Accessories', unit: 'Pack', cost: 22000, stock: 70, par: 30 },
+      { id: 'inv-049', sku: 'BNQ-049', name: '9V Battery for Wireless Mic', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 18000, stock: 45, par: 20 },
+      { id: 'inv-050', sku: 'BNQ-050', name: 'Microphone Foam Windscreen Cover', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 7500, stock: 120, par: 50 },
+      { id: 'inv-051', sku: 'BNQ-051', name: 'HDMI Cable (3m) Spare / Extension', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 65000, stock: 22, par: 10 },
+      { id: 'inv-052', sku: 'BNQ-052', name: 'USB-C to HDMI Adapter Dongle', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 85000, stock: 18, par: 8 },
+      { id: 'inv-053', sku: 'BNQ-053', name: 'Universal Travel Power Adapter', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 48000, stock: 30, par: 12 },
+      { id: 'inv-054', sku: 'BNQ-054', name: 'Multi-Socket Extension Power Strip', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 75000, stock: 26, par: 12 },
+      { id: 'inv-055', sku: 'BNQ-055', name: 'Presentation Laser Pointer / Clicker Battery', category: 'Audio-Visual & Tech Accessories', unit: 'Pcs', cost: 12000, stock: 40, par: 15 },
+      { id: 'inv-056', sku: 'BNQ-056', name: 'Screen & Lens Cleaning Wipe Pack', category: 'Audio-Visual & Tech Accessories', unit: 'Pack', cost: 16000, stock: 50, par: 20 },
+
+      // 57-68: Dining, Buffet & Coffee Service
+      { id: 'inv-057', sku: 'BNQ-057', name: 'Sterno / Gel Chafing Fuel Can', category: 'Dining, Buffet & Coffee Service', unit: 'Can', cost: 14000, stock: 110, par: 45 },
+      { id: 'inv-058', sku: 'BNQ-058', name: 'Liquid Chafing Wick Fuel Bottle', category: 'Dining, Buffet & Coffee Service', unit: 'Btl', cost: 22000, stock: 60, par: 25 },
+      { id: 'inv-059', sku: 'BNQ-059', name: 'Paper Coffee Cup 8oz with Lid', category: 'Dining, Buffet & Coffee Service', unit: 'Pack', cost: 26000, stock: 85, par: 35 },
+      { id: 'inv-060', sku: 'BNQ-060', name: 'Wooden Coffee Stirrer Stick Pack', category: 'Dining, Buffet & Coffee Service', unit: 'Pack', cost: 9500, stock: 110, par: 45 },
+      { id: 'inv-061', sku: 'BNQ-061', name: 'Takeaway Meal Box / Bento Box Kraft', category: 'Dining, Buffet & Coffee Service', unit: 'Pcs', cost: 3200, stock: 500, par: 200 },
+      { id: 'inv-062', sku: 'BNQ-062', name: 'Snack Box / Pastry Box Premium', category: 'Dining, Buffet & Coffee Service', unit: 'Pcs', cost: 2800, stock: 450, par: 180 },
+      { id: 'inv-063', sku: 'BNQ-063', name: 'Individually Wrapped Spoon & Fork Set', category: 'Dining, Buffet & Coffee Service', unit: 'Set', cost: 1400, stock: 700, par: 250 },
+      { id: 'inv-064', sku: 'BNQ-064', name: 'Disposable Drinking Straw Pack', category: 'Dining, Buffet & Coffee Service', unit: 'Pack', cost: 11000, stock: 90, par: 40 },
+      { id: 'inv-065', sku: 'BNQ-065', name: 'Buffet Food Tent Label Card Set', category: 'Dining, Buffet & Coffee Service', unit: 'Set', cost: 18000, stock: 50, par: 20 },
+      { id: 'inv-066', sku: 'BNQ-066', name: 'Aluminium Foil Roll Heavy Duty', category: 'Dining, Buffet & Coffee Service', unit: 'Roll', cost: 34000, stock: 45, par: 20 },
+      { id: 'inv-067', sku: 'BNQ-067', name: 'Food Cling Wrap Roll', category: 'Dining, Buffet & Coffee Service', unit: 'Roll', cost: 24000, stock: 50, par: 20 },
+      { id: 'inv-068', sku: 'BNQ-068', name: 'Paper Doily / Plate Liner Pack', category: 'Dining, Buffet & Coffee Service', unit: 'Pack', cost: 13500, stock: 75, par: 30 },
+
+      // 69-78: Room & Delegate Comfort
+      { id: 'inv-069', sku: 'BNQ-069', name: 'Room Fragrance / Diffuser Refill Banquet', category: 'Room & Delegate Comfort', unit: 'Btl', cost: 55000, stock: 24, par: 10 },
+      { id: 'inv-070', sku: 'BNQ-070', name: 'Aromatherapy Oil Drops for Diffuser', category: 'Room & Delegate Comfort', unit: 'Btl', cost: 48000, stock: 22, par: 10 },
+      { id: 'inv-071', sku: 'BNQ-071', name: 'Votive / Pillar Candle for Gala Table', category: 'Room & Delegate Comfort', unit: 'Pcs', cost: 9500, stock: 160, par: 60 },
+      { id: 'inv-072', sku: 'BNQ-072', name: 'Floral Foam / Oasis Block for Centerpiece', category: 'Room & Delegate Comfort', unit: 'Pcs', cost: 12000, stock: 80, par: 30 },
+      { id: 'inv-073', sku: 'BNQ-073', name: 'Satin Ribbon Roll for Stage & VIP', category: 'Room & Delegate Comfort', unit: 'Roll', cost: 22000, stock: 40, par: 15 },
+      { id: 'inv-074', sku: 'BNQ-074', name: 'VIP Welcome Gift Bag / Tote Bag', category: 'Room & Delegate Comfort', unit: 'Pcs', cost: 15000, stock: 150, par: 60 },
+      { id: 'inv-075', sku: 'BNQ-075', name: 'Shoe Shine Sponge Sachet for Delegates', category: 'Room & Delegate Comfort', unit: 'Pcs', cost: 2500, stock: 220, par: 90 },
+      { id: 'inv-076', sku: 'BNQ-076', name: 'Lint Roller Refill for Suit & Blazer', category: 'Room & Delegate Comfort', unit: 'Roll', cost: 18500, stock: 45, par: 20 },
+      { id: 'inv-077', sku: 'BNQ-077', name: 'Sewing Kit Sachet Emergency', category: 'Room & Delegate Comfort', unit: 'Pcs', cost: 2200, stock: 140, par: 60 },
+      { id: 'inv-078', sku: 'BNQ-078', name: 'Hand Warmer / Cooling Patch Delegate', category: 'Room & Delegate Comfort', unit: 'Pcs', cost: 6500, stock: 130, par: 50 },
+
+      // 79-86: Hygiene & Safety
+      { id: 'inv-079', sku: 'BNQ-079', name: 'Hand Sanitizer Gel Refill (1L)', category: 'Hygiene & Safety', unit: 'Btl', cost: 36000, stock: 35, par: 15 },
+      { id: 'inv-080', sku: 'BNQ-080', name: 'Mini Hand Sanitizer Spray (60ml)', category: 'Hygiene & Safety', unit: 'Btl', cost: 9500, stock: 140, par: 50 },
+      { id: 'inv-081', sku: 'BNQ-081', name: 'Disposable Surgical / KN95 Face Mask Box', category: 'Hygiene & Safety', unit: 'Box', cost: 28000, stock: 45, par: 20 },
+      { id: 'inv-082', sku: 'BNQ-082', name: 'Surface Disinfectant Spray Can', category: 'Hygiene & Safety', unit: 'Can', cost: 34000, stock: 40, par: 15 },
+      { id: 'inv-083', sku: 'BNQ-083', name: 'First Aid Bandage & Antiseptic Refill Pack', category: 'Hygiene & Safety', unit: 'Pack', cost: 25000, stock: 30, par: 12 },
+      { id: 'inv-084', sku: 'BNQ-084', name: 'Disposable Vinyl / Nitrile Gloves Box', category: 'Hygiene & Safety', unit: 'Box', cost: 42000, stock: 32, par: 15 },
+      { id: 'inv-085', sku: 'BNQ-085', name: 'Antiseptic Liquid Soap Refill (1L)', category: 'Hygiene & Safety', unit: 'Btl', cost: 29000, stock: 30, par: 12 },
+      { id: 'inv-086', sku: 'BNQ-086', name: 'Toilet Seat Sanitizer Spray Refill', category: 'Hygiene & Safety', unit: 'Btl', cost: 38000, stock: 25, par: 10 },
+
+      // 87-94: Event Signage & Logistics
+      { id: 'inv-087', sku: 'BNQ-087', name: 'PVC Banner / Stage Backdrop Material', category: 'Event Signage & Logistics', unit: 'Roll', cost: 125000, stock: 12, par: 5 },
+      { id: 'inv-088', sku: 'BNQ-088', name: 'Easel Stand Directional Sign Board', category: 'Event Signage & Logistics', unit: 'Pcs', cost: 18000, stock: 40, par: 15 },
+      { id: 'inv-089', sku: 'BNQ-089', name: 'Acrylic Table Number Stand', category: 'Event Signage & Logistics', unit: 'Pcs', cost: 14000, stock: 85, par: 35 },
+      { id: 'inv-090', sku: 'BNQ-090', name: 'Reserved Table Sign Card', category: 'Event Signage & Logistics', unit: 'Pcs', cost: 2500, stock: 250, par: 100 },
+      { id: 'inv-091', sku: 'BNQ-091', name: 'Queue Stanchion Rope / Barrier Tape', category: 'Event Signage & Logistics', unit: 'Roll', cost: 35000, stock: 20, par: 8 },
+      { id: 'inv-092', sku: 'BNQ-092', name: 'Cable Protector Ramp Strip', category: 'Event Signage & Logistics', unit: 'Pcs', cost: 45000, stock: 24, par: 10 },
+      { id: 'inv-093', sku: 'BNQ-093', name: 'Heavy Duty Zip Ties / Cable Ties Pack', category: 'Event Signage & Logistics', unit: 'Pack', cost: 12000, stock: 70, par: 30 },
+      { id: 'inv-094', sku: 'BNQ-094', name: 'Velcro Cable Strap Roll', category: 'Event Signage & Logistics', unit: 'Roll', cost: 19000, stock: 40, par: 15 },
+
+      // 95-100: Banquet Crew & Ops Supplies
+      { id: 'inv-095', sku: 'BNQ-095', name: 'Heavy Duty Black Trash Bag Roll (Large)', category: 'Banquet Crew & Ops Supplies', unit: 'Roll', cost: 24000, stock: 80, par: 35 },
+      { id: 'inv-096', sku: 'BNQ-096', name: 'Microfiber Cleaning Cloth Banquet Ops', category: 'Banquet Crew & Ops Supplies', unit: 'Pcs', cost: 11000, stock: 110, par: 45 },
+      { id: 'inv-097', sku: 'BNQ-097', name: 'Glass Polish Cloth Lint-Free', category: 'Banquet Crew & Ops Supplies', unit: 'Pcs', cost: 13500, stock: 95, par: 40 },
+      { id: 'inv-098', sku: 'BNQ-098', name: 'Utility Scissors / Cutter Knife', category: 'Banquet Crew & Ops Supplies', unit: 'Pcs', cost: 12500, stock: 50, par: 20 },
+      { id: 'inv-099', sku: 'BNQ-099', name: 'Cutter Blade Refill Tube', category: 'Banquet Crew & Ops Supplies', unit: 'Tube', cost: 9500, stock: 60, par: 25 },
+      { id: 'inv-100', sku: 'BNQ-100', name: 'Banquet Captain Walkie-Talkie Earpiece', category: 'Banquet Crew & Ops Supplies', unit: 'Pcs', cost: 28000, stock: 30, par: 12 }
     ];
 
     const DEFAULT_EVENTS = [
       {
         id: 'ev-101',
-        name: 'Rapat Koordinasi Regional Kalimantan',
+        name: 'Kalimantan Regional Coordination Meeting',
         company: 'PT Pertamina Hulu Mahakam',
         date: '2026-12-01',
         venue: 'Grand Golden Ballroom',
@@ -954,69 +1086,49 @@
         staff: ['Faisal', 'Octa', 'Dedi'],
         crewCost: 300000,
         supplies: [
-          { itemId: 'inv-1', qty: 360, unitCost: 2200 },
-          { itemId: 'inv-3', qty: 180, unitCost: 3800 },
-          { itemId: 'inv-4', qty: 180, unitCost: 2500 },
-          { itemId: 'inv-5', qty: 540, unitCost: 350 },
-          { itemId: 'inv-6', qty: 2, unitCost: 45000 },
-          { itemId: 'inv-8', qty: 18, unitCost: 11500 }
+          { itemId: 'inv-001', qty: 360, unitCost: 2200 },
+          { itemId: 'inv-013', qty: 180, unitCost: 3800 },
+          { itemId: 'inv-015', qty: 180, unitCost: 2500 },
+          { itemId: 'inv-032', qty: 540, unitCost: 350 },
+          { itemId: 'inv-035', qty: 2, unitCost: 45000 },
+          { itemId: 'inv-025', qty: 18, unitCost: 11500 }
         ]
       },
       {
         id: 'ev-102',
-        name: 'Sosialisasi Kebijakan Perbankan & Kredit',
-        company: 'Bank Kaltimtara Pusat',
+        name: 'Executive Leadership Briefing',
+        company: 'Bank Kaltimtara',
         date: '2026-12-03',
-        venue: 'Convention Hall',
+        venue: 'Rhodium 1',
         package: 'Half Day Meeting',
-        pax: 120,
+        pax: 60,
         pricePerPax: 325000,
         staff: ['Satar', 'Kila'],
         crewCost: 0,
         supplies: [
-          { itemId: 'inv-1', qty: 120, unitCost: 2200 },
-          { itemId: 'inv-3', qty: 120, unitCost: 3800 },
-          { itemId: 'inv-4', qty: 120, unitCost: 2500 },
-          { itemId: 'inv-5', qty: 240, unitCost: 350 },
-          { itemId: 'inv-8', qty: 12, unitCost: 11500 }
+          { itemId: 'inv-001', qty: 60, unitCost: 2200 },
+          { itemId: 'inv-013', qty: 60, unitCost: 3800 },
+          { itemId: 'inv-015', qty: 60, unitCost: 2500 },
+          { itemId: 'inv-032', qty: 120, unitCost: 350 },
+          { itemId: 'inv-025', qty: 6, unitCost: 11500 }
         ]
       },
       {
         id: 'ev-103',
-        name: 'Corporate Gala Dinner & Appreciation Night',
+        name: 'Annual Partner Appreciation Banquet Dinner',
         company: 'PT Thiess Contractors Indonesia',
         date: '2026-12-04',
-        venue: 'Grand Golden Ballroom',
-        package: 'Gala Dinner',
-        pax: 250,
+        venue: 'Convention Hall',
+        package: 'Banquet Dinner',
+        pax: 220,
         pricePerPax: 450000,
         staff: ['Faisal', 'Pardi', 'Octa'],
-        crewCost: 600000,
+        crewCost: 500000,
         supplies: [
-          { itemId: 'inv-2', qty: 250, unitCost: 3100 },
-          { itemId: 'inv-9', qty: 250, unitCost: 950 },
-          { itemId: 'inv-8', qty: 25, unitCost: 11500 },
-          { itemId: 'inv-10', qty: 24, unitCost: 14000 }
-        ]
-      },
-      {
-        id: 'ev-104',
-        name: 'Training Safety & Leadership Batch IV',
-        company: 'PT Pamapersada Nusantara',
-        date: '2026-12-05',
-        venue: 'Rhodium 1 - 12',
-        package: 'Fullboard Meeting',
-        pax: 65,
-        pricePerPax: 575000,
-        staff: ['Dedi', 'Kila'],
-        crewCost: 0,
-        supplies: [
-          { itemId: 'inv-1', qty: 130, unitCost: 2200 },
-          { itemId: 'inv-3', qty: 65, unitCost: 3800 },
-          { itemId: 'inv-4', qty: 65, unitCost: 2500 },
-          { itemId: 'inv-5', qty: 200, unitCost: 350 },
-          { itemId: 'inv-6', qty: 1, unitCost: 45000 },
-          { itemId: 'inv-7', qty: 4, unitCost: 8500 }
+          { itemId: 'inv-002', qty: 220, unitCost: 3100 },
+          { itemId: 'inv-027', qty: 220, unitCost: 950 },
+          { itemId: 'inv-025', qty: 22, unitCost: 11500 },
+          { itemId: 'inv-057', qty: 24, unitCost: 14000 }
         ]
       }
     ];
@@ -1029,13 +1141,13 @@
         requester: 'Faisal - Banquet PIC',
         status: 'Received',
         items: [
-          { itemId: 'inv-1', name: 'Mineral Water Botol 330ml (Custom Label)', unit: 'Btl', qty: 400, unitCost: 2200 }
+          { itemId: 'inv-001', name: 'Mineral Water Bottle 330ml (Hotel Branded)', unit: 'Btl', qty: 300, unitCost: 2200 }
         ]
       }
     ];
 
     // =========================================================================
-    // 2. STATE MANAGEMENT & LOCALSTORAGE SYNC
+    // 2. STATE & STORAGE
     // =========================================================================
     let inventory = [];
     let events = [];
@@ -1044,11 +1156,11 @@
     let categoryChartInstance = null;
 
     function loadState() {
-      const savedInv = localStorage.getItem('ph_bnq_inventory_v2');
-      const savedEv = localStorage.getItem('ph_bnq_events_v2');
-      const savedSr = localStorage.getItem('ph_bnq_srs_v2');
+      const savedInv = localStorage.getItem('ph_bnq_inv_en_v1');
+      const savedEv = localStorage.getItem('ph_bnq_ev_en_v1');
+      const savedSr = localStorage.getItem('ph_bnq_sr_en_v1');
 
-      inventory = savedInv ? JSON.parse(savedInv) : JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
+      inventory = savedInv ? JSON.parse(savedInv) : JSON.parse(JSON.stringify(MASTER_AMENITIES_100));
       events = savedEv ? JSON.parse(savedEv) : JSON.parse(JSON.stringify(DEFAULT_EVENTS));
       storeRequisitions = savedSr ? JSON.parse(savedSr) : JSON.parse(JSON.stringify(DEFAULT_SRS));
 
@@ -1056,38 +1168,52 @@
     }
 
     function saveState() {
-      localStorage.setItem('ph_bnq_inventory_v2', JSON.stringify(inventory));
-      localStorage.setItem('ph_bnq_events_v2', JSON.stringify(events));
-      localStorage.setItem('ph_bnq_srs_v2', JSON.stringify(storeRequisitions));
+      localStorage.setItem('ph_bnq_inv_en_v1', JSON.stringify(inventory));
+      localStorage.setItem('ph_bnq_ev_en_v1', JSON.stringify(events));
+      localStorage.setItem('ph_bnq_sr_en_v1', JSON.stringify(storeRequisitions));
       updateGlobalBadges();
     }
 
-    function confirmResetDemo() {
-      inventory = JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
+    function resetDemoData() {
+      inventory = JSON.parse(JSON.stringify(MASTER_AMENITIES_100));
       events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
       storeRequisitions = JSON.parse(JSON.stringify(DEFAULT_SRS));
       saveState();
       refreshAllViews();
-      showToast('Database berhasil di-reset ke data demo awal.', 'info');
+      showToast('Demo data restored with 100 meeting amenities & supplies.', 'info');
+    }
+
+    function populateVenueDropdowns() {
+      const evSelect = document.getElementById('evVenue');
+      const filterSelect = document.getElementById('eventVenueFilter');
+      const currentEvVal = evSelect.value;
+      const currentFilterVal = filterSelect.value || 'ALL';
+
+      evSelect.innerHTML = HOTEL_VENUES.map(v => `<option value="${v}">${v}</option>`).join('');
+      if (currentEvVal && HOTEL_VENUES.includes(currentEvVal)) evSelect.value = currentEvVal;
+
+      filterSelect.innerHTML = `<option value="ALL">All Venues (${HOTEL_VENUES.length})</option>` +
+        HOTEL_VENUES.map(v => `<option value="${v}">${v}</option>`).join('');
+      filterSelect.value = currentFilterVal;
     }
 
     // =========================================================================
-    // 3. UTILITY FORMATTERS & TOAST NOTIFICATIONS
+    // 3. FORMATTING & TOASTS
     // =========================================================================
     function formatIDR(amount) {
-      return 'Rp ' + Math.round(amount || 0).toLocaleString('id-ID');
+      return 'IDR ' + Math.round(amount || 0).toLocaleString('en-US');
     }
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      const bgColors = {
+      const styles = {
         success: 'bg-emerald-600 text-white',
         warning: 'bg-amber-500 text-slate-950 font-bold',
         danger: 'bg-rose-600 text-white',
         info: 'bg-[#0F4C81] text-white'
       };
-      toast.className = `${bgColors[type] || bgColors.info} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300 transform -translate-y-2 md:translate-y-2 opacity-0`;
+      toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300 transform -translate-y-2 md:translate-y-2 opacity-0`;
       toast.innerHTML = `<span>${message}</span>`;
       container.appendChild(toast);
 
@@ -1098,32 +1224,30 @@
       setTimeout(() => {
         toast.classList.add('opacity-0', '-translate-y-2', 'md:translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 3800);
+      }, 3600);
     }
 
     // =========================================================================
-    // 4. NAVIGATION (DESKTOP TOP BAR & MOBILE BOTTOM NAVIGATION)
+    // 4. NAVIGATION & LOW STOCK ALERTS
     // =========================================================================
     function switchTab(tabName) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 
-      // Update Desktop Top Tabs
       document.querySelectorAll('.desk-nav-btn').forEach(btn => {
         btn.className = 'desk-nav-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2';
       });
-      const activeDeskBtn = document.getElementById(`desk-nav-${tabName}`);
-      if (activeDeskBtn) {
-        activeDeskBtn.className = 'desk-nav-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all bg-white text-[#0F4C81] shadow-xs flex items-center gap-2';
+      const activeDesk = document.getElementById(`desk-nav-${tabName}`);
+      if (activeDesk) {
+        activeDesk.className = 'desk-nav-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all bg-white text-[#0F4C81] shadow-xs flex items-center gap-2';
       }
 
-      // Update Mobile Bottom Tabs
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         btn.className = 'mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-900 font-medium transition';
       });
-      const activeMobBtn = document.getElementById(`mob-nav-${tabName}`);
-      if (activeMobBtn) {
-        activeMobBtn.className = 'mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[#0F4C81] bg-[#EFF6FF] font-bold transition';
+      const activeMob = document.getElementById(`mob-nav-${tabName}`);
+      if (activeMob) {
+        activeMob.className = 'mob-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[#0F4C81] bg-[#EFF6FF] font-bold transition';
       }
 
       if (tabName === 'dashboard') renderDashboard();
@@ -1134,6 +1258,10 @@
         renderOpnameList();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getLowStockItems() {
+      return inventory.filter(item => item.stock < item.par);
     }
 
     function updateGlobalBadges() {
@@ -1156,8 +1284,9 @@
         deskLow.classList.remove('hidden');
         mobLow.classList.remove('hidden');
         banner.classList.remove('hidden');
-        const names = lowItems.map(i => `${i.name} (Sisa: ${i.stock} ${i.unit})`).join(', ');
-        document.getElementById('criticalStockBannerText').textContent = `${lowItems.length} item berada di bawah Minimum Par Stock: ${names}`;
+        const preview = lowItems.slice(0, 4).map(i => `${i.name} (${i.stock}/${i.par} ${i.unit})`).join(', ');
+        const extra = lowItems.length > 4 ? ` +${lowItems.length - 4} more` : '';
+        document.getElementById('criticalStockBannerText').textContent = `${lowItems.length} item(s) below minimum par: ${preview}${extra}`;
       } else {
         deskLow.classList.add('hidden');
         mobLow.classList.add('hidden');
@@ -1165,26 +1294,22 @@
       }
     }
 
-    function getLowStockItems() {
-      return inventory.filter(item => item.stock < item.par);
-    }
-
     // =========================================================================
-    // 5. DASHBOARD CALCULATIONS & CHARTS
+    // 5. DASHBOARD
     // =========================================================================
-    function populateDashboardMonthFilter() {
-      const select = document.getElementById('dashMonthFilter');
+    function populateDashboardPeriods() {
+      const select = document.getElementById('dashPeriodFilter');
       const currentVal = select.value;
-      const months = new Set();
+      const periods = new Set();
       events.forEach(ev => {
-        if (ev.date && ev.date.length >= 7) months.add(ev.date.slice(0, 7));
+        if (ev.date && ev.date.length >= 7) periods.add(ev.date.slice(0, 7));
       });
-      let html = '<option value="ALL">Semua Periode</option>';
-      Array.from(months).sort().reverse().forEach(m => {
-        html += `<option value="${m}">${m}</option>`;
+      let html = '<option value="ALL">All Periods</option>';
+      Array.from(periods).sort().reverse().forEach(p => {
+        html += `<option value="${p}">${p}</option>`;
       });
       select.innerHTML = html;
-      if (Array.from(months).includes(currentVal)) select.value = currentVal;
+      if (Array.from(periods).includes(currentVal)) select.value = currentVal;
     }
 
     function calculateEventFinancials(ev) {
@@ -1196,18 +1321,18 @@
     }
 
     function renderDashboard() {
-      populateDashboardMonthFilter();
-      const monthFilter = document.getElementById('dashMonthFilter').value;
-      const searchQuery = (document.getElementById('dashSearchInput').value || '').toLowerCase();
+      populateDashboardPeriods();
+      const period = document.getElementById('dashPeriodFilter').value;
+      const search = (document.getElementById('dashSearchInput').value || '').toLowerCase();
 
       const filteredEvents = events.filter(ev => {
-        const matchMonth = monthFilter === 'ALL' || (ev.date && ev.date.startsWith(monthFilter));
-        const matchSearch = !searchQuery ||
-          ev.name.toLowerCase().includes(searchQuery) ||
-          ev.company.toLowerCase().includes(searchQuery) ||
-          ev.venue.toLowerCase().includes(searchQuery) ||
-          (ev.staff || []).join(' ').toLowerCase().includes(searchQuery);
-        return matchMonth && matchSearch;
+        const matchPeriod = period === 'ALL' || (ev.date && ev.date.startsWith(period));
+        const matchSearch = !search ||
+          ev.name.toLowerCase().includes(search) ||
+          ev.company.toLowerCase().includes(search) ||
+          ev.venue.toLowerCase().includes(search) ||
+          (ev.staff || []).join(' ').toLowerCase().includes(search);
+        return matchPeriod && matchSearch;
       });
 
       let totalRev = 0;
@@ -1223,31 +1348,31 @@
         totalExp += fin.totalExpense;
         totalPax += Number(ev.pax) || 0;
 
-        if (!venueStats[ev.venue]) venueStats[ev.venue] = { revenue: 0, expense: 0, count: 0 };
+        if (!venueStats[ev.venue]) venueStats[ev.venue] = { revenue: 0, expense: 0 };
         venueStats[ev.venue].revenue += fin.revenue;
         venueStats[ev.venue].expense += fin.totalExpense;
-        venueStats[ev.venue].count += 1;
 
         if (ev.crewCost > 0) {
-          categorySpend['Extra Crew / Casual'] = (categorySpend['Extra Crew / Casual'] || 0) + Number(ev.crewCost);
+          categorySpend['Casual & Crew Ops'] = (categorySpend['Casual & Crew Ops'] || 0) + Number(ev.crewCost);
         }
 
         (ev.supplies || []).forEach(s => {
           const invItem = inventory.find(i => i.id === s.itemId);
-          const cat = invItem ? invItem.category : 'Lainnya';
+          const cat = invItem ? invItem.category : (s.customCategory || 'Custom Amenities');
           const cost = (Number(s.qty) || 0) * (Number(s.unitCost) || 0);
           categorySpend[cat] = (categorySpend[cat] || 0) + cost;
 
-          if (!itemConsumption[s.itemId]) {
-            itemConsumption[s.itemId] = {
-              name: invItem ? invItem.name : 'Unknown Item',
-              unit: invItem ? invItem.unit : 'Pcs',
+          const key = s.itemId || s.customName || 'Custom Item';
+          if (!itemConsumption[key]) {
+            itemConsumption[key] = {
+              name: invItem ? invItem.name : (s.customName || 'Custom Supply'),
+              unit: invItem ? invItem.unit : (s.customUnit || 'Pcs'),
               qty: 0,
               totalCost: 0
             };
           }
-          itemConsumption[s.itemId].qty += Number(s.qty) || 0;
-          itemConsumption[s.itemId].totalCost += cost;
+          itemConsumption[key].qty += Number(s.qty) || 0;
+          itemConsumption[key].totalCost += cost;
         });
       });
 
@@ -1256,9 +1381,8 @@
       const totalStockVal = inventory.reduce((sum, i) => sum + (i.stock * i.cost), 0);
       const lowStockCount = getLowStockItems().length;
 
-      // Update KPI Cards
       document.getElementById('kpiRevenue').textContent = formatIDR(totalRev);
-      document.getElementById('kpiPaxTotal').textContent = `Total ${totalPax.toLocaleString('id-ID')} Pax dilayani`;
+      document.getElementById('kpiPaxTotal').textContent = `${totalPax.toLocaleString('en-US')} Total Pax served`;
       document.getElementById('kpiExpense').textContent = formatIDR(totalExp);
       document.getElementById('kpiAvgCostPax').textContent = `Avg ${formatIDR(avgCostPerPax)} / Pax`;
       document.getElementById('kpiCostRatio').textContent = `${overallRatio.toFixed(2)}%`;
@@ -1268,28 +1392,27 @@
         ratioBadge.textContent = 'Ideal (≤6%)';
         ratioBadge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700';
       } else {
-        ratioBadge.textContent = 'Over Target';
+        ratioBadge.textContent = 'Above Target';
         ratioBadge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800';
       }
 
       document.getElementById('kpiEventCount').textContent = `${filteredEvents.length} Events`;
-      const topVenueEntry = Object.entries(venueStats).sort((a, b) => b[1].revenue - a[1].revenue)[0];
-      document.getElementById('kpiTopVenue').textContent = topVenueEntry ? `Top: ${topVenueEntry[0]}` : 'Top Venue: -';
+      const topVenue = Object.entries(venueStats).sort((a, b) => b[1].revenue - a[1].revenue)[0];
+      document.getElementById('kpiTopVenue').textContent = topVenue ? `Top: ${topVenue[0]}` : 'Top Venue: -';
 
       document.getElementById('kpiStockValue').textContent = formatIDR(totalStockVal);
-      const lowTextEl = document.getElementById('kpiLowStockText');
+      const lowStockEl = document.getElementById('kpiLowStockText');
       if (lowStockCount > 0) {
-        lowTextEl.textContent = `${lowStockCount} item di bawah Par Stock!`;
-        lowTextEl.className = 'text-xs font-bold text-amber-600 mt-1';
+        lowStockEl.textContent = `${lowStockCount} item(s) below Min Par!`;
+        lowStockEl.className = 'text-xs font-bold text-amber-600 mt-1';
       } else {
-        lowTextEl.textContent = 'Semua stok gudang aman';
-        lowTextEl.className = 'text-xs font-semibold text-emerald-600 mt-1';
+        lowStockEl.textContent = 'All 100+ items above Par';
+        lowStockEl.className = 'text-xs font-semibold text-emerald-600 mt-1';
       }
 
-      // Render Recent Ledger Table
       const ledgerBody = document.getElementById('dashLedgerBody');
       if (filteredEvents.length === 0) {
-        ledgerBody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-sm">Belum ada transaksi event pada filter ini.</td></tr>`;
+        ledgerBody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-sm">No banquet transactions match the current filter.</td></tr>`;
       } else {
         const sorted = [...filteredEvents].sort((a, b) => b.date.localeCompare(a.date));
         ledgerBody.innerHTML = sorted.map(ev => {
@@ -1315,11 +1438,10 @@
         }).join('');
       }
 
-      // Render Top Consumed Items
       const topList = document.getElementById('topConsumedList');
       const topItems = Object.values(itemConsumption).sort((a, b) => b.totalCost - a.totalCost).slice(0, 5);
       if (topItems.length === 0) {
-        topList.innerHTML = `<p class="text-xs text-slate-400">Belum ada data pemakaian supplies.</p>`;
+        topList.innerHTML = `<p class="text-xs text-slate-400">No amenity consumption recorded yet.</p>`;
       } else {
         const maxCost = topItems[0].totalCost || 1;
         topList.innerHTML = topItems.map(item => {
@@ -1331,7 +1453,7 @@
                 <span class="font-bold text-slate-900 shrink-0">${formatIDR(item.totalCost)}</span>
               </div>
               <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
-                <span>Terpakai: ${item.qty.toLocaleString('id-ID')} ${item.unit}</span>
+                <span>Used: ${item.qty.toLocaleString('en-US')} ${item.unit}</span>
                 <span>${pct}%</span>
               </div>
               <div class="w-full bg-slate-100 rounded-full h-1.5">
@@ -1346,23 +1468,22 @@
     }
 
     function renderCharts(venueStats, categorySpend) {
-      // Venue Chart
       const vCtx = document.getElementById('venueChart').getContext('2d');
       if (venueChartInstance) venueChartInstance.destroy();
       const venues = Object.keys(venueStats);
       venueChartInstance = new Chart(vCtx, {
         type: 'bar',
         data: {
-          labels: venues.length ? venues : ['Belum Ada Data'],
+          labels: venues.length ? venues : ['No Data'],
           datasets: [
             {
-              label: 'Revenue (Rp)',
+              label: 'Revenue (IDR)',
               data: venues.map(v => venueStats[v].revenue),
               backgroundColor: '#0F4C81',
               borderRadius: 6
             },
             {
-              label: 'Supplies & Crew Expense (Rp)',
+              label: 'Supplies & Crew Expense (IDR)',
               data: venues.map(v => venueStats[v].expense),
               backgroundColor: '#0284C7',
               borderRadius: 6
@@ -1378,7 +1499,7 @@
               beginAtZero: true,
               ticks: {
                 font: { size: 10 },
-                callback: val => 'Rp ' + (val / 1000000).toFixed(1) + 'jt'
+                callback: val => (val / 1000000).toFixed(0) + 'M'
               }
             },
             x: { ticks: { font: { size: 10 } } }
@@ -1386,17 +1507,16 @@
         }
       });
 
-      // Category Doughnut Chart
       const cCtx = document.getElementById('categoryChart').getContext('2d');
       if (categoryChartInstance) categoryChartInstance.destroy();
       const cats = Object.keys(categorySpend);
       categoryChartInstance = new Chart(cCtx, {
         type: 'doughnut',
         data: {
-          labels: cats.length ? cats : ['Belum Ada Data'],
+          labels: cats.length ? cats : ['No Data'],
           datasets: [{
             data: cats.length ? cats.map(c => categorySpend[c]) : [1],
-            backgroundColor: ['#0F4C81', '#1D63B8', '#0284C7', '#10B981', '#F59E0B', '#6366F1'],
+            backgroundColor: ['#0F4C81', '#1D63B8', '#0284C7', '#10B981', '#F59E0B', '#6366F1', '#8B5CF6'],
             borderWidth: 2,
             borderColor: '#ffffff'
           }]
@@ -1406,14 +1526,14 @@
           maintainAspectRatio: false,
           cutout: '64%',
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 11 } } }
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 10 } } }
           }
         }
       });
     }
 
     // =========================================================================
-    // 6. EVENT MANAGEMENT & AUTO INVENTORY DEDUCTION
+    // 6. EVENTS & AUTO STOCK DEDUCTION
     // =========================================================================
     function renderEventsTable() {
       const search = (document.getElementById('eventSearch').value || '').toLowerCase();
@@ -1434,12 +1554,11 @@
       const mobileContainer = document.getElementById('eventsMobileCards');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Tidak ada data event yang sesuai filter.</td></tr>`;
-        mobileContainer.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm border border-slate-200">Tidak ada data event yang sesuai filter.</div>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No banquet events found for the selected filter.</td></tr>`;
+        mobileContainer.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm border border-slate-200">No banquet events found.</div>`;
         return;
       }
 
-      // Desktop Table Rows
       tbody.innerHTML = filtered.map(ev => {
         const fin = calculateEventFinancials(ev);
         const badgeColor = fin.costRatio <= 6.0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800';
@@ -1461,7 +1580,7 @@
             <td class="py-3.5 px-4 text-right font-bold text-slate-900">${formatIDR(fin.revenue)}</td>
             <td class="py-3.5 px-4 text-right">
               <div class="font-bold text-[#0F4C81]">${formatIDR(fin.totalExpense)}</div>
-              <div class="text-[11px] text-slate-400">${(ev.supplies || []).length} jenis supplies</div>
+              <div class="text-[11px] text-slate-400">${(ev.supplies || []).length} supply line(s)</div>
             </td>
             <td class="py-3.5 px-4 text-center">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${fin.costRatio.toFixed(1)}%</span>
@@ -1471,7 +1590,7 @@
                 <button onclick="openEventModal('${ev.id}')" title="Edit Event" class="p-2 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-[#0F4C81] transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </button>
-                <button onclick="deleteEvent('${ev.id}')" title="Hapus & Kembalikan Stok" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition">
+                <button onclick="deleteEvent('${ev.id}')" title="Delete & Restore Stock" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1480,7 +1599,6 @@
         `;
       }).join('');
 
-      // Mobile Cards (< 768px)
       mobileContainer.innerHTML = filtered.map(ev => {
         const fin = calculateEventFinancials(ev);
         const badgeColor = fin.costRatio <= 6.0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800';
@@ -1514,7 +1632,7 @@
             </div>
             <div class="flex items-center justify-end gap-2 pt-1">
               <button onclick="openEventModal('${ev.id}')" class="touch-btn flex-1 py-2 px-3 rounded-xl bg-[#EFF6FF] text-[#0F4C81] font-bold text-xs">Edit Event</button>
-              <button onclick="deleteEvent('${ev.id}')" class="touch-btn py-2 px-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Hapus</button>
+              <button onclick="deleteEvent('${ev.id}')" class="touch-btn py-2 px-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Delete</button>
             </div>
           </div>
         `;
@@ -1522,9 +1640,9 @@
     }
 
     function toggleCustomStaffInput() {
-      const isChecked = document.getElementById('staffCustomToggle').checked;
+      const checked = document.getElementById('staffCustomToggle').checked;
       const wrapper = document.getElementById('customStaffWrapper');
-      if (isChecked) {
+      if (checked) {
         wrapper.classList.remove('hidden');
         document.getElementById('evCustomStaff').focus();
       } else {
@@ -1534,13 +1652,14 @@
     }
 
     function openEventModal(eventId = null) {
+      populateVenueDropdowns();
       const modal = document.getElementById('eventModal');
       modal.classList.remove('hidden');
       document.getElementById('editEventId').value = eventId || '';
 
       if (eventId) {
         const ev = events.find(e => e.id === eventId);
-        document.getElementById('eventModalTitle').textContent = 'Edit Event Banquet';
+        document.getElementById('eventModalTitle').textContent = 'Edit Banquet Event';
         document.getElementById('evName').value = ev.name;
         document.getElementById('evCompany').value = ev.company;
         document.getElementById('evDate').value = ev.date;
@@ -1550,11 +1669,10 @@
         document.getElementById('evPrice').value = ev.pricePerPax;
         document.getElementById('evCrewCost').value = ev.crewCost || 0;
 
-        // Staff checkboxes (Faisal, Octa, Dedi, Satar, Kila, Pardi + Custom)
         document.querySelectorAll('.staff-cb').forEach(cb => {
           cb.checked = (ev.staff || []).includes(cb.value);
         });
-        const customStaff = (ev.staff || []).filter(s => !PRESET_STAFF_LIST.includes(s));
+        const customStaff = (ev.staff || []).filter(s => !PRESET_STAFF.includes(s));
         const customToggle = document.getElementById('staffCustomToggle');
         if (customStaff.length > 0) {
           customToggle.checked = true;
@@ -1566,14 +1684,20 @@
           document.getElementById('evCustomStaff').value = '';
         }
 
-        // Supplies rows
         const tbody = document.getElementById('eventSuppliesRows');
         tbody.innerHTML = '';
-        (ev.supplies || []).forEach(s => addSupplyRow(s.itemId, s.qty));
+        (ev.supplies || []).forEach(s => {
+          if (s.itemId) {
+            addSupplyRow(s.itemId, s.qty);
+          } else {
+            addSupplyRow('CUSTOM', s.qty, s.customName || 'Custom Item', s.unitCost || 0);
+          }
+        });
       } else {
-        document.getElementById('eventModalTitle').textContent = 'Input Event Banquet Baru';
+        document.getElementById('eventModalTitle').textContent = 'Banquet Event Entry';
         document.getElementById('eventForm').reset();
         document.getElementById('evDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('evVenue').value = 'Rhodium 1';
         document.getElementById('evPax').value = 50;
         document.getElementById('evPrice').value = 325000;
         document.getElementById('evCrewCost').value = 0;
@@ -1606,94 +1730,103 @@
       const tbody = document.getElementById('eventSuppliesRows');
       tbody.innerHTML = '';
 
-      const ratios = {
+      const rulesByPackage = {
         'Half Day Meeting': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 2 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
+          { sku: 'BNQ-001', mult: 1 },
+          { sku: 'BNQ-013', mult: 1 },
+          { sku: 'BNQ-015', mult: 1 },
+          { sku: 'BNQ-032', mult: 2 },
+          { sku: 'BNQ-025', mult: 0.1 }
         ],
         'Full Day Meeting': [
-          { sku: 'BNQ-MW330', mult: 2 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 3 },
-          { sku: 'BNQ-FLP01', mult: 0.02 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
+          { sku: 'BNQ-001', mult: 2 },
+          { sku: 'BNQ-013', mult: 1 },
+          { sku: 'BNQ-015', mult: 1 },
+          { sku: 'BNQ-032', mult: 3 },
+          { sku: 'BNQ-035', mult: 0.02 },
+          { sku: 'BNQ-036', mult: 0.04 },
+          { sku: 'BNQ-025', mult: 0.1 }
         ],
         'Fullboard Meeting': [
-          { sku: 'BNQ-MW330', mult: 2 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 3 },
-          { sku: 'BNQ-TIS01', mult: 0.15 }
+          { sku: 'BNQ-001', mult: 2 },
+          { sku: 'BNQ-013', mult: 1 },
+          { sku: 'BNQ-015', mult: 1 },
+          { sku: 'BNQ-032', mult: 3 },
+          { sku: 'BNQ-025', mult: 0.15 }
         ],
-        'Fullboard Residential': [
-          { sku: 'BNQ-MW600', mult: 2 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 4 },
-          { sku: 'BNQ-WET01', mult: 1 }
+        'Full Board Residential': [
+          { sku: 'BNQ-002', mult: 2 },
+          { sku: 'BNQ-014', mult: 1 },
+          { sku: 'BNQ-016', mult: 1 },
+          { sku: 'BNQ-032', mult: 4 },
+          { sku: 'BNQ-027', mult: 1 }
         ],
-        'Coffee Break / Box': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
+        'Banquet Dinner': [
+          { sku: 'BNQ-002', mult: 1 },
+          { sku: 'BNQ-027', mult: 1 },
+          { sku: 'BNQ-025', mult: 0.1 },
+          { sku: 'BNQ-057', mult: 0.1 }
         ],
-        'Gala Dinner': [
-          { sku: 'BNQ-MW600', mult: 1 },
-          { sku: 'BNQ-WET01', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 },
-          { sku: 'BNQ-STR01', mult: 0.1 }
+        'Meeting Box': [
+          { sku: 'BNQ-001', mult: 1 },
+          { sku: 'BNQ-061', mult: 1 },
+          { sku: 'BNQ-063', mult: 1 }
         ],
-        'Wedding Package': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 },
-          { sku: 'BNQ-STR01', mult: 0.1 }
+        'Wedding Banquet': [
+          { sku: 'BNQ-001', mult: 1 },
+          { sku: 'BNQ-025', mult: 0.1 },
+          { sku: 'BNQ-057', mult: 0.1 }
         ],
         'Custom Package': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
+          { sku: 'BNQ-001', mult: 1 },
+          { sku: 'BNQ-025', mult: 0.1 }
         ]
       };
 
-      const rules = ratios[pkg] || ratios['Half Day Meeting'];
-      rules.forEach(r => {
-        const item = inventory.find(i => i.sku === r.sku);
+      const rules = rulesByPackage[pkg] || rulesByPackage['Half Day Meeting'];
+      rules.forEach(rule => {
+        const item = inventory.find(i => i.sku === rule.sku);
         if (item) {
-          const qty = Math.max(1, Math.ceil(pax * r.mult));
+          const qty = Math.max(1, Math.ceil(pax * rule.mult));
           addSupplyRow(item.id, qty);
         }
       });
 
       recalculateEventTotals();
-      showToast(`Rasio standar ${pkg} untuk ${pax} Pax berhasil diisi!`, 'info');
+      showToast(`Standard supplies for ${pkg} (${pax} Pax) populated.`, 'info');
     }
 
-    function addSupplyRow(selectedItemId = '', qty = 1) {
+    function addSupplyRow(selectedItemId = '', qty = 1, customName = '', customUnitCost = 0) {
       const tbody = document.getElementById('eventSuppliesRows');
       const tr = document.createElement('tr');
       tr.className = 'supply-row';
 
-      const optionsHtml = inventory.map(item => {
-        const selected = item.id === selectedItemId ? 'selected' : '';
-        return `<option value="${item.id}" ${selected}>[${item.sku}] ${item.name} (${item.unit})</option>`;
-      }).join('');
+      const isCustomInit = selectedItemId === 'CUSTOM';
+      const optionsHtml =
+        inventory.map(item => {
+          const selected = item.id === selectedItemId ? 'selected' : '';
+          return `<option value="${item.id}" ${selected}>[${item.sku}] ${item.name} (${item.unit})</option>`;
+        }).join('') +
+        `<option value="CUSTOM" ${isCustomInit ? 'selected' : ''}>+ Custom Amenity (Type Name & Cost)</option>`;
 
       tr.innerHTML = `
-        <td class="py-2 px-3">
+        <td class="py-2 px-3 space-y-1.5">
           <select onchange="onSupplyRowItemChange(this)" class="supply-item-select w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
             ${optionsHtml}
           </select>
+          <div class="custom-supply-fields ${isCustomInit ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <input type="text" value="${customName}" placeholder="Custom item name..." class="supply-custom-name px-2.5 py-1.5 text-xs border border-amber-400 rounded-lg focus:outline-none">
+            <input type="number" min="0" step="100" value="${customUnitCost}" oninput="recalculateEventTotals()" placeholder="Unit cost (IDR)" class="supply-custom-cost px-2.5 py-1.5 text-xs border border-amber-400 rounded-lg focus:outline-none">
+          </div>
         </td>
         <td class="py-2 px-3 text-center">
-          <span class="supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">0</span>
+          <span class="supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">-</span>
         </td>
         <td class="py-2 px-3">
           <input type="number" min="1" value="${qty}" oninput="recalculateEventTotals()" class="supply-qty-input w-full px-2.5 py-1.5 text-sm text-center font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
         </td>
-        <td class="py-2 px-3 text-right text-xs text-slate-600 supply-unit-cost">Rp 0</td>
-        <td class="py-2 px-3 text-right font-bold text-slate-900 supply-subtotal">Rp 0</td>
+        <td class="py-2 px-3 text-right text-xs text-slate-600 supply-unit-cost">IDR 0</td>
+        <td class="py-2 px-3 text-right font-bold text-slate-900 supply-subtotal">IDR 0</td>
         <td class="py-2 px-3 text-center">
           <button type="button" onclick="this.closest('tr').remove(); recalculateEventTotals();" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -1706,14 +1839,24 @@
 
     function onSupplyRowItemChange(selectEl) {
       const tr = selectEl.closest('tr');
-      const item = inventory.find(i => i.id === selectEl.value);
-      if (item) {
-        const stockBadge = tr.querySelector('.supply-stock-badge');
-        stockBadge.textContent = `${item.stock} ${item.unit}`;
-        stockBadge.className = item.stock < item.par
-          ? 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-amber-100 text-amber-800'
-          : 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-700';
-        tr.querySelector('.supply-unit-cost').textContent = formatIDR(item.cost);
+      const customFields = tr.querySelector('.custom-supply-fields');
+      const stockBadge = tr.querySelector('.supply-stock-badge');
+
+      if (selectEl.value === 'CUSTOM') {
+        customFields.classList.remove('hidden');
+        customFields.classList.add('grid');
+        stockBadge.textContent = 'Custom';
+        stockBadge.className = 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-amber-100 text-amber-800';
+      } else {
+        customFields.classList.add('hidden');
+        customFields.classList.remove('grid');
+        const item = inventory.find(i => i.id === selectEl.value);
+        if (item) {
+          stockBadge.textContent = `${item.stock} ${item.unit}`;
+          stockBadge.className = item.stock < item.par
+            ? 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-amber-100 text-amber-800'
+            : 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-700';
+        }
       }
       recalculateEventTotals();
     }
@@ -1726,12 +1869,20 @@
 
       let suppliesTotal = 0;
       document.querySelectorAll('.supply-row').forEach(tr => {
-        const itemId = tr.querySelector('.supply-item-select').value;
+        const val = tr.querySelector('.supply-item-select').value;
         const qty = Number(tr.querySelector('.supply-qty-input').value) || 0;
-        const item = inventory.find(i => i.id === itemId);
-        const unitCost = item ? item.cost : 0;
+        let unitCost = 0;
+
+        if (val === 'CUSTOM') {
+          unitCost = Number(tr.querySelector('.supply-custom-cost').value) || 0;
+        } else {
+          const item = inventory.find(i => i.id === val);
+          unitCost = item ? item.cost : 0;
+        }
+
         const sub = qty * unitCost;
         suppliesTotal += sub;
+        tr.querySelector('.supply-unit-cost').textContent = formatIDR(unitCost);
         tr.querySelector('.supply-subtotal').textContent = formatIDR(sub);
       });
 
@@ -1749,48 +1900,52 @@
       e.preventDefault();
       const editId = document.getElementById('editEventId').value;
 
-      // Collect Staff (Preset + Custom if toggled)
       const selectedStaff = [];
       document.querySelectorAll('.staff-cb:checked').forEach(cb => selectedStaff.push(cb.value));
-      const isCustomChecked = document.getElementById('staffCustomToggle').checked;
-      const customStaffRaw = document.getElementById('evCustomStaff').value.trim();
-      if (isCustomChecked && customStaffRaw) {
-        customStaffRaw.split(',').forEach(s => {
+      if (document.getElementById('staffCustomToggle').checked) {
+        document.getElementById('evCustomStaff').value.split(',').forEach(s => {
           if (s.trim()) selectedStaff.push(s.trim());
         });
       }
 
-      // Collect Supplies
       const supplies = [];
       document.querySelectorAll('.supply-row').forEach(tr => {
-        const itemId = tr.querySelector('.supply-item-select').value;
+        const val = tr.querySelector('.supply-item-select').value;
         const qty = Number(tr.querySelector('.supply-qty-input').value) || 0;
-        const item = inventory.find(i => i.id === itemId);
-        if (item && qty > 0) {
-          supplies.push({ itemId: item.id, qty, unitCost: item.cost });
+        if (qty <= 0) return;
+
+        if (val === 'CUSTOM') {
+          const cName = tr.querySelector('.supply-custom-name').value.trim() || 'Custom Supply Item';
+          const cCost = Number(tr.querySelector('.supply-custom-cost').value) || 0;
+          supplies.push({ itemId: null, customName: cName, customCategory: 'Custom Amenities', customUnit: 'Pcs', qty, unitCost: cCost });
+        } else {
+          const item = inventory.find(i => i.id === val);
+          if (item) {
+            supplies.push({ itemId: item.id, qty, unitCost: item.cost });
+          }
         }
       });
 
-      // If Editing, first restore old event's inventory stock
       if (editId) {
         const oldEvent = events.find(ev => ev.id === editId);
         if (oldEvent) {
           (oldEvent.supplies || []).forEach(s => {
-            const invItem = inventory.find(i => i.id === s.itemId);
-            if (invItem) invItem.stock += Number(s.qty);
+            if (s.itemId) {
+              const invItem = inventory.find(i => i.id === s.itemId);
+              if (invItem) invItem.stock += Number(s.qty);
+            }
           });
         }
       }
 
-      // Deduct new supplies from Master Inventory
       supplies.forEach(s => {
-        const invItem = inventory.find(i => i.id === s.itemId);
-        if (invItem) {
-          invItem.stock = Math.max(0, invItem.stock - Number(s.qty));
+        if (s.itemId) {
+          const invItem = inventory.find(i => i.id === s.itemId);
+          if (invItem) invItem.stock = Math.max(0, invItem.stock - Number(s.qty));
         }
       });
 
-      const eventPayload = {
+      const payload = {
         id: editId || 'ev-' + Date.now(),
         name: document.getElementById('evName').value.trim(),
         company: document.getElementById('evCompany').value.trim(),
@@ -1806,23 +1961,19 @@
 
       if (editId) {
         const idx = events.findIndex(ev => ev.id === editId);
-        events[idx] = eventPayload;
-        showToast('Event diperbarui & stok Master Inventory disesuaikan!', 'success');
+        events[idx] = payload;
+        showToast('Banquet event updated & Master Inventory stock adjusted.', 'success');
       } else {
-        events.push(eventPayload);
-        showToast('Event berhasil disimpan & stok Master Inventory otomatis terpotong!', 'success');
+        events.push(payload);
+        showToast('Banquet event saved & Master Inventory stock deducted automatically.', 'success');
       }
 
       saveState();
       closeEventModal();
       refreshAllViews();
 
-      // TRIGGER POP-UP SR IF ANY ITEM DROPPED BELOW PAR STOCK!
-      const lowItems = getLowStockItems();
-      if (lowItems.length > 0) {
-        setTimeout(() => {
-          openSRAutoModal();
-        }, 450);
+      if (getLowStockItems().length > 0) {
+        setTimeout(() => openSRModal(), 450);
       }
     }
 
@@ -1830,17 +1981,19 @@
       const ev = events.find(e => e.id === eventId);
       if (!ev) return;
       (ev.supplies || []).forEach(s => {
-        const invItem = inventory.find(i => i.id === s.itemId);
-        if (invItem) invItem.stock += Number(s.qty);
+        if (s.itemId) {
+          const invItem = inventory.find(i => i.id === s.itemId);
+          if (invItem) invItem.stock += Number(s.qty);
+        }
       });
       events = events.filter(e => e.id !== eventId);
       saveState();
       refreshAllViews();
-      showToast(`Event "${ev.name}" dihapus & stok barang dikembalikan ke gudang.`, 'info');
+      showToast(`Deleted "${ev.name}" and restored inventory stock.`, 'info');
     }
 
     // =========================================================================
-    // 7. MASTER INVENTORY CRUD (DESKTOP TABLE + MOBILE CARDS)
+    // 7. MASTER INVENTORY CRUD & CUSTOM ITEMS
     // =========================================================================
     function renderInventoryTable() {
       const search = (document.getElementById('invSearch').value || '').toLowerCase();
@@ -1859,17 +2012,16 @@
       const mobileContainer = document.getElementById('inventoryMobileCards');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Tidak ada item inventory ditemukan.</td></tr>`;
-        mobileContainer.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm border border-slate-200">Tidak ada item inventory ditemukan.</div>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No inventory items match your filter.</td></tr>`;
+        mobileContainer.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm border border-slate-200">No inventory items match your filter.</div>`;
         return;
       }
 
-      // Desktop Rows
       tbody.innerHTML = filtered.map(item => {
         const isLow = item.stock < item.par;
         const statusBadge = isLow
           ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 animate-pulse">Low Stock (SR)</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Stok Aman</span>`;
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Healthy</span>`;
 
         return `
           <tr class="${isLow ? 'bg-amber-50/40' : 'hover:bg-slate-50/80'} transition">
@@ -1882,10 +2034,10 @@
             </td>
             <td class="py-3.5 px-4 text-right font-semibold text-slate-700">${formatIDR(item.cost)} / ${item.unit}</td>
             <td class="py-3.5 px-4 text-center">
-              <span class="text-base font-extrabold ${isLow ? 'text-amber-600' : 'text-slate-900'}">${item.stock.toLocaleString('id-ID')}</span>
+              <span class="text-base font-extrabold ${isLow ? 'text-amber-600' : 'text-slate-900'}">${item.stock.toLocaleString('en-US')}</span>
               <span class="text-xs text-slate-500">${item.unit}</span>
             </td>
-            <td class="py-3.5 px-4 text-center text-xs font-semibold text-slate-600">${item.par.toLocaleString('id-ID')} ${item.unit}</td>
+            <td class="py-3.5 px-4 text-center text-xs font-semibold text-slate-600">${item.par.toLocaleString('en-US')} ${item.unit}</td>
             <td class="py-3.5 px-4 text-right font-bold text-slate-900">${formatIDR(item.stock * item.cost)}</td>
             <td class="py-3.5 px-4 text-center">${statusBadge}</td>
             <td class="py-3.5 px-4 text-center">
@@ -1893,7 +2045,7 @@
                 <button onclick="openInventoryModal('${item.id}')" title="Edit Item" class="p-2 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-[#0F4C81] transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </button>
-                <button onclick="deleteInventoryItem('${item.id}')" title="Hapus Item" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition">
+                <button onclick="deleteInventoryItem('${item.id}')" title="Delete Item" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1902,7 +2054,6 @@
         `;
       }).join('');
 
-      // Mobile Cards (< 768px)
       mobileContainer.innerHTML = filtered.map(item => {
         const isLow = item.stock < item.par;
         return `
@@ -1913,12 +2064,12 @@
                 <h4 class="font-extrabold text-slate-900 text-sm">${item.name}</h4>
               </div>
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${isLow ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">
-                ${isLow ? 'Low Stock' : 'Aman'}
+                ${isLow ? 'Low Stock' : 'Healthy'}
               </span>
             </div>
             <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl text-xs text-center">
               <div>
-                <span class="text-slate-400 block">Stok</span>
+                <span class="text-slate-400 block">Stock</span>
                 <span class="font-extrabold ${isLow ? 'text-amber-600' : 'text-slate-900'}">${item.stock} ${item.unit}</span>
               </div>
               <div>
@@ -1931,366 +2082,10 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="openInventoryModal('${item.id}')" class="touch-btn flex-1 py-2 px-3 rounded-xl bg-[#EFF6FF] text-[#0F4C81] font-bold text-xs">Edit Stok / Harga</button>
-              <button onclick="deleteInventoryItem('${item.id}')" class="touch-btn py-2 px-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Hapus</button>
+              <button onclick="openInventoryModal('${item.id}')" class="touch-btn flex-1 py-2 px-3 rounded-xl bg-[#EFF6FF] text-[#0F4C81] font-bold text-xs">Edit Item</button>
+              <button onclick="deleteInventoryItem('${item.id}')" class="touch-btn py-2 px-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Delete</button>
             </div>
           </div>
-        `;
-      }).join('');
-    }
-
-    function openEventModal(eventId = null) {
-      const modal = document.getElementById('eventModal');
-      modal.classList.remove('hidden');
-      document.getElementById('editEventId').value = eventId || '';
-
-      if (eventId) {
-        const ev = events.find(e => e.id === eventId);
-        document.getElementById('eventModalTitle').textContent = 'Edit Event Banquet';
-        document.getElementById('evName').value = ev.name;
-        document.getElementById('evCompany').value = ev.company;
-        document.getElementById('evDate').value = ev.date;
-        document.getElementById('evVenue').value = ev.venue;
-        document.getElementById('evPackage').value = ev.package;
-        document.getElementById('evPax').value = ev.pax;
-        document.getElementById('evPrice').value = ev.pricePerPax;
-        document.getElementById('evCrewCost').value = ev.crewCost || 0;
-
-        // Staff checkboxes
-        const presetStaff = ['Nila', 'Andii', 'Saras', 'Rizky (Captain)'];
-        document.querySelectorAll('.staff-cb').forEach(cb => {
-          cb.checked = (ev.staff || []).includes(cb.value);
-        });
-        const customStaff = (ev.staff || []).filter(s => !presetStaff.includes(s));
-        document.getElementById('evCustomStaff').value = customStaff.join(', ');
-
-        // Supplies rows
-        const tbody = document.getElementById('eventSuppliesRows');
-        tbody.innerHTML = '';
-        (ev.supplies || []).forEach(s => addSupplyRow(s.itemId, s.qty));
-      } else {
-        document.getElementById('eventModalTitle').textContent = 'Input Event Banquet Baru';
-        document.getElementById('eventForm').reset();
-        document.getElementById('evDate').value = new Date().toISOString().split('T')[0];
-        document.getElementById('evPax').value = 50;
-        document.getElementById('evPrice').value = 325000;
-        document.getElementById('evCrewCost').value = 0;
-        document.getElementById('eventSuppliesRows').innerHTML = '';
-        autoFillIdealSupplies();
-      }
-      recalculateEventTotals();
-    }
-
-    function closeEventModal() {
-      document.getElementById('eventModal').classList.add('hidden');
-    }
-
-    function onPackageOrPaxChange() {
-      const pkgSelect = document.getElementById('evPackage');
-      const selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
-      const defaultPrice = selectedOption.getAttribute('data-price');
-      if (defaultPrice) {
-        document.getElementById('evPrice').value = defaultPrice;
-      }
-      recalculateEventTotals();
-    }
-
-    function autoFillIdealSupplies() {
-      const pkg = document.getElementById('evPackage').value;
-      const pax = Number(document.getElementById('evPax').value) || 0;
-      const tbody = document.getElementById('eventSuppliesRows');
-      tbody.innerHTML = '';
-
-      // Standard Hotel Banquet Consumption Ratios
-      const ratios = {
-        'Half Day Meeting': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 2 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
-        ],
-        'Full Day Meeting': [
-          { sku: 'BNQ-MW330', mult: 2 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 3 },
-          { sku: 'BNQ-FLP01', mult: 0.02 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
-        ],
-        'Full Board Meeting': [
-          { sku: 'BNQ-MW330', mult: 2 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 3 },
-          { sku: 'BNQ-TIS01', mult: 0.15 }
-        ],
-        'Full Board Residential': [
-          { sku: 'BNQ-MW600', mult: 2 },
-          { sku: 'BNQ-NTP01', mult: 1 },
-          { sku: 'BNQ-PEN01', mult: 1 },
-          { sku: 'BNQ-MNT01', mult: 4 },
-          { sku: 'BNQ-WET01', mult: 1 }
-        ],
-        'Coffee Break': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 }
-        ],
-        'Gala Dinner': [
-          { sku: 'BNQ-MW600', mult: 1 },
-          { sku: 'BNQ-WET01', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 },
-          { sku: 'BNQ-STR01', mult: 0.1 }
-        ],
-        'Wedding': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-TIS01', mult: 0.1 },
-          { sku: 'BNQ-STR01', mult: 0.1 }
-        ],
-        'Meal Box': [
-          { sku: 'BNQ-MW330', mult: 1 },
-          { sku: 'BNQ-WET01', mult: 1 }
-        ]
-      };
-
-      const rules = ratios[pkg] || ratios['Half Day Meeting'];
-      rules.forEach(r => {
-        const item = inventory.find(i => i.sku === r.sku);
-        if (item) {
-          const qty = Math.max(1, Math.ceil(pax * r.mult));
-          addSupplyRow(item.id, qty);
-        }
-      });
-
-      recalculateEventTotals();
-      showToast(`Rasio standar ${pkg} untuk ${pax} Pax berhasil diisi!`, 'info');
-    }
-
-    function addSupplyRow(selectedItemId = '', qty = 1) {
-      const tbody = document.getElementById('eventSuppliesRows');
-      const tr = document.createElement('tr');
-      tr.className = 'supply-row';
-
-      const optionsHtml = inventory.map(item => {
-        const selected = item.id === selectedItemId ? 'selected' : '';
-        return `<option value="${item.id}" ${selected}>[${item.sku}] ${item.name} (${item.unit})</option>`;
-      }).join('');
-
-      tr.innerHTML = `
-        <td class="py-2 px-3">
-          <select onchange="onSupplyRowItemChange(this)" class="supply-item-select w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-            ${optionsHtml}
-          </select>
-        </td>
-        <td class="py-2 px-3 text-center">
-          <span class="supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">0</span>
-        </td>
-        <td class="py-2 px-3">
-          <input type="number" min="1" value="${qty}" oninput="recalculateEventTotals()" class="supply-qty-input w-full px-2.5 py-1.5 text-sm text-center font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-        </td>
-        <td class="py-2 px-3 text-right text-xs text-slate-600 supply-unit-cost">Rp 0</td>
-        <td class="py-2 px-3 text-right font-bold text-slate-900 supply-subtotal">Rp 0</td>
-        <td class="py-2 px-3 text-center">
-          <button type="button" onclick="this.closest('tr').remove(); recalculateEventTotals();" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-      onSupplyRowItemChange(tr.querySelector('.supply-item-select'));
-    }
-
-    function onSupplyRowItemChange(selectEl) {
-      const tr = selectEl.closest('tr');
-      const item = inventory.find(i => i.id === selectEl.value);
-      if (item) {
-        const stockBadge = tr.querySelector('.supply-stock-badge');
-        stockBadge.textContent = `${item.stock} ${item.unit}`;
-        stockBadge.className = item.stock < item.par
-          ? 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-rose-100 text-rose-700'
-          : 'supply-stock-badge px-2 py-0.5 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-700';
-        tr.querySelector('.supply-unit-cost').textContent = formatIDR(item.cost);
-      }
-      recalculateEventTotals();
-    }
-
-    function recalculateEventTotals() {
-      const pax = Number(document.getElementById('evPax').value) || 0;
-      const price = Number(document.getElementById('evPrice').value) || 0;
-      const crewCost = Number(document.getElementById('evCrewCost').value) || 0;
-      const revenue = pax * price;
-
-      let suppliesTotal = 0;
-      document.querySelectorAll('.supply-row').forEach(tr => {
-        const itemId = tr.querySelector('.supply-item-select').value;
-        const qty = Number(tr.querySelector('.supply-qty-input').value) || 0;
-        const item = inventory.find(i => i.id === itemId);
-        const unitCost = item ? item.cost : 0;
-        const sub = qty * unitCost;
-        suppliesTotal += sub;
-        tr.querySelector('.supply-subtotal').textContent = formatIDR(sub);
-      });
-
-      const totalExpense = suppliesTotal + crewCost;
-      const ratio = revenue > 0 ? (totalExpense / revenue) * 100 : 0;
-      const net = revenue - totalExpense;
-
-      document.getElementById('modalTotalRevenue').textContent = formatIDR(revenue);
-      document.getElementById('modalTotalExpense').textContent = formatIDR(totalExpense);
-      document.getElementById('modalCostRatio').textContent = `${ratio.toFixed(2)}%`;
-      document.getElementById('modalNetProfit').textContent = formatIDR(net);
-    }
-
-    function handleSaveEvent(e) {
-      e.preventDefault();
-      const editId = document.getElementById('editEventId').value;
-
-      // Collect Staff
-      const selectedStaff = [];
-      document.querySelectorAll('.staff-cb:checked').forEach(cb => selectedStaff.push(cb.value));
-      const customStaffRaw = document.getElementById('evCustomStaff').value.trim();
-      if (customStaffRaw) {
-        customStaffRaw.split(',').forEach(s => {
-          if (s.trim()) selectedStaff.push(s.trim());
-        });
-      }
-
-      // Collect Supplies
-      const supplies = [];
-      document.querySelectorAll('.supply-row').forEach(tr => {
-        const itemId = tr.querySelector('.supply-item-select').value;
-        const qty = Number(tr.querySelector('.supply-qty-input').value) || 0;
-        const item = inventory.find(i => i.id === itemId);
-        if (item && qty > 0) {
-          supplies.push({ itemId: item.id, qty, unitCost: item.cost });
-        }
-      });
-
-      // If Editing, first restore old event's inventory stock
-      if (editId) {
-        const oldEvent = events.find(ev => ev.id === editId);
-        if (oldEvent) {
-          (oldEvent.supplies || []).forEach(s => {
-            const invItem = inventory.find(i => i.id === s.itemId);
-            if (invItem) invItem.stock += Number(s.qty);
-          });
-        }
-      }
-
-      // Deduct new supplies from Master Inventory
-      supplies.forEach(s => {
-        const invItem = inventory.find(i => i.id === s.itemId);
-        if (invItem) {
-          invItem.stock = Math.max(0, invItem.stock - Number(s.qty));
-        }
-      });
-
-      const eventPayload = {
-        id: editId || 'ev-' + Date.now(),
-        name: document.getElementById('evName').value.trim(),
-        company: document.getElementById('evCompany').value.trim(),
-        date: document.getElementById('evDate').value,
-        venue: document.getElementById('evVenue').value,
-        package: document.getElementById('evPackage').value,
-        pax: Number(document.getElementById('evPax').value),
-        pricePerPax: Number(document.getElementById('evPrice').value),
-        staff: selectedStaff,
-        crewCost: Number(document.getElementById('evCrewCost').value) || 0,
-        supplies
-      };
-
-      if (editId) {
-        const idx = events.findIndex(ev => ev.id === editId);
-        events[idx] = eventPayload;
-        showToast('Event diperbarui & stok Master Inventory disesuaikan!', 'success');
-      } else {
-        events.push(eventPayload);
-        showToast('Event berhasil disimpan & stok Master Inventory otomatis terpotong!', 'success');
-      }
-
-      saveState();
-      closeEventModal();
-      refreshAllViews();
-
-      // TRIGGER POP-UP SR IF ANY ITEM DROPPED BELOW PAR STOCK!
-      const lowItems = getLowStockItems();
-      if (lowItems.length > 0) {
-        setTimeout(() => {
-          openSRAutoModal();
-        }, 450);
-      }
-    }
-
-    function deleteEvent(eventId) {
-      const ev = events.find(e => e.id === eventId);
-      if (!ev) return;
-      // Restore stock automatically
-      (ev.supplies || []).forEach(s => {
-        const invItem = inventory.find(i => i.id === s.itemId);
-        if (invItem) invItem.stock += Number(s.qty);
-      });
-      events = events.filter(e => e.id !== eventId);
-      saveState();
-      refreshAllViews();
-      showToast(`Event "${ev.name}" dihapus & stok barang dikembalikan ke gudang.`, 'info');
-    }
-
-    // =========================================================================
-    // 7. MASTER INVENTORY CRUD
-    // =========================================================================
-    function renderInventoryTable() {
-      const search = (document.getElementById('invSearch').value || '').toLowerCase();
-      const catFilter = document.getElementById('invCategoryFilter').value;
-      const statusFilter = document.getElementById('invStatusFilter').value;
-
-      const filtered = inventory.filter(item => {
-        const matchSearch = !search || item.name.toLowerCase().includes(search) || item.sku.toLowerCase().includes(search);
-        const matchCat = catFilter === 'ALL' || item.category === catFilter;
-        const isLow = item.stock < item.par;
-        const matchStatus = statusFilter === 'ALL' || (statusFilter === 'LOW' && isLow) || (statusFilter === 'SAFE' && !isLow);
-        return matchSearch && matchCat && matchStatus;
-      });
-
-      const tbody = document.getElementById('inventoryTableBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Tidak ada item inventory ditemukan.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(item => {
-        const isLow = item.stock < item.par;
-        const statusBadge = isLow
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 animate-pulse">Low Stock (SR)</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Stok Aman</span>`;
-
-        return `
-          <tr class="${isLow ? 'bg-rose-50/40' : 'hover:bg-slate-50/80'} transition">
-            <td class="py-3.5 px-4">
-              <div class="text-xs font-bold text-amber-600">${item.sku}</div>
-              <div class="font-bold text-slate-900">${item.name}</div>
-            </td>
-            <td class="py-3.5 px-4">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${item.category}</span>
-            </td>
-            <td class="py-3.5 px-4 text-right font-semibold text-slate-700">${formatIDR(item.cost)} / ${item.unit}</td>
-            <td class="py-3.5 px-4 text-center">
-              <span class="text-base font-extrabold ${isLow ? 'text-rose-600' : 'text-slate-900'}">${item.stock.toLocaleString('id-ID')}</span>
-              <span class="text-xs text-slate-500">${item.unit}</span>
-            </td>
-            <td class="py-3.5 px-4 text-center text-xs font-semibold text-slate-600">${item.par.toLocaleString('id-ID')} ${item.unit}</td>
-            <td class="py-3.5 px-4 text-right font-bold text-slate-900">${formatIDR(item.stock * item.cost)}</td>
-            <td class="py-3.5 px-4 text-center">${statusBadge}</td>
-            <td class="py-3.5 px-4 text-center">
-              <div class="flex items-center justify-center gap-1.5">
-                <button onclick="openInventoryModal('${item.id}')" title="Edit Item" class="p-2 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                </button>
-                <button onclick="deleteInventoryItem('${item.id}')" title="Hapus Item" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                </button>
-              </div>
-            </td>
-          </tr>
         `;
       }).join('');
     }
@@ -2302,7 +2097,7 @@
 
       if (itemId) {
         const item = inventory.find(i => i.id === itemId);
-        document.getElementById('invModalTitle').textContent = 'Edit Master Inventory';
+        document.getElementById('invModalTitle').textContent = 'Edit Master Inventory Item';
         document.getElementById('invSku').value = item.sku;
         document.getElementById('invCategory').value = item.category;
         document.getElementById('invName').value = item.name;
@@ -2311,12 +2106,14 @@
         document.getElementById('invStock').value = item.stock;
         document.getElementById('invPar').value = item.par;
       } else {
-        document.getElementById('invModalTitle').textContent = 'Tambah Item Master Inventory';
+        document.getElementById('invModalTitle').textContent = 'Add Custom Inventory Item';
         document.getElementById('invSku').value = 'BNQ-' + String(inventory.length + 1).padStart(3, '0');
+        document.getElementById('invCategory').value = 'Custom Amenities';
         document.getElementById('invName').value = '';
+        document.getElementById('invUnit').value = 'Pcs';
         document.getElementById('invCost').value = '';
         document.getElementById('invStock').value = '';
-        document.getElementById('invPar').value = '';
+        document.getElementById('invPar').value = '25';
       }
     }
 
@@ -2327,7 +2124,7 @@
     function handleSaveInventoryItem(e) {
       e.preventDefault();
       const editId = document.getElementById('editInvId').value;
-      const newItem = {
+      const itemData = {
         id: editId || 'inv-' + Date.now(),
         sku: document.getElementById('invSku').value.trim(),
         category: document.getElementById('invCategory').value,
@@ -2340,19 +2137,19 @@
 
       if (editId) {
         const idx = inventory.findIndex(i => i.id === editId);
-        inventory[idx] = newItem;
-        showToast('Item Master Inventory berhasil diperbarui!', 'success');
+        inventory[idx] = itemData;
+        showToast('Inventory item updated.', 'success');
       } else {
-        inventory.push(newItem);
-        showToast('Item baru berhasil ditambahkan ke Master Inventory!', 'success');
+        inventory.unshift(itemData);
+        showToast(`Custom item "${itemData.name}" added to Master Inventory.`, 'success');
       }
 
       saveState();
       closeInventoryModal();
       refreshAllViews();
 
-      if (newItem.stock < newItem.par) {
-        setTimeout(() => openSRAutoModal(), 400);
+      if (itemData.stock < itemData.par) {
+        setTimeout(() => openSRModal(), 400);
       }
     }
 
@@ -2360,47 +2157,44 @@
       inventory = inventory.filter(i => i.id !== itemId);
       saveState();
       refreshAllViews();
-      showToast('Item dihapus dari Master Inventory.', 'info');
+      showToast('Item removed from Master Inventory.', 'info');
     }
 
     // =========================================================================
-    // 8. STORE REQUISITION (SR) AUTO POP-UP & STOCK OPNAME RECONCILIATION
+    // 8. STORE REQUISITION (SR) STOCK ADDITION & STOCK OPNAME
     // =========================================================================
-    function openSRAutoModal(includeAllItems = false) {
-      const modal = document.getElementById('srAutoModal');
+    function openSRModal(includeAllItems = false) {
+      const modal = document.getElementById('srModal');
       modal.classList.remove('hidden');
+      document.getElementById('srSearchInput').value = '';
 
       const seq = String(storeRequisitions.length + 1).padStart(3, '0');
       const ym = new Date().toISOString().slice(0, 7).replace('-', '');
       document.getElementById('srNumberInput').value = `SR-BNQ-${ym}-${seq}`;
 
-      const targetItems = includeAllItems ? inventory : getLowStockItems();
+      const lowItems = getLowStockItems();
+      const listToShow = includeAllItems ? inventory : (lowItems.length > 0 ? lowItems : inventory.slice(0, 10));
       const tbody = document.getElementById('srModalItemsBody');
 
-      if (targetItems.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-500 text-xs">Semua stok item berada di atas batas Par Level.</td></tr>`;
-        document.getElementById('srModalTotalCost').textContent = 'Rp 0';
-        return;
-      }
-
-      tbody.innerHTML = targetItems.map(item => {
-        const recommendedQty = Math.max(item.par, (item.par * 2) - item.stock);
+      tbody.innerHTML = listToShow.map(item => {
+        const isLow = item.stock < item.par;
+        const recommendedQty = isLow ? Math.max(item.par, (item.par * 2) - item.stock) : 0;
         return `
-          <tr class="sr-item-row" data-item-id="${item.id}">
+          <tr class="sr-item-row" data-item-id="${item.id}" data-search="${(item.name + ' ' + item.sku).toLowerCase()}">
             <td class="py-2.5 px-3">
               <div class="font-bold text-slate-900 text-xs sm:text-sm">${item.name}</div>
               <div class="text-[11px] text-slate-500">${item.sku} • ${formatIDR(item.cost)}/${item.unit}</div>
             </td>
             <td class="py-2.5 px-3 text-center">
-              <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${item.stock < item.par ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">
+              <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${isLow ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">
                 ${item.stock} / ${item.par} ${item.unit}
               </span>
             </td>
             <td class="py-2.5 px-3">
-              <input type="number" min="0" value="${item.stock < item.par ? recommendedQty : 0}" oninput="recalcSRModalTotal()" class="sr-order-qty w-full px-2.5 py-1.5 text-sm text-center font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+              <input type="number" min="0" value="${recommendedQty}" oninput="recalcSRModalTotal()" class="sr-order-qty w-full px-2.5 py-1.5 text-sm text-center font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
             </td>
             <td class="py-2.5 px-3 text-right font-bold text-slate-900 sr-row-cost">
-              ${formatIDR((item.stock < item.par ? recommendedQty : 0) * item.cost)}
+              ${formatIDR(recommendedQty * item.cost)}
             </td>
           </tr>
         `;
@@ -2409,8 +2203,21 @@
       recalcSRModalTotal();
     }
 
-    function closeSRAutoModal() {
-      document.getElementById('srAutoModal').classList.add('hidden');
+    function addSRCustomLine() {
+      openSRModal(true);
+      document.getElementById('srSearchInput').focus();
+    }
+
+    function filterSRModalRows() {
+      const q = (document.getElementById('srSearchInput').value || '').toLowerCase();
+      document.querySelectorAll('.sr-item-row').forEach(row => {
+        const hay = row.getAttribute('data-search') || '';
+        row.classList.toggle('hidden', q && !hay.includes(q));
+      });
+    }
+
+    function closeSRModal() {
+      document.getElementById('srModal').classList.add('hidden');
     }
 
     function recalcSRModalTotal() {
@@ -2428,7 +2235,8 @@
 
     function submitStoreRequisition() {
       const srNumber = document.getElementById('srNumberInput').value;
-      const requester = document.getElementById('srRequesterInput').value.trim() || 'Banquet Admin';
+      const requester = document.getElementById('srRequesterInput').value.trim() || 'Banquet PIC';
+      const addNow = document.getElementById('srImmediateAddSelect').value === 'true';
       const items = [];
 
       document.querySelectorAll('.sr-item-row').forEach(row => {
@@ -2443,11 +2251,14 @@
             qty,
             unitCost: item.cost
           });
+          if (addNow) {
+            item.stock += qty;
+          }
         }
       });
 
       if (items.length === 0) {
-        showToast('Masukkan minimal 1 item dengan kuantitas > 0 untuk membuat SR.', 'warning');
+        showToast('Enter at least one item with order quantity > 0.', 'warning');
         return;
       }
 
@@ -2456,15 +2267,19 @@
         srNumber,
         date: new Date().toISOString().split('T')[0],
         requester,
-        status: 'Pending',
+        status: addNow ? 'Received' : 'Pending',
         items
       });
 
       saveState();
-      closeSRAutoModal();
+      closeSRModal();
       refreshAllViews();
-      switchTab('sr');
-      showToast(`Dokumen ${srNumber} berhasil diterbitkan!`, 'success');
+      showToast(
+        addNow
+          ? `${srNumber} submitted & ${items.length} item(s) added directly to Master Inventory!`
+          : `${srNumber} saved as Pending. Click "Receive Stock" in SR Log when delivered.`,
+        'success'
+      );
     }
 
     function receiveSRItems(srId) {
@@ -2481,19 +2296,19 @@
       sr.status = 'Received';
       saveState();
       refreshAllViews();
-      showToast(`Barang dari ${sr.srNumber} telah diterima & ditambahkan ke Master Inventory!`, 'success');
+      showToast(`Stock from ${sr.srNumber} added into Master Inventory!`, 'success');
     }
 
     function renderSRTable() {
       const tbody = document.getElementById('srTableBody');
       if (storeRequisitions.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada dokumen Store Requisition.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No Store Requisitions recorded yet.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = storeRequisitions.map(sr => {
         const totalCost = sr.items.reduce((sum, i) => sum + (i.qty * i.unitCost), 0);
-        const itemSummary = sr.items.map(i => `${i.name} (${i.qty} ${i.unit})`).join(', ');
+        const itemSummary = sr.items.map(i => `${i.name} (+${i.qty} ${i.unit})`).join(', ');
         const isPending = sr.status === 'Pending';
 
         return `
@@ -2513,10 +2328,10 @@
               <div class="flex items-center justify-center gap-1.5">
                 ${isPending ? `
                   <button onclick="receiveSRItems('${sr.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
-                    Terima Barang
+                    Receive Stock
                   </button>
                 ` : ''}
-                <button onclick="printSRVoucher('${sr.id}')" title="Print Voucher SR" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                <button onclick="printSRVoucher('${sr.id}')" title="Print SR Voucher" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 </button>
               </div>
@@ -2526,18 +2341,20 @@
       }).join('');
     }
 
-    // Stock Opname Reconciliation List
     function renderOpnameList() {
+      const q = (document.getElementById('opnameFilterInput').value || '').toLowerCase();
       const container = document.getElementById('opnameListContainer');
-      container.innerHTML = inventory.map(item => `
+      const list = inventory.filter(i => !q || i.name.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q));
+
+      container.innerHTML = list.map(item => `
         <div class="p-3 flex items-center justify-between gap-3 bg-white hover:bg-slate-50">
           <div class="min-w-0 flex-1">
             <div class="text-xs font-bold text-slate-900 truncate">${item.name}</div>
-            <div class="text-[11px] text-slate-500">Sistem: <span class="font-bold text-slate-700">${item.stock}</span> | Min Par: <span class="font-bold text-amber-600">${item.par}</span> ${item.unit}</div>
+            <div class="text-[11px] text-slate-500">System: <span class="font-bold text-slate-700">${item.stock}</span> | Min Par: <span class="font-bold text-amber-600">${item.par}</span> ${item.unit}</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <label class="text-[10px] font-semibold text-slate-400 uppercase">Fisik:</label>
-            <input type="number" min="0" value="${item.stock}" data-inv-id="${item.id}" oninput="updateOpnameVariancePreview()" class="opname-physical-input w-20 px-2.5 py-1.5 text-sm text-center font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <label class="text-[10px] font-semibold text-slate-400 uppercase">Physical:</label>
+            <input type="number" min="0" value="${item.stock}" data-inv-id="${item.id}" oninput="updateOpnameVariancePreview()" class="opname-physical-input w-20 px-2.5 py-1.5 text-sm text-center font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
           </div>
         </div>
       `).join('');
@@ -2551,7 +2368,7 @@
         const item = inventory.find(i => i.id === id);
         if (item && Number(inp.value) !== item.stock) diffCount++;
       });
-      document.getElementById('opnameVarianceSummary').textContent = `${diffCount} item berubah`;
+      document.getElementById('opnameVarianceSummary').textContent = `${diffCount} item(s) changed`;
     }
 
     function saveStockOpname() {
@@ -2565,15 +2382,15 @@
 
       saveState();
       refreshAllViews();
-      showToast('Hasil Stock Opname fisik berhasil disinkronkan ke Master Inventory!', 'success');
+      showToast('Physical Stock Opname synced to Master Inventory.', 'success');
 
       if (getLowStockItems().length > 0) {
-        setTimeout(() => openSRAutoModal(), 400);
+        setTimeout(() => openSRModal(), 400);
       }
     }
 
     // =========================================================================
-    // 9. PRINT OFFICIAL SR VOUCHER & EXECUTIVE REPORT + CSV EXPORT
+    // 9. PRINTING & CSV EXPORT
     // =========================================================================
     function printSRVoucher(srId) {
       const sr = storeRequisitions.find(s => s.id === srId);
@@ -2592,7 +2409,7 @@
             <div style="text-align: right;">
               <h2 style="font-size: 18px; font-weight: 800; color: #0F4C81; margin: 0;">STORE REQUISITION (SR)</h2>
               <p style="font-size: 12px; font-weight: 700; margin: 2px 0;">No: ${sr.srNumber}</p>
-              <p style="font-size: 12px; margin: 0;">Tanggal: ${sr.date}</p>
+              <p style="font-size: 12px; margin: 0;">Date: ${sr.date}</p>
             </div>
           </div>
 
@@ -2601,12 +2418,12 @@
           <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px;">
             <thead>
               <tr style="background: #EFF6FF; border-top: 1px solid #BFDBFE; border-bottom: 1px solid #BFDBFE;">
-                <th style="padding: 8px; text-align: left;">No</th>
-                <th style="padding: 8px; text-align: left;">Deskripsi Barang</th>
-                <th style="padding: 8px; text-align: center;">Satuan</th>
-                <th style="padding: 8px; text-align: center;">Qty Diminta</th>
+                <th style="padding: 8px; text-align: left;">#</th>
+                <th style="padding: 8px; text-align: left;">Item Description</th>
+                <th style="padding: 8px; text-align: center;">Unit</th>
+                <th style="padding: 8px; text-align: center;">Order Qty</th>
                 <th style="padding: 8px; text-align: right;">Unit Cost</th>
-                <th style="padding: 8px; text-align: right;">Total Estimasi</th>
+                <th style="padding: 8px; text-align: right;">Total Cost</th>
               </tr>
             </thead>
             <tbody>
@@ -2623,7 +2440,7 @@
             </tbody>
             <tfoot>
               <tr style="background: #f8fafc; font-weight: 800;">
-                <td colspan="5" style="padding: 10px; text-align: right;">TOTAL ESTIMASI REQUISITION:</td>
+                <td colspan="5" style="padding: 10px; text-align: right;">TOTAL ESTIMATED SR:</td>
                 <td style="padding: 10px; text-align: right;">${formatIDR(total)}</td>
               </tr>
             </tfoot>
@@ -2631,16 +2448,16 @@
 
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; margin-top: 48px; font-size: 12px;">
             <div>
-              <p style="margin-bottom: 56px;">Prepared by Staff,</p>
+              <p style="margin-bottom: 56px;">Prepared by,</p>
               <div style="border-top: 1px solid #0f172a; padding-top: 4px; font-weight: 700;">${sr.requester}</div>
             </div>
             <div>
-              <p style="margin-bottom: 56px;">Checked by Cost Control,</p>
+              <p style="margin-bottom: 56px;">Checked by,</p>
               <div style="border-top: 1px solid #0f172a; padding-top: 4px; font-weight: 700;">Cost Control Officer</div>
             </div>
             <div>
               <p style="margin-bottom: 56px;">Approved by,</p>
-              <div style="border-top: 1px solid #0f172a; padding-top: 4px; font-weight: 700;">F&B Manager / Executive Chef</div>
+              <div style="border-top: 1px solid #0f172a; padding-top: 4px; font-weight: 700;">F&B / Banquet Manager</div>
             </div>
           </div>
         </div>
@@ -2674,12 +2491,12 @@
       printArea.innerHTML = `
         <div style="font-family: Inter, sans-serif; color: #0f172a;">
           <h1 style="font-size: 18px; font-weight: 800; margin-bottom: 2px;">EXECUTIVE BANQUET EXPENSE & REVENUE REPORT</h1>
-          <p style="font-size: 12px; color: #475569; margin-bottom: 16px;">Platinum Hotel & Convention Hall Balikpapan • Dicetak: ${new Date().toLocaleDateString('id-ID')}</p>
+          <p style="font-size: 12px; color: #475569; margin-bottom: 16px;">Platinum Hotel & Convention Hall Balikpapan • Printed: ${new Date().toLocaleDateString('en-US')}</p>
           <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
             <thead>
               <tr style="background: #f1f5f9; border-top: 1px solid #94a3b8; border-bottom: 1px solid #94a3b8;">
-                <th style="padding: 6px; text-align: left;">Tanggal</th>
-                <th style="padding: 6px; text-align: left;">Perusahaan</th>
+                <th style="padding: 6px; text-align: left;">Date</th>
+                <th style="padding: 6px; text-align: left;">Company</th>
                 <th style="padding: 6px; text-align: left;">Venue & Package</th>
                 <th style="padding: 6px; text-align: center;">Pax</th>
                 <th style="padding: 6px; text-align: right;">Revenue</th>
@@ -2704,7 +2521,7 @@
     }
 
     function exportAllCSV() {
-      let csv = 'Tanggal,Event,Perusahaan,Venue,Package,Pax,Harga_Pax,Revenue,Supplies_Cost,Crew_Cost,Total_Expense,Cost_Ratio_Pct,Staff_PIC\n';
+      let csv = 'Date,Event,Company,Venue,Package,Pax,Price_Per_Pax,Revenue,Supplies_Cost,Crew_Cost,Total_Expense,Cost_Ratio_Pct,Staff_PIC\n';
       events.forEach(ev => {
         const fin = calculateEventFinancials(ev);
         csv += `"${ev.date}","${ev.name}","${ev.company}","${ev.venue}","${ev.package}",${ev.pax},${ev.pricePerPax},${fin.revenue},${fin.suppliesCost},${ev.crewCost || 0},${fin.totalExpense},${fin.costRatio.toFixed(2)},"${(ev.staff || []).join('; ')}"\n`;
@@ -2717,13 +2534,14 @@
       a.download = `Banquet_Expense_Report_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File CSV Laporan Banquet berhasil diunduh!', 'success');
+      showToast('Banquet expense CSV report exported.', 'success');
     }
 
     // =========================================================================
     // 10. INITIALIZATION
     // =========================================================================
     function refreshAllViews() {
+      populateVenueDropdowns();
       updateGlobalBadges();
       renderDashboard();
       renderEventsTable();
@@ -2739,4 +2557,3 @@
   </script>
 </body>
 </html>
-```
