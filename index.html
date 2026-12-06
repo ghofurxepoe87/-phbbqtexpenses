@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Banquet Expense & Inventory Control — Platinum Hotel Balikpapan</title>
 
-  <!-- Favicon (Memuat favicon.jpg sesuai aset Platinum + fallback SVG inline) -->
-  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-  <link rel="shortcut icon" href="favicon.jpg" />
+  <!-- Favicon SVG Data-URI Utama (Langsung muncul di semua browser tanpa tergantung file eksternal) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Cpath d='M32 10L54 32L32 54L10 32L32 10Z' fill='none' stroke='%23c5a059' stroke-width='4.5'/%3E%3Cpath d='M32 19L45 32L32 45L19 32L32 19Z' fill='%23c5a059'/%3E%3C/svg%3E" />
+  <link rel="alternate icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="apple-touch-icon" href="Logo.png" />
-  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230b2545'/%3E%3Cpath d='M18 7L29 18L18 29L7 18L18 7Z' fill='none' stroke='%23c5a059' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%23c5a059'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,10 +33,7 @@
       --danger-bg: #fee2e2;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -45,12 +41,10 @@
       font-weight: 400;
       background-color: var(--bg-page);
       color: var(--text-main);
-      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     }
 
-    @media (min-width: 768px) {
-      body { padding-bottom: 40px; }
-    }
+    @media (min-width: 768px) { body { padding-bottom: 40px; } }
 
     /* ================= HEADER RESPONSIVE ================= */
     .app-header {
@@ -64,7 +58,7 @@
     }
 
     .header-container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -93,35 +87,12 @@
       display: block;
     }
 
-    .logo-fallback {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--navy-dark);
-    }
-
+    .logo-fallback { display: flex; align-items: center; gap: 8px; color: var(--navy-dark); }
     .logo-fallback-text { line-height: 1.1; }
-    .logo-fallback-text strong {
-      display: block;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      color: var(--navy-dark);
-    }
-    .logo-fallback-text span {
-      display: block;
-      font-size: 7px;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      color: #7c5e24;
-    }
+    .logo-fallback-text strong { display: block; font-size: 13px; letter-spacing: 1.5px; color: var(--navy-dark); }
+    .logo-fallback-text span { display: block; font-size: 7px; font-weight: 600; letter-spacing: 0.6px; color: #7c5e24; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      order: 2;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 6px; order: 2; flex-shrink: 0; }
 
     .lang-toggle {
       display: inline-flex;
@@ -143,10 +114,7 @@
       cursor: pointer;
     }
 
-    .lang-btn.active {
-      background: #ffffff;
-      color: var(--navy-dark);
-    }
+    .lang-btn.active { background: #ffffff; color: var(--navy-dark); }
 
     .icon-btn {
       width: 36px;
@@ -161,8 +129,6 @@
       cursor: pointer;
       font-size: 15px;
     }
-
-    .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
 
     .header-title-block {
       width: 100%;
@@ -180,25 +146,14 @@
       margin: 0 0 2px 0;
     }
 
-    .app-main-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0;
-      color: #ffffff;
-    }
+    .app-main-title { font-size: 15px; font-weight: 700; margin: 0; color: #ffffff; }
 
     @media (min-width: 768px) {
       .app-header { padding: 14px 24px; }
       .header-container { flex-wrap: nowrap; gap: 18px; }
       .header-brand-logo { height: 54px; order: 1; }
       .header-brand-logo img { height: 40px; }
-      .header-title-block {
-        width: auto;
-        flex: 1;
-        order: 2;
-        border-top: none;
-        padding-top: 0;
-      }
+      .header-title-block { width: auto; flex: 1; order: 2; border-top: none; padding-top: 0; }
       .app-main-title { font-size: 20px; }
       .header-actions { order: 3; gap: 8px; }
       .icon-btn { width: 40px; height: 40px; }
@@ -222,7 +177,7 @@
     @media (min-width: 768px) {
       .nav-bar {
         position: static;
-        max-width: 1280px;
+        max-width: 1320px;
         margin: 16px auto 0 auto;
         border-radius: 12px;
         border: 1px solid var(--border);
@@ -251,20 +206,10 @@
     }
 
     @media (min-width: 768px) {
-      .nav-item {
-        flex: 0 1 auto;
-        flex-direction: row;
-        font-size: 13px;
-        padding: 10px 18px;
-        gap: 8px;
-      }
+      .nav-item { flex: 0 1 auto; flex-direction: row; font-size: 13px; padding: 10px 18px; gap: 8px; }
     }
 
-    .nav-item.active {
-      color: var(--navy-mid);
-      background: #eff6ff;
-      font-weight: 700;
-    }
+    .nav-item.active { color: var(--navy-mid); background: #eff6ff; font-weight: 700; }
 
     .nav-badge {
       background: var(--danger);
@@ -276,11 +221,7 @@
     }
 
     /* ================= CONTAINER & FILTER ================= */
-    .main-wrapper {
-      max-width: 1280px;
-      margin: 14px auto;
-      padding: 0 14px;
-    }
+    .main-wrapper { max-width: 1320px; margin: 14px auto; padding: 0 14px; }
 
     .card {
       background: var(--card-bg);
@@ -291,12 +232,7 @@
       margin-bottom: 16px;
     }
 
-    .filter-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .filter-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
 
     .trace-badge {
       background: #f1f5f9;
@@ -309,52 +245,21 @@
       letter-spacing: 0.6px;
     }
 
-    .filter-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin: 0 0 2px 0;
-    }
+    .filter-title { font-size: 13px; font-weight: 700; margin: 0 0 2px 0; }
+    .filter-desc { font-size: 12px; color: var(--text-muted); margin: 0; }
 
-    .filter-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (min-width: 768px) { .filter-grid { grid-template-columns: repeat(4, 1fr) auto; align-items: end; } }
 
-    .filter-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .filter-grid {
-        grid-template-columns: repeat(4, 1fr) auto;
-        align-items: end;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .form-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .form-label { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
 
     .form-control {
       width: 100%;
-      min-height: 42px;
-      padding: 8px 10px;
+      min-height: 40px;
+      padding: 7px 10px;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text-main);
       background: #ffffff;
@@ -362,14 +267,12 @@
       border-radius: 9px;
     }
 
-    @media (min-width: 768px) {
-      .form-control { font-size: 13px; }
-    }
+    @media (min-width: 768px) { .form-control { font-size: 13px; } }
 
     /* ================= BUTTONS ================= */
     .btn {
-      min-height: 42px;
-      padding: 9px 16px;
+      min-height: 40px;
+      padding: 8px 15px;
       border-radius: 9px;
       font-family: inherit;
       font-size: 13px;
@@ -387,7 +290,8 @@
     .btn-gold { background: var(--gold); color: #ffffff; }
     .btn-outline { background: #f8fafc; border-color: var(--border); color: var(--text-main); }
     .btn-success { background: var(--success); color: #ffffff; }
-    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 11px; }
 
     .btn-reset { grid-column: 1 / -1; }
     @media (min-width: 768px) { .btn-reset { grid-column: auto; } }
@@ -396,89 +300,24 @@
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .section-title { font-size: 18px; font-weight: 700; margin: 0 0 3px 0; }
+    .section-sub { font-size: 12px; color: var(--text-muted); margin: 0; }
 
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 3px 0;
-    }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
 
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .kpi-card { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+    .kpi-value { font-size: 18px; font-weight: 700; color: var(--navy-dark); }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .charts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (min-width: 900px) { .charts-grid { grid-template-columns: 1.5fr 1fr; } }
+    .chart-box { position: relative; height: 250px; width: 100%; }
 
-    @media (min-width: 768px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    }
-
-    .kpi-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 900px) {
-      .charts-grid { grid-template-columns: 1.5fr 1fr; }
-    }
-
-    .chart-box {
-      position: relative;
-      height: 260px;
-      width: 100%;
-    }
-
-    /* ================= TABLES ================= */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-    }
-
+    /* ================= TABLES & BADGES ================= */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
     th {
       background: #f8fafc;
       color: var(--text-muted);
@@ -489,22 +328,12 @@
       padding: 11px 12px;
       border-bottom: 1px solid var(--border);
     }
+    td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
 
-    td {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      vertical-align: top;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .badge-ideal { background: var(--success-bg); color: var(--success); }
+    .badge-over { background: var(--danger-bg); color: var(--danger); }
+    .badge-under { background: #e0f2fe; color: #0369a1; }
     .badge-pending { background: var(--warning-bg); color: var(--warning); }
     .badge-received { background: var(--success-bg); color: var(--success); }
     .badge-low { background: var(--danger-bg); color: var(--danger); }
@@ -513,16 +342,16 @@
     .sr-bal-tag { color: var(--success); font-weight: 700; }
     .sr-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    /* ================= MODAL & PRINT ================= */
+    /* ================= MODAL & AMENITY BUILDER ================= */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       z-index: 200;
-      padding: 14px;
+      padding: 12px;
       overflow-y: auto;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -532,9 +361,8 @@
       background: #ffffff;
       border-radius: 16px;
       width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
+      max-width: 860px;
+      margin: 16px auto;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
@@ -548,56 +376,42 @@
       margin-bottom: 16px;
     }
 
-    .modal-close {
-      background: #f1f5f9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-    }
+    .modal-close { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .form-grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
-    @media (min-width: 600px) {
-      .form-grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-
-    .sr-doc-paper {
+    .amenity-builder-box {
+      margin-top: 16px;
       border: 1px solid #cbd5e1;
-      padding: 18px;
-      border-radius: 8px;
-      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
     }
 
-    .sr-doc-head {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--navy-dark);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    .sign-grid {
+    .amenity-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 28px;
-      text-align: center;
-      font-size: 12px;
+      grid-template-columns: 2.2fr 0.8fr 0.9fr 1fr 0.9fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
     }
 
-    .sign-line {
-      margin-top: 44px;
-      border-top: 1px solid #334155;
-      padding-top: 4px;
-      font-weight: 600;
+    @media (max-width: 720px) {
+      .amenity-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .amenity-row .am-select-wrap { grid-column: 1 / -1; }
     }
+
+    .sr-doc-paper { border: 1px solid #cbd5e1; padding: 18px; border-radius: 8px; background: #ffffff; }
+    .sr-doc-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--navy-dark); padding-bottom: 10px; margin-bottom: 14px; }
+    .sign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; text-align: center; font-size: 12px; }
+    .sign-line { margin-top: 44px; border-top: 1px solid #334155; padding-top: 4px; font-weight: 600; }
 
     @media print {
       body * { visibility: hidden; }
@@ -613,7 +427,6 @@
   <header class="app-header">
     <div class="header-container">
       <div class="header-brand-logo">
-        <!-- Mencoba memuat Logo.png -> logo.png -> logo-platinum.png sebelum fallback SVG -->
         <img id="brandLogoImg" src="Logo.png" alt="Platinum Hotel Balikpapan" onerror="handleLogoError(this)" />
         <div id="svgLogoFallback" class="logo-fallback" style="display:none;">
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
@@ -724,7 +537,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">Executive Banquet Dashboard</h2>
-          <p class="section-sub">Real-time integration across Banquet Revenue, Guest Supplies, Venues &amp; Store Requisitions</p>
+          <p class="section-sub">Real-time integration across Banquet Revenue, Guest Supplies &amp; Ratio Remarks, Venues &amp; Store Requisitions</p>
         </div>
         <button type="button" class="btn btn-primary" onclick="openEventModal()">+ New Banquet Event</button>
       </div>
@@ -743,12 +556,11 @@
           <div class="kpi-value" id="kpiRev">Rp 0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Supplies &amp; Crew Cost</div>
+          <div class="kpi-label">Guest Amenities &amp; Crew Cost</div>
           <div class="kpi-value" id="kpiCost">Rp 0</div>
         </div>
       </div>
 
-      <!-- GRAFIK ANALITIK DASHBOARD -->
       <div class="charts-grid">
         <div class="card" style="margin-bottom:0;">
           <h3 style="margin:0 0 10px 0; font-size:14px;">Banquet Revenue vs Supplies Expense Trend</h3>
@@ -765,17 +577,17 @@
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0; font-size:15px;">Recent Banquet Events &amp; Amenity Usage</h3>
+        <h3 style="margin-top:0; font-size:15px;">Recent Banquet Events &amp; Guest Amenities Ratio Audit</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Date &amp; Event</th>
-                <th>Venue</th>
-                <th>Staff in Charge</th>
+                <th>Venue &amp; Package</th>
+                <th>Staff IC</th>
                 <th>Pax</th>
-                <th>Revenue</th>
-                <th>Expense</th>
+                <th>Guest Amenities Used (vs Ideal Ratio)</th>
+                <th>Revenue / Expense</th>
               </tr>
             </thead>
             <tbody id="dashEventsBody"></tbody>
@@ -788,8 +600,8 @@
     <section id="tab-events" class="tab-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Banquet Events &amp; Operations Log</h2>
-          <p class="section-sub">Automatic inventory deduction &amp; ratio check per event</p>
+          <h2 class="section-title">Banquet Events &amp; Guest Amenities Log</h2>
+          <p class="section-sub">Tracks Package Ratio Ideal vs Actual Usage, Remarks &amp; Automatic Inventory Deduction</p>
         </div>
         <button type="button" class="btn btn-primary" onclick="openEventModal()">+ New Banquet Event</button>
       </div>
@@ -799,11 +611,11 @@
           <table>
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Event Name</th>
-                <th>Venue</th>
+                <th>Date &amp; Event</th>
+                <th>Venue / Package</th>
                 <th>Staff IC</th>
                 <th>Pax</th>
+                <th>Amenities Breakdown &amp; Ratio Remark</th>
                 <th>Total Cost</th>
                 <th>Action</th>
               </tr>
@@ -818,10 +630,11 @@
     <section id="tab-inventory" class="tab-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Banquet Amenities &amp; Stock Opname</h2>
+          <h2 class="section-title">Banquet Guest Amenities &amp; Stock Opname</h2>
           <p class="section-sub">Monitor On Hand vs Par Stock and generate Store Requisition (SR)</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="openAddInventoryModal()">+ Add New Amenity Item</button>
           <button type="button" class="btn btn-gold" onclick="openNewSrModal()">+ Create Manual SR</button>
           <button type="button" class="btn btn-primary" onclick="autoGenerateLowStockSR()">Auto SR Below Par</button>
         </div>
@@ -833,6 +646,7 @@
             <thead>
               <tr>
                 <th>Item Code &amp; Name</th>
+                <th>Category</th>
                 <th>Unit</th>
                 <th>Par Stock</th>
                 <th>On Hand</th>
@@ -887,25 +701,26 @@
     </section>
   </main>
 
-  <!-- MODAL: NEW BANQUET EVENT -->
+  <!-- MODAL: NEW / EDIT BANQUET EVENT WITH FULL GUEST AMENITIES & PACKAGE RATIO -->
   <div class="modal-backdrop" id="eventModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="margin:0;">New Banquet Event Entry</h3>
+        <h3 style="margin:0;" id="eventModalTitle">New Banquet Event &amp; Guest Amenities Entry</h3>
         <button type="button" class="modal-close" onclick="closeModal('eventModal')">&times;</button>
       </div>
       <form onsubmit="saveEvent(event)">
-        <div class="form-grid-2">
+        <input type="hidden" id="editingEventId" value="" />
+        <div class="form-grid-3">
           <div class="form-group">
             <label class="form-label">Event Date</label>
             <input type="date" id="evDate" class="form-control" required />
           </div>
           <div class="form-group">
-            <label class="form-label">Event Name</label>
-            <input type="text" id="evName" class="form-control" placeholder="e.g. Corporate Meeting Pertamina" required />
+            <label class="form-label">Event Name / Organizer</label>
+            <input type="text" id="evName" class="form-control" placeholder="e.g. Rapat Koordinasi Pemkot" required />
           </div>
           <div class="form-group">
-            <label class="form-label">Venue</label>
+            <label class="form-label">Venue (Platinum Balikpapan)</label>
             <select id="evVenue" class="form-control">
               <option>Grand Golden Ballroom</option>
               <option>Ballroom 1</option>
@@ -918,41 +733,153 @@
               <option>Rhodium 1</option>
               <option>Rhodium 2</option>
               <option>Rhodium 3</option>
+              <option>Rhodium 4</option>
+              <option>Rhodium 5</option>
+              <option>Rhodium 6</option>
+              <option>Rhodium 7</option>
+              <option>Rhodium 8</option>
+              <option>Rhodium 9</option>
+              <option>Rhodium 10</option>
+              <option>Rhodium 11</option>
+              <option>Rhodium 12</option>
               <option>Tita 1</option>
               <option>Tita 2</option>
+              <option>Tita 3</option>
+              <option>Tita 4</option>
+              <option>Tita 5</option>
+              <option>Tita 6</option>
+              <option>Tita 7</option>
+              <option>Tita 8</option>
+              <option>Tita 9</option>
             </select>
           </div>
+
+          <div class="form-group">
+            <label class="form-label">Meeting / Event Package</label>
+            <select id="evPackage" class="form-control" onchange="applyPackageRatioDefaults()">
+              <option value="Half Day Meeting">Half Day Meeting (1x CB + Lunch/Dinner)</option>
+              <option value="Full Day Meeting" selected>Full Day Meeting (2x CB + Lunch)</option>
+              <option value="Fullboard Meeting">Fullboard Meeting (2x CB + Lunch + Dinner)</option>
+              <option value="Residential Meeting">Residential Meeting (Fullboard + Room)</option>
+              <option value="Coffee Break Only">Coffee Break / Social Event</option>
+              <option value="Wedding / Gala Dinner">Wedding / Gala Dinner</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Total Pax (Auto-calculates Ideal Ratio)</label>
+            <input type="number" id="evPax" class="form-control" value="100" min="1" required oninput="recalcAmenityRows()" />
+          </div>
+
           <div class="form-group">
             <label class="form-label">Staff in Charge</label>
-            <select id="evStaff" class="form-control">
-              <option>Faisal</option>
-              <option>Octa</option>
-              <option>Dedi</option>
-              <option>Satar</option>
-              <option>Kila</option>
-              <option>Pardi</option>
-            </select>
+            <input type="text" id="evStaff" list="staffOptions" class="form-control" value="Faisal" required />
+            <datalist id="staffOptions">
+              <option value="Faisal"></option>
+              <option value="Octa"></option>
+              <option value="Dedi"></option>
+              <option value="Satar"></option>
+              <option value="Kila"></option>
+              <option value="Pardi"></option>
+            </datalist>
           </div>
-          <div class="form-group">
-            <label class="form-label">Total Pax</label>
-            <input type="number" id="evPax" class="form-control" value="100" min="1" required />
-          </div>
+
           <div class="form-group">
             <label class="form-label">Banquet Revenue (IDR)</label>
-            <input type="number" id="evRevenue" class="form-control" value="25000000" min="0" required />
+            <input type="number" id="evRevenue" class="form-control" value="28000000" min="0" required />
           </div>
+
           <div class="form-group">
-            <label class="form-label">Water 330ml Used (Btl)</label>
-            <input type="number" id="evWater330" class="form-control" value="100" min="0" />
+            <label class="form-label">Banquet Crew / Casual Cost (IDR)</label>
+            <input type="number" id="evCrewCost" class="form-control" value="0" min="0" oninput="updateModalCostPreview()" />
           </div>
+
           <div class="form-group">
-            <label class="form-label">Blocknote &amp; Pencil Used (Pcs)</label>
-            <input type="number" id="evStationery" class="form-control" value="100" min="0" />
+            <label class="form-label">Total Amenities + Crew Cost</label>
+            <input type="text" id="evTotalCostPreview" class="form-control" readonly style="background:#f1f5f9; font-weight:700; color:var(--navy-dark);" />
           </div>
         </div>
+
+        <!-- GUEST AMENITIES USAGE & IDEAL RATIO CALCULATOR -->
+        <div class="amenity-builder-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <strong style="font-size:13px; color:var(--navy-dark);">Guest Amenities &amp; Supplies Usage (Package Ratio Check)</strong><br>
+              <small style="color:var(--text-muted);">Ideal Qty = Pax &times; Package Ratio. Remarks automatically flag IDEAL or OVER RATIO.</small>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyPackageRatioDefaults()">Reset to Package Ideal</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="addAmenityRow()">+ Add Amenity Item</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 2.2fr 0.8fr 0.9fr 1fr 0.9fr 34px; gap:8px; font-size:10px; font-weight:700; color:var(--text-muted); padding:0 8px 4px 8px;">
+            <span>AMENITY ITEM</span>
+            <span>RATIO / PAX</span>
+            <span>IDEAL QTY</span>
+            <span>ACTUAL USED</span>
+            <span>REMARK</span>
+            <span></span>
+          </div>
+
+          <div id="amenityRowsContainer"></div>
+        </div>
+
         <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('eventModal')">Cancel</button>
           <button type="submit" class="btn btn-primary">Save Event &amp; Deduct Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEW INVENTORY ITEM -->
+  <div class="modal-backdrop" id="addInvModal">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 style="margin:0;">Add Custom Guest Amenity Item</h3>
+        <button type="button" class="modal-close" onclick="closeModal('addInvModal')">&times;</button>
+      </div>
+      <form onsubmit="saveNewInventoryItem(event)">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label">Item Name</label>
+          <input type="text" id="newInvName" class="form-control" placeholder="e.g. Platinum VIP Name Tent Acrylic" required />
+        </div>
+        <div class="form-grid-3" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="newInvCat" class="form-control">
+              <option>Beverage / Water</option>
+              <option>Meeting Stationery</option>
+              <option>Confectionery / Candy</option>
+              <option>Tableware &amp; Tissue</option>
+              <option>VIP &amp; Floral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <input type="text" id="newInvUnit" class="form-control" value="Pcs" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Par Stock</label>
+            <input type="number" id="newInvPar" class="form-control" value="500" min="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Initial On Hand</label>
+            <input type="number" id="newInvStock" class="form-control" value="500" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit Cost (IDR)</label>
+            <input type="number" id="newInvCost" class="form-control" value="3500" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Default Ratio / Pax</label>
+            <input type="number" step="0.1" id="newInvRatio" class="form-control" value="1" min="0" required />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('addInvModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Amenity Item</button>
         </div>
       </form>
     </div>
@@ -966,7 +893,7 @@
         <button type="button" class="modal-close" onclick="closeModal('newSrModal')">&times;</button>
       </div>
       <form onsubmit="createManualSR(event)">
-        <div class="form-grid-2" style="margin-bottom:12px;">
+        <div class="form-grid-3" style="grid-template-columns:1fr 1fr; margin-bottom:12px;">
           <div class="form-group">
             <label class="form-label">SR Date</label>
             <input type="date" id="srCreateDate" class="form-control" required />
@@ -1023,20 +950,104 @@
       }
     }
 
-    // ================= INITIAL DATA =================
+    // ================= MASTER GUEST AMENITIES & PACKAGE RATIOS =================
     const defaultInventory = [
-      { id: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Custom Label)', unit: 'Btl', par: 2500, stock: 2000, cost: 2800 },
-      { id: 'INV-02', name: 'Mineral Water Bottle 600ml (VIP / Speaker)', unit: 'Btl', par: 600, stock: 420, cost: 4200 },
-      { id: 'INV-03', name: 'Platinum Meeting Blocknote A5', unit: 'Pcs', par: 1000, stock: 750, cost: 4500 },
-      { id: 'INV-04', name: 'Platinum Wooden Pencil', unit: 'Pcs', par: 1000, stock: 810, cost: 1500 },
-      { id: 'INV-05', name: 'Mentos / Meeting Candy Jar', unit: 'Pack', par: 150, stock: 95, cost: 18500 },
-      { id: 'INV-06', name: 'Facial Tissue Banquet Box', unit: 'Box', par: 200, stock: 140, cost: 9500 }
+      { id: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Label)', category: 'Beverage / Water', unit: 'Btl', par: 2500, stock: 2000, cost: 2800, defaultRatio: 2 },
+      { id: 'INV-02', name: 'Mineral Water Bottle 600ml (VIP / Speaker)', category: 'Beverage / Water', unit: 'Btl', par: 600, stock: 420, cost: 4200, defaultRatio: 0.1 },
+      { id: 'INV-03', name: 'Platinum Meeting Blocknote A5', category: 'Meeting Stationery', unit: 'Pcs', par: 1200, stock: 850, cost: 4500, defaultRatio: 1 },
+      { id: 'INV-04', name: 'Platinum Wooden Pencil', category: 'Meeting Stationery', unit: 'Pcs', par: 1200, stock: 910, cost: 1500, defaultRatio: 1 },
+      { id: 'INV-05', name: 'Meeting Candy / Mint (Wrapped)', category: 'Confectionery / Candy', unit: 'Pcs', par: 3000, stock: 2200, cost: 350, defaultRatio: 2 },
+      { id: 'INV-06', name: 'Paper Coaster Platinum Logo', category: 'Tableware & Tissue', unit: 'Pcs', par: 1500, stock: 1100, cost: 450, defaultRatio: 1 },
+      { id: 'INV-07', name: 'Facial Tissue Banquet Box', category: 'Tableware & Tissue', unit: 'Box', par: 200, stock: 140, cost: 9500, defaultRatio: 0.1 },
+      { id: 'INV-08', name: 'Flipchart Paper Pad (70x100cm)', category: 'Meeting Stationery', unit: 'Roll', par: 40, stock: 28, cost: 24000, defaultRatio: 0.02 },
+      { id: 'INV-09', name: 'Whiteboard Marker (Black/Blue)', category: 'Meeting Stationery', unit: 'Pcs', par: 100, stock: 74, cost: 8500, defaultRatio: 0.05 },
+      { id: 'INV-10', name: 'Wet Tissue / Refreshing Towel', category: 'Tableware & Tissue', unit: 'Pcs', par: 1000, stock: 760, cost: 1200, defaultRatio: 1 }
     ];
 
+    // Ratio standar per Pax berdasarkan Package Meeting
+    const packageRatios = {
+      'Half Day Meeting': [
+        { invId: 'INV-01', ratio: 1 },
+        { invId: 'INV-03', ratio: 1 },
+        { invId: 'INV-04', ratio: 1 },
+        { invId: 'INV-05', ratio: 1 },
+        { invId: 'INV-06', ratio: 1 },
+        { invId: 'INV-07', ratio: 0.1 }
+      ],
+      'Full Day Meeting': [
+        { invId: 'INV-01', ratio: 2 },
+        { invId: 'INV-03', ratio: 1 },
+        { invId: 'INV-04', ratio: 1 },
+        { invId: 'INV-05', ratio: 2 },
+        { invId: 'INV-06', ratio: 1 },
+        { invId: 'INV-07', ratio: 0.1 }
+      ],
+      'Fullboard Meeting': [
+        { invId: 'INV-01', ratio: 3 },
+        { invId: 'INV-03', ratio: 1 },
+        { invId: 'INV-04', ratio: 1 },
+        { invId: 'INV-05', ratio: 3 },
+        { invId: 'INV-06', ratio: 2 },
+        { invId: 'INV-07', ratio: 0.15 }
+      ],
+      'Residential Meeting': [
+        { invId: 'INV-01', ratio: 3 },
+        { invId: 'INV-03', ratio: 1 },
+        { invId: 'INV-04', ratio: 1 },
+        { invId: 'INV-05', ratio: 3 },
+        { invId: 'INV-06', ratio: 2 },
+        { invId: 'INV-10', ratio: 1 }
+      ],
+      'Coffee Break Only': [
+        { invId: 'INV-01', ratio: 1 },
+        { invId: 'INV-05', ratio: 1 },
+        { invId: 'INV-06', ratio: 1 },
+        { invId: 'INV-07', ratio: 0.1 }
+      ],
+      'Wedding / Gala Dinner': [
+        { invId: 'INV-01', ratio: 1 },
+        { invId: 'INV-02', ratio: 0.05 },
+        { invId: 'INV-07', ratio: 0.1 },
+        { invId: 'INV-10', ratio: 1 }
+      ]
+    };
+
     const defaultEvents = [
-      { id: 'EV-01', date: '2026-12-02', name: 'Rapat Koordinasi Pemkot Balikpapan', venue: 'Grand Golden Ballroom', staff: 'Faisal', pax: 250, revenue: 62500000, cost: 2250000 },
-      { id: 'EV-02', date: '2026-12-04', name: 'Pertamina Hulu Mahakam Workshop', venue: 'Rhodium 1', staff: 'Octa', pax: 80, revenue: 22400000, cost: 720000 },
-      { id: 'EV-03', date: '2026-12-06', name: 'Bank Kaltimtara Annual Gathering', venue: 'Convention Hall', staff: 'Dedi', pax: 300, revenue: 84000000, cost: 2700000 }
+      {
+        id: 'EV-01',
+        date: '2026-12-02',
+        name: 'Rapat Koordinasi Pemkot Balikpapan',
+        venue: 'Grand Golden Ballroom',
+        pkg: 'Full Day Meeting',
+        staff: 'Faisal',
+        pax: 250,
+        revenue: 62500000,
+        crewCost: 450000,
+        amenities: [
+          { invId: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Label)', unit: 'Btl', ratio: 2, ideal: 500, used: 500, unitCost: 2800 },
+          { invId: 'INV-03', name: 'Platinum Meeting Blocknote A5', unit: 'Pcs', ratio: 1, ideal: 250, used: 250, unitCost: 4500 },
+          { invId: 'INV-04', name: 'Platinum Wooden Pencil', unit: 'Pcs', ratio: 1, ideal: 250, used: 250, unitCost: 1500 },
+          { invId: 'INV-05', name: 'Meeting Candy / Mint (Wrapped)', unit: 'Pcs', ratio: 2, ideal: 500, used: 500, unitCost: 350 }
+        ],
+        cost: 3525000
+      },
+      {
+        id: 'EV-02',
+        date: '2026-12-04',
+        name: 'Pertamina Hulu Mahakam Workshop',
+        venue: 'Rhodium 1',
+        pkg: 'Full Day Meeting',
+        staff: 'Octa',
+        pax: 80,
+        revenue: 22400000,
+        crewCost: 150000,
+        amenities: [
+          { invId: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Label)', unit: 'Btl', ratio: 2, ideal: 160, used: 180, unitCost: 2800 },
+          { invId: 'INV-03', name: 'Platinum Meeting Blocknote A5', unit: 'Pcs', ratio: 1, ideal: 80, used: 80, unitCost: 4500 },
+          { invId: 'INV-04', name: 'Platinum Wooden Pencil', unit: 'Pcs', ratio: 1, ideal: 80, used: 80, unitCost: 1500 }
+        ],
+        cost: 1134000
+      }
     ];
 
     const defaultSRs = [
@@ -1046,36 +1057,37 @@
         requestedBy: 'Faisal (Asst. Banquet Ops Mgr)',
         status: 'PENDING',
         items: [
-          { invId: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Custom Label)', unit: 'Btl', onHand: 2000, orderQty: 500, unitCost: 2800 },
+          { invId: 'INV-01', name: 'Mineral Water Bottle 330ml (Platinum Label)', unit: 'Btl', onHand: 2000, orderQty: 500, unitCost: 2800 },
           { invId: 'INV-02', name: 'Mineral Water Bottle 600ml (VIP / Speaker)', unit: 'Btl', onHand: 420, orderQty: 180, unitCost: 4200 }
-        ]
-      },
-      {
-        id: 'SR-2026-002',
-        date: '2026-12-06',
-        requestedBy: 'Abdul Ghofur (F&B Manager)',
-        status: 'RECEIVED',
-        items: [
-          { invId: 'INV-03', name: 'Platinum Meeting Blocknote A5', unit: 'Pcs', onHand: 500, orderQty: 250, unitCost: 4500 }
         ]
       }
     ];
 
-    let inventory = JSON.parse(localStorage.getItem('phb_inv_v2')) || defaultInventory;
-    let events = JSON.parse(localStorage.getItem('phb_events_v2')) || defaultEvents;
-    let srList = JSON.parse(localStorage.getItem('phb_sr_v2')) || defaultSRs;
+    let inventory = JSON.parse(localStorage.getItem('phb_inv_v3')) || defaultInventory;
+    let events = JSON.parse(localStorage.getItem('phb_events_v3')) || defaultEvents;
+    let srList = JSON.parse(localStorage.getItem('phb_sr_v3')) || defaultSRs;
 
     let revCostChartInstance = null;
     let venueShareChartInstance = null;
 
     function saveData() {
-      localStorage.setItem('phb_inv_v2', JSON.stringify(inventory));
-      localStorage.setItem('phb_events_v2', JSON.stringify(events));
-      localStorage.setItem('phb_sr_v2', JSON.stringify(srList));
+      localStorage.setItem('phb_inv_v3', JSON.stringify(inventory));
+      localStorage.setItem('phb_events_v3', JSON.stringify(events));
+      localStorage.setItem('phb_sr_v3', JSON.stringify(srList));
     }
 
     function formatIDR(num) {
       return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function getRatioBadge(used, ideal) {
+      if (used > ideal) {
+        return `<span class="badge badge-over">OVER +${used - ideal}</span>`;
+      } else if (used === ideal) {
+        return `<span class="badge badge-ideal">IDEAL</span>`;
+      } else {
+        return `<span class="badge badge-under">UNDER -${ideal - used}</span>`;
+      }
     }
 
     // ================= NAVIGATION & LANGUAGE =================
@@ -1142,7 +1154,6 @@
     // ================= CHARTS RENDERING =================
     function renderCharts(filtered) {
       if (typeof Chart === 'undefined') return;
-
       const sorted = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
       const labels = sorted.map(e => `${e.date.slice(5)} (${e.venue})`);
       const revData = sorted.map(e => Number(e.revenue) / 1000000);
@@ -1156,67 +1167,43 @@
           data: {
             labels: labels.length ? labels : ['No Data'],
             datasets: [
-              {
-                label: 'Revenue (Juta IDR)',
-                data: revData.length ? revData : [0],
-                backgroundColor: '#134074',
-                borderRadius: 6
-              },
-              {
-                label: 'Supplies Expense (Juta IDR)',
-                data: costData.length ? costData : [0],
-                backgroundColor: '#c5a059',
-                borderRadius: 6
-              }
+              { label: 'Revenue (Juta IDR)', data: revData.length ? revData : [0], backgroundColor: '#134074', borderRadius: 6 },
+              { label: 'Amenities & Crew Cost (Juta IDR)', data: costData.length ? costData : [0], backgroundColor: '#c5a059', borderRadius: 6 }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } }
-            },
-            scales: {
-              y: { beginAtZero: true, ticks: { font: { family: 'Montserrat', size: 11 } } },
-              x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
-            }
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } } },
+            scales: { y: { beginAtZero: true } }
           }
         });
       }
 
-      // Venue Share Doughnut
       const venueMap = {};
-      filtered.forEach(e => {
-        venueMap[e.venue] = (venueMap[e.venue] || 0) + Number(e.revenue);
-      });
-      const vLabels = Object.keys(venueMap);
-      const vValues = Object.values(venueMap);
-
+      filtered.forEach(e => { venueMap[e.venue] = (venueMap[e.venue] || 0) + Number(e.revenue); });
       const ctx2 = document.getElementById('venueShareChart');
       if (ctx2) {
         if (venueShareChartInstance) venueShareChartInstance.destroy();
         venueShareChartInstance = new Chart(ctx2, {
           type: 'doughnut',
           data: {
-            labels: vLabels.length ? vLabels : ['No Venue Data'],
+            labels: Object.keys(venueMap).length ? Object.keys(venueMap) : ['No Data'],
             datasets: [{
-              data: vValues.length ? vValues : [1],
-              backgroundColor: ['#0b2545', '#134074', '#c5a059', '#0f766e', '#3b82f6', '#64748b'],
-              borderWidth: 2
+              data: Object.values(venueMap).length ? Object.values(venueMap) : [1],
+              backgroundColor: ['#0b2545', '#134074', '#c5a059', '#0f766e', '#3b82f6', '#64748b']
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } }
-            }
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } } }
           }
         });
       }
     }
 
-    // ================= RENDERING =================
+    // ================= RENDERING ALL TABLES =================
     function renderAll() {
       const filtered = getFilteredEvents();
       document.getElementById('filterSummaryText').textContent =
@@ -1233,35 +1220,59 @@
 
       renderCharts(filtered);
 
-      const evRows = filtered.map(ev => `
-        <tr>
-          <td><strong>${ev.date}</strong><br>${ev.name}</td>
-          <td>${ev.venue}</td>
-          <td>${ev.staff}</td>
-          <td>${ev.pax}</td>
-          <td>${formatIDR(ev.revenue)}</td>
-          <td>${formatIDR(ev.cost)}</td>
-        </tr>
-      `).join('');
-      document.getElementById('dashEventsBody').innerHTML = evRows || '<tr><td colspan="6">No events in selected period.</td></tr>';
+      // Dashboard & Events Table with Amenities Ratio Remarks
+      document.getElementById('dashEventsBody').innerHTML = filtered.map(ev => {
+        const amHtml = (ev.amenities || []).map(a =>
+          `<div style="font-size:12px; margin-bottom:3px;">
+            &bull; ${a.name}: <strong>${a.used}</strong> / <span style="color:#64748b">Ideal ${a.ideal} ${a.unit}</span>
+            ${getRatioBadge(a.used, a.ideal)}
+          </div>`
+        ).join('');
 
-      document.getElementById('eventsTableBody').innerHTML = filtered.map(ev => `
-        <tr>
-          <td>${ev.date}</td>
-          <td><strong>${ev.name}</strong></td>
-          <td>${ev.venue}</td>
-          <td>${ev.staff}</td>
-          <td>${ev.pax}</td>
-          <td>${formatIDR(ev.cost)}</td>
-          <td><button type="button" class="btn btn-outline btn-sm" onclick="deleteEvent('${ev.id}')">Delete</button></td>
-        </tr>
-      `).join('');
+        return `
+          <tr>
+            <td><strong>${ev.date}</strong><br>${ev.name}</td>
+            <td><strong>${ev.venue}</strong><br><small style="color:#64748b">${ev.pkg || 'Full Day Meeting'}</small></td>
+            <td>${ev.staff}</td>
+            <td><strong>${ev.pax}</strong></td>
+            <td>${amHtml || '-'}</td>
+            <td><span style="color:var(--navy-dark); font-weight:600;">${formatIDR(ev.revenue)}</span><br><small style="color:var(--warning);">Cost: ${formatIDR(ev.cost)}</small></td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="6">No events in selected period.</td></tr>';
 
+      document.getElementById('eventsTableBody').innerHTML = filtered.map(ev => {
+        const amHtml = (ev.amenities || []).map(a =>
+          `<div style="font-size:12px; margin-bottom:3px;">
+            &bull; ${a.name}: <strong>${a.used} ${a.unit}</strong> (Ideal: ${a.ideal}) ${getRatioBadge(a.used, a.ideal)}
+          </div>`
+        ).join('');
+
+        return `
+          <tr>
+            <td><strong>${ev.date}</strong><br>${ev.name}</td>
+            <td><strong>${ev.venue}</strong><br><small style="color:#64748b">${ev.pkg || 'Full Day Meeting'}</small></td>
+            <td>${ev.staff}</td>
+            <td>${ev.pax}</td>
+            <td>${amHtml}</td>
+            <td><strong>${formatIDR(ev.cost)}</strong></td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editEvent('${ev.id}')">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteEvent('${ev.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Inventory Table
       document.getElementById('inventoryTableBody').innerHTML = inventory.map(item => {
         const isLow = item.stock < item.par;
         return `
           <tr>
             <td><strong>${item.name}</strong><br><small style="color:#64748b">${item.id}</small></td>
+            <td>${item.category || 'Guest Amenities'}</td>
             <td>${item.unit}</td>
             <td>${item.par.toLocaleString('id-ID')}</td>
             <td><strong>${item.stock.toLocaleString('id-ID')}</strong></td>
@@ -1275,6 +1286,7 @@
         `;
       }).join('');
 
+      // SR Table
       const pendingCount = srList.filter(s => s.status === 'PENDING').length;
       document.getElementById('srPendingCount').textContent = pendingCount;
 
@@ -1300,11 +1312,7 @@
             </td>
             <td>${itemsHtml}</td>
             <td><strong>${formatIDR(totalSrCost)}</strong></td>
-            <td>
-              <span class="badge ${sr.status === 'RECEIVED' ? 'badge-received' : 'badge-pending'}">
-                ${sr.status}
-              </span>
-            </td>
+            <td><span class="badge ${sr.status === 'RECEIVED' ? 'badge-received' : 'badge-pending'}">${sr.status}</span></td>
             <td>
               <div class="sr-actions">
                 <button type="button" class="btn btn-outline btn-sm" onclick="previewSR('${sr.id}')">&#128424; Review / Print</button>
@@ -1317,6 +1325,7 @@
         `;
       }).join('');
 
+      // Summary Tab
       const invValuation = inventory.reduce((s, i) => s + (i.stock * i.cost), 0);
       document.getElementById('summaryContent').innerHTML = `
         <h3 style="margin-top:0;">Inventory &amp; Cost Overview</h3>
@@ -1326,46 +1335,231 @@
       `;
     }
 
-    // ================= ACTIONS & MODALS =================
+    // ================= GUEST AMENITIES & PACKAGE RATIO BUILDER =================
+    function buildInventoryOptions(selectedId) {
+      return inventory.map(i =>
+        `<option value="${i.id}" ${i.id === selectedId ? 'selected' : ''}>${i.name} (Stock: ${i.stock} ${i.unit})</option>`
+      ).join('');
+    }
+
+    function addAmenityRow(invId = 'INV-01', ratio = 1, customUsed = null) {
+      const pax = Math.max(1, Number(document.getElementById('evPax').value || 100));
+      const ideal = Math.ceil(pax * ratio);
+      const used = customUsed !== null ? customUsed : ideal;
+
+      const row = document.createElement('div');
+      row.className = 'amenity-row';
+      row.innerHTML = `
+        <div class="am-select-wrap">
+          <select class="form-control am-inv-select" onchange="onAmenityItemChange(this)">
+            ${buildInventoryOptions(invId)}
+          </select>
+        </div>
+        <div>
+          <input type="number" step="0.05" min="0" class="form-control am-ratio-input" value="${ratio}" oninput="recalcSingleRow(this.closest('.amenity-row'), true)" title="Ratio per Pax" />
+        </div>
+        <div>
+          <input type="number" class="form-control am-ideal-input" value="${ideal}" readonly style="background:#f1f5f9;" />
+        </div>
+        <div>
+          <input type="number" min="0" class="form-control am-used-input" value="${used}" oninput="recalcSingleRow(this.closest('.amenity-row'), false)" />
+        </div>
+        <div class="am-remark-cell" style="text-align:center;">
+          ${getRatioBadge(used, ideal)}
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.amenity-row').remove(); updateModalCostPreview();">&times;</button>
+      `;
+      document.getElementById('amenityRowsContainer').appendChild(row);
+      updateModalCostPreview();
+    }
+
+    function onAmenityItemChange(sel) {
+      const inv = inventory.find(i => i.id === sel.value);
+      const row = sel.closest('.amenity-row');
+      if (inv && row) {
+        row.querySelector('.am-ratio-input').value = inv.defaultRatio || 1;
+        recalcSingleRow(row, true);
+      }
+    }
+
+    function recalcSingleRow(row, syncUsedToIdeal) {
+      const pax = Math.max(1, Number(document.getElementById('evPax').value || 1));
+      const ratio = Number(row.querySelector('.am-ratio-input').value || 0);
+      const ideal = Math.ceil(pax * ratio);
+      row.querySelector('.am-ideal-input').value = ideal;
+
+      const usedInput = row.querySelector('.am-used-input');
+      if (syncUsedToIdeal) usedInput.value = ideal;
+      const used = Number(usedInput.value || 0);
+
+      row.querySelector('.am-remark-cell').innerHTML = getRatioBadge(used, ideal);
+      updateModalCostPreview();
+    }
+
+    function recalcAmenityRows() {
+      document.querySelectorAll('#amenityRowsContainer .amenity-row').forEach(row => {
+        recalcSingleRow(row, true);
+      });
+    }
+
+    function applyPackageRatioDefaults() {
+      const pkg = document.getElementById('evPackage').value;
+      const preset = packageRatios[pkg] || packageRatios['Full Day Meeting'];
+      document.getElementById('amenityRowsContainer').innerHTML = '';
+      preset.forEach(p => addAmenityRow(p.invId, p.ratio));
+    }
+
+    function updateModalCostPreview() {
+      let amCost = 0;
+      document.querySelectorAll('#amenityRowsContainer .amenity-row').forEach(row => {
+        const invId = row.querySelector('.am-inv-select').value;
+        const used = Number(row.querySelector('.am-used-input').value || 0);
+        const inv = inventory.find(i => i.id === invId);
+        if (inv) amCost += used * inv.cost;
+      });
+      const crewCost = Number(document.getElementById('evCrewCost').value || 0);
+      document.getElementById('evTotalCostPreview').value = formatIDR(amCost + crewCost);
+    }
+
+    // ================= OPEN / EDIT / SAVE EVENT =================
     function openEventModal() {
+      document.getElementById('editingEventId').value = '';
+      document.getElementById('eventModalTitle').textContent = 'New Banquet Event & Guest Amenities Entry';
       document.getElementById('evDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('evName').value = '';
+      document.getElementById('evPax').value = 100;
+      document.getElementById('evPackage').value = 'Full Day Meeting';
+      document.getElementById('evCrewCost').value = 0;
+      applyPackageRatioDefaults();
       document.getElementById('eventModal').classList.add('open');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+    function editEvent(id) {
+      const ev = events.find(e => e.id === id);
+      if (!ev) return;
+      document.getElementById('editingEventId').value = ev.id;
+      document.getElementById('eventModalTitle').textContent = 'Edit Banquet Event & Guest Amenities';
+      document.getElementById('evDate').value = ev.date;
+      document.getElementById('evName').value = ev.name;
+      document.getElementById('evVenue').value = ev.venue;
+      document.getElementById('evPackage').value = ev.pkg || 'Full Day Meeting';
+      document.getElementById('evStaff').value = ev.staff;
+      document.getElementById('evPax').value = ev.pax;
+      document.getElementById('evRevenue').value = ev.revenue;
+      document.getElementById('evCrewCost').value = ev.crewCost || 0;
+
+      document.getElementById('amenityRowsContainer').innerHTML = '';
+      (ev.amenities || []).forEach(a => addAmenityRow(a.invId, a.ratio, a.used));
+      updateModalCostPreview();
+      document.getElementById('eventModal').classList.add('open');
     }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function saveEvent(e) {
       e.preventDefault();
-      const w330 = Number(document.getElementById('evWater330').value || 0);
-      const stat = Number(document.getElementById('evStationery').value || 0);
-      const calcCost = (w330 * 2800) + (stat * 6000);
+      const editId = document.getElementById('editingEventId').value;
+
+      // Jika edit event lama, kembalikan stok lama terlebih dahulu
+      if (editId) {
+        const oldEv = events.find(x => x.id === editId);
+        if (oldEv && oldEv.amenities) {
+          oldEv.amenities.forEach(a => {
+            const inv = inventory.find(i => i.id === a.invId);
+            if (inv) inv.stock += Number(a.used || 0);
+          });
+        }
+        events = events.filter(x => x.id !== editId);
+      }
+
+      const amenitiesUsed = [];
+      let totalAmCost = 0;
+
+      document.querySelectorAll('#amenityRowsContainer .amenity-row').forEach(row => {
+        const invId = row.querySelector('.am-inv-select').value;
+        const ratio = Number(row.querySelector('.am-ratio-input').value || 0);
+        const ideal = Number(row.querySelector('.am-ideal-input').value || 0);
+        const used = Number(row.querySelector('.am-used-input').value || 0);
+        const inv = inventory.find(i => i.id === invId);
+
+        if (inv && used > 0) {
+          amenitiesUsed.push({
+            invId: inv.id,
+            name: inv.name,
+            unit: inv.unit,
+            ratio,
+            ideal,
+            used,
+            unitCost: inv.cost
+          });
+          totalAmCost += used * inv.cost;
+          inv.stock = Math.max(0, inv.stock - used);
+        }
+      });
+
+      const crewCost = Number(document.getElementById('evCrewCost').value || 0);
 
       events.unshift({
-        id: 'EV-' + Date.now(),
+        id: editId || ('EV-' + Date.now()),
         date: document.getElementById('evDate').value,
         name: document.getElementById('evName').value,
         venue: document.getElementById('evVenue').value,
+        pkg: document.getElementById('evPackage').value,
         staff: document.getElementById('evStaff').value,
         pax: Number(document.getElementById('evPax').value),
         revenue: Number(document.getElementById('evRevenue').value),
-        cost: calcCost
+        crewCost,
+        amenities: amenitiesUsed,
+        cost: totalAmCost + crewCost
       });
-
-      const invW = inventory.find(i => i.id === 'INV-01');
-      const invB = inventory.find(i => i.id === 'INV-03');
-      if (invW) invW.stock = Math.max(0, invW.stock - w330);
-      if (invB) invB.stock = Math.max(0, invB.stock - stat);
 
       saveData();
       closeModal('eventModal');
       renderAll();
+
+      // Cek apakah ada stok turun di bawah Par -> tawarkan Auto SR
+      const belowPar = inventory.filter(i => i.stock < i.par);
+      if (belowPar.length > 0) {
+        if (confirm(`Perhatian: Terdapat ${belowPar.length} item Guest Amenities di bawah Par Stock. Buat Store Requisition (SR) otomatis sekarang?`)) {
+          autoGenerateLowStockSR();
+        }
+      }
     }
 
     function deleteEvent(id) {
+      if (!confirm('Hapus event ini dan kembalikan stok amenities?')) return;
+      const ev = events.find(x => x.id === id);
+      if (ev && ev.amenities) {
+        ev.amenities.forEach(a => {
+          const inv = inventory.find(i => i.id === a.invId);
+          if (inv) inv.stock += Number(a.used || 0);
+        });
+      }
       events = events.filter(e => e.id !== id);
       saveData();
+      renderAll();
+    }
+
+    // ================= INVENTORY & SR ACTIONS =================
+    function openAddInventoryModal() {
+      document.getElementById('addInvModal').classList.add('open');
+    }
+
+    function saveNewInventoryItem(e) {
+      e.preventDefault();
+      const nextIdx = String(inventory.length + 1).padStart(2, '0');
+      inventory.push({
+        id: 'INV-' + nextIdx,
+        name: document.getElementById('newInvName').value,
+        category: document.getElementById('newInvCat').value,
+        unit: document.getElementById('newInvUnit').value,
+        par: Number(document.getElementById('newInvPar').value),
+        stock: Number(document.getElementById('newInvStock').value),
+        cost: Number(document.getElementById('newInvCost').value),
+        defaultRatio: Number(document.getElementById('newInvRatio').value)
+      });
+      saveData();
+      closeModal('addInvModal');
       renderAll();
     }
 
@@ -1402,14 +1596,7 @@
         if (qty > 0) {
           const inv = inventory.find(i => i.id === inp.getAttribute('data-inv'));
           if (inv) {
-            selectedItems.push({
-              invId: inv.id,
-              name: inv.name,
-              unit: inv.unit,
-              onHand: inv.stock,
-              orderQty: qty,
-              unitCost: inv.cost
-            });
+            selectedItems.push({ invId: inv.id, name: inv.name, unit: inv.unit, onHand: inv.stock, orderQty: qty, unitCost: inv.cost });
           }
         }
       });
@@ -1452,13 +1639,11 @@
 
       saveData();
       renderAll();
-      alert(`Berhasil membuat SR-2026-${nextNum} untuk ${lowItems.length} item di bawah Par Stock.`);
     }
 
     function receiveSR(srId) {
       const sr = srList.find(s => s.id === srId);
       if (!sr || sr.status === 'RECEIVED') return;
-
       sr.items.forEach(it => {
         const inv = inventory.find(i => i.id === it.invId);
         if (inv) inv.stock += Number(it.orderQty);
@@ -1484,12 +1669,10 @@
             <span style="font-size:12px;">No: <strong>${sr.id}</strong> | Date: ${sr.date}</span>
           </div>
         </div>
-
         <p style="font-size:12px; margin-bottom:10px;">
           <strong>Requested By:</strong> ${sr.requestedBy} &nbsp;|&nbsp;
           <strong>Status:</strong> ${sr.status}
         </p>
-
         <table style="min-width:100%; border:1px solid #cbd5e1;">
           <thead>
             <tr>
@@ -1516,29 +1699,26 @@
             `).join('')}
           </tbody>
         </table>
-
         <p style="text-align:right; font-size:13px; margin-top:10px;">
           <strong>Total Estimated Cost: ${formatIDR(total)}</strong>
         </p>
-
         <div class="sign-grid">
           <div>Prepared By,<div class="sign-line">Banquet Operations</div></div>
           <div>Approved By,<div class="sign-line">F&amp;B Manager</div></div>
           <div>Verified &amp; Issued By,<div class="sign-line">Cost Control / Storekeeper</div></div>
         </div>
       `;
-
       document.getElementById('srPreviewModal').classList.add('open');
     }
 
     function exportCSV() {
-      const rows = [['Date', 'Event', 'Venue', 'Staff', 'Pax', 'Revenue', 'Cost']];
-      getFilteredEvents().forEach(e => rows.push([e.date, e.name, e.venue, e.staff, e.pax, e.revenue, e.cost]));
+      const rows = [['Date', 'Event', 'Venue', 'Package', 'Staff', 'Pax', 'Revenue', 'TotalCost']];
+      getFilteredEvents().forEach(e => rows.push([e.date, e.name, e.venue, e.pkg || '', e.staff, e.pax, e.revenue, e.cost]));
       const csv = rows.map(r => r.join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'banquet-control-report.csv';
+      a.download = 'banquet-expense-inventory-report.csv';
       a.click();
     }
 
