@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#0B3861" />
   <title>Banquet Expense &amp; Inventory Control — Platinum Hotel &amp; Convention Hall Balikpapan</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com" onerror="window.__TAILWIND_FAILED__=true"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="window.__CHART_FAILED__=true"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" onerror="window.__SUPABASE_FAILED__=true"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     if (window.tailwind) {
       tailwind.config = {
@@ -43,40 +43,25 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
     html, body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 400;
       background-color: #EEF2F6;
       color: #0F172A;
       min-height: 100dvh;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+      overscroll-behavior-y: none;
     }
-
     .vhp-header-bg {
       background: var(--vhp-gradient);
       padding-top: var(--safe-top);
     }
-
     .executive-card {
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
       border-radius: 1rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
     .data-table th {
       font-weight: 600;
       font-size: 0.72rem;
@@ -87,42 +72,30 @@
       border-bottom: 1.5px solid #CBD5E1;
       padding: 0.75rem 0.9rem;
     }
-
     .data-table td {
       font-weight: 400;
       color: #0F172A;
       border-bottom: 1px solid #E2E8F0;
-      padding: 0.72rem 0.9rem;
+      padding: 0.75rem 0.9rem;
       vertical-align: middle;
     }
-
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-
-    .hidden {
-      display: none !important;
-    }
-
     .mobile-bottom-nav {
       padding-bottom: calc(0.45rem + var(--safe-bottom));
     }
-
     .main-viewport-wrap {
-      padding-bottom: calc(5.75rem + var(--safe-bottom));
+      padding-bottom: calc(5.5rem + var(--safe-bottom));
     }
-
     @media (min-width: 1024px) {
       .main-viewport-wrap {
         padding-bottom: 2.5rem;
       }
     }
-
     button, a, select, input, textarea {
       touch-action: manipulation;
-      font-family: inherit;
     }
-
     @media (max-width: 767px) {
       input[type="text"],
       input[type="number"],
@@ -136,62 +109,37 @@
         min-height: 44px;
       }
     }
-
     .table-scroll-touch {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
-
-    /* Fallback grid/flex layout helpers in case Tailwind CDN fails */
-    .bqt-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9990;
-      background-color: rgba(15, 23, 42, 0.65);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 12px;
-    }
-
-    .bqt-modal-card {
-      position: relative;
-      z-index: 9995;
-      background: #FFFFFF;
-      border-radius: 16px;
-      margin: 12px auto;
-      border: 1px solid #CBD5E1;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
-      overflow: visible;
-    }
-
-    .bqt-modal-footer {
-      position: relative;
-      z-index: 10000;
-    }
-
     @media print {
-      body > *:not(#printArea) {
-        display: none !important;
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
       }
       #printArea {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        background: #FFFFFF !important;
-        padding: 16px !important;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF;
+        padding: 20px;
+        z-index: 99999;
       }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-[#1D63B8] selection:text-white">
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" style="position:fixed; bottom:20px; right:20px; z-index:10050; display:flex; flex-direction:column; gap:8px; max-width:380px; pointer-events:none;"></div>
+  <div id="toastContainer" class="fixed top-4 lg:bottom-5 lg:top-auto right-4 left-4 lg:left-auto z-50 flex flex-col gap-2 lg:max-w-sm pointer-events-none"></div>
 
-  <!-- Executive Two-Row Header -->
+  <!-- Crisp Two-Row Executive Header -->
   <header class="vhp-header-bg text-white sticky top-0 z-30 shadow-md border-b border-white/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Row -->
+      <!-- Top Row: Brand Identity, Cloud Status, Language & Utility Actions -->
       <div class="flex items-center justify-between py-2.5 sm:py-3 gap-3 border-b border-white/10">
         <div class="flex items-center gap-3 min-w-0">
           <div class="h-10 sm:h-11 px-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-xs shrink-0">
@@ -199,16 +147,18 @@
               src="./logo.png"
               alt="Platinum Hotel & Convention Hall Balikpapan"
               class="h-7 sm:h-8 w-auto object-contain"
-              onerror="this.style.display='none'; document.getElementById('phbSvgFallback').style.display='flex';"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <svg id="phbSvgFallback" style="display:none; width:28px; height:28px;" viewBox="0 0 32 32" fill="none">
-              <rect width="32" height="32" rx="6" fill="#0B3861"/>
-              <path d="M8 8L24 24M24 8L8 24" stroke="#D4AF37" stroke-width="3.2" stroke-linecap="round"/>
-            </svg>
+            <div class="hidden items-center gap-1.5 px-1">
+              <svg class="w-6 h-6 text-[#C59B27]" viewBox="0 0 36 36" fill="currentColor">
+                <path d="M18 3L22 14L33 18L22 22L18 33L14 22L3 18L14 14L18 3Z"/>
+              </svg>
+              <span class="font-bold text-xs tracking-wider text-[#0B3861]">PLATINUM</span>
+            </div>
           </div>
           <div class="min-w-0">
-            <span class="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-sky-100 block leading-tight">
-              Platinum Hotel &amp; Convention Hall Balikpapan
+            <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-sky-200 block leading-tight">
+              PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN
             </span>
             <h1 data-i18n="appTitle" class="text-sm sm:text-base lg:text-lg font-semibold text-white tracking-tight leading-snug">
               Banquet Expense &amp; Inventory Control
@@ -217,58 +167,58 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Supabase Cloud Status -->
+          <!-- Live Supabase Cloud Status Pill -->
           <div id="cloudStatusBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#07243F]/80 border border-white/15 text-[11px] font-medium text-sky-100">
             <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="cloudStatusText">Local Ready</span>
+            <span id="cloudStatusText">Connecting Cloud...</span>
           </div>
 
           <!-- EN / ID Switcher -->
           <div class="flex items-center bg-[#07243F]/80 p-0.5 rounded-xl border border-white/15">
-            <button type="button" data-action="set-lang-en" id="lang-btn-en" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#0B3861] transition cursor-pointer">EN</button>
-            <button type="button" data-action="set-lang-id" id="lang-btn-id" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-white hover:bg-white/10 transition cursor-pointer">ID</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#0B3861] transition cursor-pointer">EN</button>
+            <button type="button" onclick="setLanguage('id')" id="lang-btn-id" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-white hover:bg-white/10 transition cursor-pointer">ID</button>
           </div>
 
-          <button type="button" data-action="sync-cloud" title="Sync with Supabase Cloud" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+          <button type="button" onclick="syncFromSupabase(true)" title="Sync with Supabase Cloud" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </button>
 
-          <button type="button" data-action="print-exec" title="Print Executive Report" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+          <button type="button" onclick="openPrintExecutiveReport()" title="Print Executive Report" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
           </button>
 
-          <button type="button" data-action="export-events-csv" title="Export Event CSV" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+          <button type="button" onclick="exportAllCSV()" title="Export Event CSV" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           </button>
 
-          <button type="button" data-action="reset-demo" data-i18n="btnResetDemo" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-xs font-medium text-white border border-white/15 transition cursor-pointer">
+          <button type="button" onclick="resetDemoData()" data-i18n="btnResetDemo" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-xs font-medium text-white border border-white/15 transition cursor-pointer">
             Reset Demo
           </button>
         </div>
       </div>
 
-      <!-- Second Row: Desktop & Tablet Navigation -->
+      <!-- Second Row: Desktop & Tablet 5-Tab Navigation Bar -->
       <nav class="hidden lg:flex items-center gap-1.5 py-2">
-        <button type="button" data-action="tab-dashboard" id="desk-nav-dashboard" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white text-[#0B3861] shadow-xs flex items-center gap-2 cursor-pointer">
+        <button type="button" onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white text-[#0B3861] shadow-xs flex items-center gap-2 cursor-pointer">
           <span data-i18n="navDashboard">Executive Dashboard</span>
         </button>
 
-        <button type="button" data-action="tab-events" id="desk-nav-events" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
+        <button type="button" onclick="switchTab('events')" id="desk-nav-events" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
           <span data-i18n="navEvents">Banquet Events</span>
           <span id="desk-badge-events" class="px-2 py-0.5 text-[11px] rounded-full bg-white/20 text-white font-semibold tabular-nums">0</span>
         </button>
 
-        <button type="button" data-action="tab-inventory" id="desk-nav-inventory" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
+        <button type="button" onclick="switchTab('inventory')" id="desk-nav-inventory" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
           <span data-i18n="navInventory">Master Inventory (100+)</span>
           <span id="desk-badge-lowstock" class="hidden px-2 py-0.5 text-[11px] rounded-full bg-amber-300 text-slate-950 font-semibold tabular-nums">0</span>
         </button>
 
-        <button type="button" data-action="tab-sr" id="desk-nav-sr" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
+        <button type="button" onclick="switchTab('sr')" id="desk-nav-sr" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
           <span data-i18n="navSrOpname">SR &amp; Stock Opname</span>
           <span id="desk-badge-sr" class="px-2 py-0.5 text-[11px] rounded-full bg-sky-300/25 text-white font-semibold tabular-nums">0</span>
         </button>
 
-        <button type="button" data-action="tab-summary" id="desk-nav-summary" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
+        <button type="button" onclick="switchTab('summary')" id="desk-nav-summary" class="desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer">
           <span data-i18n="navSummary">Warehouse Stock Summary</span>
         </button>
       </nav>
@@ -291,12 +241,12 @@
           </p>
         </div>
       </div>
-      <button type="button" data-action="open-sr-low" class="touch-btn w-full sm:w-auto shrink-0 px-4 py-2.5 bg-[#0B3861] hover:bg-[#155799] text-white font-medium text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+      <button type="button" onclick="openSRModal(false)" class="touch-btn w-full sm:w-auto shrink-0 px-4 py-2.5 bg-[#0B3861] hover:bg-[#155799] text-white font-medium text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
         <span data-i18n="btnCreateSr">Create Store Requisition</span>
       </button>
     </div>
 
-    <!-- TRANSACTION TRACE FILTER BAR (YEAR 2025-2030+, MONTH, FROM DATE, TO DATE) -->
+    <!-- TRANSACTION TRACE FILTER BAR (DATE FROM - TO, MONTH, YEAR 2025-2030) -->
     <div id="globalTraceFilterBar" class="executive-card p-4 bg-white">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-2">
@@ -312,6 +262,12 @@
             <label data-i18n="lblYear" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Year</label>
             <select id="traceYearFilter" onchange="onTraceSelectChange()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
               <option value="ALL">All Years</option>
+              <option value="2030">2030</option>
+              <option value="2029">2029</option>
+              <option value="2028">2028</option>
+              <option value="2027">2027</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
             </select>
           </div>
 
@@ -345,7 +301,7 @@
           </div>
 
           <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
-            <button type="button" data-action="reset-trace" data-i18n="btnResetFilter" class="touch-btn w-full px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer">
+            <button type="button" onclick="resetTraceFilters()" data-i18n="btnResetFilter" class="touch-btn w-full px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer">
               Reset Filter
             </button>
           </div>
@@ -353,7 +309,9 @@
       </div>
     </div>
 
-    <!-- TAB 1: EXECUTIVE BANQUET DASHBOARD -->
+    <!-- =================================================================== -->
+    <!-- TAB 1: EXECUTIVE BANQUET DASHBOARD                                  -->
+    <!-- =================================================================== -->
     <section id="tab-dashboard" class="tab-section space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -361,7 +319,7 @@
           <p data-i18n="dashSubheading" class="text-xs sm:text-sm text-slate-600 mt-0.5">Real-time integration across Banquet Revenue, Guest Supplies &amp; Crew Cost, Venues, Inventory, and Store Requisitions</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" data-action="open-new-event-tab" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <button type="button" onclick="switchTab('events'); openEventModal();" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
             <span data-i18n="btnNewEvent">+ New Banquet Event</span>
           </button>
         </div>
@@ -425,7 +383,7 @@
             <h3 data-i18n="chartVenueTitle" class="font-semibold text-slate-900 text-base">Revenue &amp; Expense Performance by Venue</h3>
             <p class="text-xs text-slate-600">Package revenue vs. meeting amenities &amp; crew expense across venues</p>
           </div>
-          <div id="venueChartFallback" class="h-64 w-full">
+          <div class="h-64 w-full relative">
             <canvas id="venueChart"></canvas>
           </div>
         </div>
@@ -435,7 +393,7 @@
             <h3 data-i18n="chartCatTitle" class="font-semibold text-slate-900 text-base">Supplies Expense by Category</h3>
             <p class="text-xs text-slate-600">Cost distribution across banquet &amp; meeting categories</p>
           </div>
-          <div id="categoryChartFallback" class="h-64 w-full flex items-center justify-center">
+          <div class="h-64 w-full flex items-center justify-center relative">
             <canvas id="categoryChart"></canvas>
           </div>
         </div>
@@ -446,13 +404,13 @@
         <div class="lg:col-span-2 executive-card overflow-hidden">
           <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 data-i18n="ledgerTitle" class="font-semibold text-slate-900 text-base">Banquet Event &amp; Cost Ledger</h3>
+              <h3 data-i18n="ledgerTitle" class="font-semibold text-slate-900 text-base">Recent Banquet Events &amp; Cost Ledger</h3>
               <p class="text-xs text-slate-600">Filtered by selected Year, Month, or Date Range</p>
             </div>
             <input type="text" id="dashSearchInput" onkeyup="renderDashboard()" placeholder="Search company, venue, or PIC..." class="px-3.5 py-2 text-sm text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8] w-full sm:w-64">
           </div>
           <div class="table-scroll-touch">
-            <table class="data-table text-left min-w-[620px]">
+            <table class="data-table w-full text-left border-collapse min-w-[620px]">
               <thead>
                 <tr>
                   <th>Date &amp; Event</th>
@@ -473,21 +431,23 @@
             <p class="text-xs text-slate-600 mb-4">Highest cost-driving supplies in selected period</p>
             <div id="topConsumedList" class="space-y-3.5"></div>
           </div>
-          <button type="button" data-action="tab-inventory" class="touch-btn mt-5 w-full py-2.5 px-4 bg-[#EFF6FF] hover:bg-blue-100 text-[#0B3861] font-medium text-xs rounded-xl border border-blue-200 transition cursor-pointer">
+          <button type="button" onclick="switchTab('inventory')" class="touch-btn mt-5 w-full py-2.5 px-4 bg-[#EFF6FF] hover:bg-blue-100 text-[#0B3861] font-medium text-xs rounded-xl border border-blue-200 transition cursor-pointer">
             Open Full 100+ Master Inventory →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: BANQUET EVENTS & SUPPLIES CALCULATOR -->
+    <!-- =================================================================== -->
+    <!-- TAB 2: BANQUET EVENTS & SUPPLIES CALCULATOR                         -->
+    <!-- =================================================================== -->
     <section id="tab-events" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 data-i18n="eventsHeading" class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">Banquet Events &amp; Amenities Allocation</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Manage company events, packages, venues, staff in charge, and automatic inventory stock deduction</p>
         </div>
-        <button type="button" data-action="open-new-event" class="touch-btn px-5 py-3 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-medium text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+        <button type="button" onclick="openEventModal()" class="touch-btn px-5 py-3 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-medium text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
           <span data-i18n="btnAddEvent">+ Add Banquet Event</span>
         </button>
       </div>
@@ -515,7 +475,7 @@
       <!-- Desktop Table (>= 768px) -->
       <div class="hidden md:block executive-card overflow-hidden">
         <div class="table-scroll-touch">
-          <table class="data-table text-left">
+          <table class="data-table w-full text-left border-collapse">
             <thead>
               <tr>
                 <th>Date &amp; Event</th>
@@ -535,7 +495,9 @@
       </div>
     </section>
 
-    <!-- TAB 3: MASTER INVENTORY (100 MEETING AMENITIES + CUSTOM) -->
+    <!-- =================================================================== -->
+    <!-- TAB 3: MASTER INVENTORY (100 MEETING AMENITIES + CUSTOM)            -->
+    <!-- =================================================================== -->
     <section id="tab-inventory" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -543,11 +505,11 @@
           <p class="text-xs sm:text-sm text-slate-600 mt-0.5">100 standard hotel banquet &amp; meeting amenity items plus custom items, par levels, and SR stock additions</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" data-action="open-sr-low" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-medium text-sm rounded-xl border border-amber-500 transition flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" onclick="openSRModal(true)" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-medium text-sm rounded-xl border border-amber-500 transition flex items-center justify-center gap-2 cursor-pointer">
             <span>Create / Low Stock SR</span>
           </button>
-          <button type="button" data-action="open-new-inv" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-medium text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
-            <span>+ Add Custom Item</span>
+          <button type="button" onclick="openInventoryModal()" class="touch-btn flex-1 sm:flex-initial px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-medium text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>+ Add Custom Amenity</span>
           </button>
         </div>
       </div>
@@ -580,7 +542,7 @@
       <!-- Desktop Master Inventory Table (>= 768px) -->
       <div class="hidden md:block executive-card overflow-hidden">
         <div class="table-scroll-touch">
-          <table class="data-table text-left">
+          <table class="data-table w-full text-left border-collapse">
             <thead>
               <tr>
                 <th>SKU &amp; Item Name</th>
@@ -599,14 +561,16 @@
       </div>
     </section>
 
-    <!-- TAB 4: STORE REQUISITION (SR) & STOCK OPNAME -->
+    <!-- =================================================================== -->
+    <!-- TAB 4: STORE REQUISITION (SR) & STOCK OPNAME                        -->
+    <!-- =================================================================== -->
     <section id="tab-sr" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 data-i18n="srHeading" class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">Store Requisition (SR) &amp; Stock Opname</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Submit Store Requisitions, verify &amp; receive goods from General Store into Master Inventory, and sync physical Opname</p>
         </div>
-        <button type="button" data-action="open-sr-all" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-medium text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+        <button type="button" onclick="openSRModal(true)" class="touch-btn px-4 py-2.5 bg-[#0F4C81] hover:bg-[#1D63B8] text-white font-medium text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
           <span>+ New Store Requisition (SR)</span>
         </button>
       </div>
@@ -617,24 +581,24 @@
         <div>
           <h4 class="text-xs sm:text-sm font-semibold text-[#0B3861]">Standard Banquet SR Receiving Workflow</h4>
           <p class="text-xs text-slate-700 mt-0.5">
-            1. Generate SR (<span class="font-semibold text-amber-800">PENDING</span>) → 2. When General Store delivers items, Banquet PIC clicks <span class="font-semibold text-emerald-800">"Receive Stock (+Add)"</span> → 3. Master Inventory &amp; Warehouse Stock Summary update automatically.
+            1. Generate SR (<span class="font-semibold text-amber-800">PENDING</span>) &rarr; 2. When General Store delivers items, Banquet PIC clicks <span class="font-semibold text-emerald-800">"Receive Stock (+Add)"</span> to add received quantities directly into Master Inventory &rarr; 3. Printable SR Voucher displays <strong>Current Stock (On Hand)</strong>, <strong>Order Qty</strong>, and <strong>Balance Stock (After SR)</strong>.
           </p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- SR List -->
+        <!-- SR Documents Register -->
         <div class="lg:col-span-7 executive-card overflow-hidden flex flex-col">
           <div class="p-5 border-b border-slate-200">
-            <h3 class="font-semibold text-slate-900 text-base">Store Requisition (SR) Register</h3>
-            <p class="text-xs text-slate-600">Filtered by selected Year/Month/Date Range &bull; Print displays Current Stock (On Hand)</p>
+            <h3 class="font-semibold text-slate-900 text-base">Store Requisition (SR) Documents Register</h3>
+            <p class="text-xs text-slate-600">Shows Current On Hand, Order Qty, and Balance Stock (After SR)</p>
           </div>
           <div class="table-scroll-touch flex-1">
-            <table class="data-table text-left min-w-[600px]">
+            <table class="data-table w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr>
                   <th>SR Number &amp; Date</th>
-                  <th>Requested / Received Items</th>
+                  <th>Requested Items &amp; Balance Stock</th>
                   <th class="text-right">Est. Cost</th>
                   <th class="text-center">Status</th>
                   <th class="text-center">Actions</th>
@@ -645,13 +609,13 @@
           </div>
         </div>
 
-        <!-- Stock Opname -->
+        <!-- Physical Stock Opname -->
         <div class="lg:col-span-5 executive-card p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h3 class="font-semibold text-slate-900 text-base">Physical Stock Opname</h3>
-                <p class="text-xs text-slate-600">Enter physical counts. Any item below Par Stock triggers an SR pop-up.</p>
+                <p class="text-xs text-slate-600">Enter physical counts. Items below Par Stock auto-open SR pop-up.</p>
               </div>
               <span class="px-2.5 py-1 bg-[#EFF6FF] text-[#0B3861] font-semibold text-xs rounded-lg border border-blue-200">Live Sync</span>
             </div>
@@ -665,22 +629,24 @@
             <div class="text-xs text-slate-600">
               Variances: <span id="opnameVarianceSummary" class="font-semibold text-slate-900">0 items changed</span>
             </div>
-            <button type="button" data-action="save-opname" class="touch-btn w-full sm:w-auto px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm rounded-xl transition cursor-pointer">
-              Save &amp; Sync Opname
+            <button type="button" onclick="saveStockOpname()" class="touch-btn w-full sm:w-auto px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm rounded-xl transition cursor-pointer">
+              Save Opname &amp; Check Par
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: COMPREHENSIVE WAREHOUSE STOCK SUMMARY & AUDIT TRAIL -->
+    <!-- =================================================================== -->
+    <!-- TAB 5: COMPREHENSIVE WAREHOUSE STOCK SUMMARY & AUDIT TRAIL          -->
+    <!-- =================================================================== -->
     <section id="tab-summary" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 data-i18n="sumHeading" class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">Warehouse Stock Summary &amp; Movement Ledger</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Complete post-event warehouse balance, SR inflows, event deductions, category valuation, and audit trail</p>
+          <h2 data-i18n="sumHeading" class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">Warehouse Stock Summary &amp; Audit Trail</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Complete post-event warehouse balance, SR inflows, event deductions, valuation, and audit trail</p>
         </div>
-        <button type="button" data-action="export-summary-csv" class="touch-btn px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-sm rounded-xl transition flex items-center gap-2 cursor-pointer">
+        <button type="button" onclick="exportStockSummaryCSV()" class="touch-btn px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-sm rounded-xl transition flex items-center gap-2 cursor-pointer">
           <span>Export Stock Summary CSV</span>
         </button>
       </div>
@@ -688,30 +654,27 @@
       <!-- Summary Top KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div class="executive-card p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Total Inventory Valuation</div>
-          <div id="sumKpiValuation" class="text-xl font-semibold text-[#0B3861] tabular-nums">IDR 0</div>
-          <div id="sumKpiTotalUnits" class="text-xs text-slate-600 mt-1 tabular-nums">0 total units in warehouse</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Total Master SKUs</div>
+          <div id="sumKpiSkus" class="text-xl font-semibold text-[#0B3861] tabular-nums">100 SKUs</div>
+          <div id="sumKpiTotalUnits" class="text-xs text-slate-600 mt-1 tabular-nums">0 total remaining units</div>
         </div>
 
         <div class="executive-card p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Total Received via SR (+)</div>
-          <div id="sumKpiReceivedVal" class="text-xl font-semibold text-emerald-700 tabular-nums">IDR 0</div>
-          <div id="sumKpiReceivedUnits" class="text-xs text-slate-600 mt-1 tabular-nums">0 units stocked from SR</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Total Event Used Units (-)</div>
+          <div id="sumKpiConsumedUnits" class="text-xl font-semibold text-[#0F4C81] tabular-nums">0 Units</div>
+          <div id="sumKpiConsumedVal" class="text-xs text-slate-600 mt-1 tabular-nums">IDR 0 total issued value</div>
         </div>
 
         <div class="executive-card p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Total Consumed in Events (-)</div>
-          <div id="sumKpiConsumedVal" class="text-xl font-semibold text-[#0F4C81] tabular-nums">IDR 0</div>
-          <div id="sumKpiConsumedUnits" class="text-xs text-slate-600 mt-1 tabular-nums">0 units issued to events</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Total SR Restocked Units (+)</div>
+          <div id="sumKpiReceivedUnits" class="text-xl font-semibold text-emerald-700 tabular-nums">+0 Units</div>
+          <div id="sumKpiReceivedVal" class="text-xs text-slate-600 mt-1 tabular-nums">IDR 0 received via SR</div>
         </div>
 
         <div class="executive-card p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Warehouse Stock Health</div>
-          <div class="flex items-center gap-2">
-            <span id="sumKpiHealthyCount" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">0 Healthy</span>
-            <span id="sumKpiLowCount" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">0 Below Par</span>
-          </div>
-          <div id="sumKpiOutCount" class="text-xs text-rose-700 font-medium mt-1.5">0 items out of stock (0 qty)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Remaining Warehouse Valuation</div>
+          <div id="sumKpiValuation" class="text-xl font-semibold text-slate-900 tabular-nums">IDR 0</div>
+          <div id="sumKpiHealthSummary" class="text-xs font-medium text-emerald-700 mt-1">0 Healthy &bull; 0 Below Par</div>
         </div>
       </div>
 
@@ -722,15 +685,15 @@
           <p class="text-xs text-slate-600">Aggregated inflows (SR), outflows (Banquet Events), current remaining balance, and valuation per category</p>
         </div>
         <div class="table-scroll-touch">
-          <table class="data-table text-left min-w-[680px]">
+          <table class="data-table w-full text-left border-collapse min-w-[680px]">
             <thead>
               <tr>
                 <th>Amenity Category</th>
                 <th class="text-center">SKU Count</th>
-                <th class="text-right text-emerald-800">(+) Total In (SR)</th>
-                <th class="text-right text-[#0F4C81]">(-) Total Out (Events)</th>
-                <th class="text-right">Current Balance</th>
-                <th class="text-right">Remaining Stock Value</th>
+                <th class="text-right text-emerald-800">(+) SR Added</th>
+                <th class="text-right text-[#0F4C81]">(-) Event Used</th>
+                <th class="text-right">Remaining Stock</th>
+                <th class="text-right">Remaining Valuation</th>
               </tr>
             </thead>
             <tbody id="categorySummaryBody" class="text-sm"></tbody>
@@ -738,12 +701,12 @@
         </div>
       </div>
 
-      <!-- Itemized Warehouse Balance & Movement Table -->
+      <!-- Itemized Warehouse Balance & Audit Trail Table -->
       <div class="executive-card overflow-hidden">
         <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h3 class="font-semibold text-slate-900 text-base">Itemized Warehouse Stock Balance &amp; Movement</h3>
-            <p class="text-xs text-slate-600">Opening Stock + Received via SR − Used in Events = Current Remaining Warehouse Stock</p>
+            <h3 class="font-semibold text-slate-900 text-base">Itemized Warehouse Stock Audit Trail</h3>
+            <p class="text-xs text-slate-600">Opening Stock + SR Added (+) &minus; Event Used (&minus;) = Remaining Warehouse Stock</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="text" id="sumSearchInput" onkeyup="renderStockSummary()" placeholder="Search SKU or item name..." class="px-3.5 py-2 text-xs sm:text-sm text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
@@ -763,23 +726,23 @@
               <option value="ALL">All Status</option>
               <option value="LOW">Below Par / Need SR</option>
               <option value="HEALTHY">Healthy</option>
-              <option value="HIGH_USAGE">High Consumption (&gt;0 Used)</option>
+              <option value="HIGH_USAGE">Used in Events (&gt;0)</option>
             </select>
           </div>
         </div>
         <div class="table-scroll-touch max-h-[520px] overflow-y-auto">
-          <table class="data-table text-left min-w-[960px]">
+          <table class="data-table w-full text-left border-collapse min-w-[980px]">
             <thead class="sticky top-0 z-10">
               <tr>
-                <th>SKU &amp; Item Name</th>
+                <th>SKU</th>
+                <th>Item Name</th>
                 <th>Category</th>
-                <th class="text-center">Unit</th>
-                <th class="text-right">Opening</th>
-                <th class="text-right text-emerald-800">(+) SR In</th>
-                <th class="text-right text-[#0F4C81]">(-) Events Out</th>
-                <th class="text-right">Current Stock</th>
+                <th class="text-right">Opening Stock</th>
+                <th class="text-right text-emerald-800">SR Added (+)</th>
+                <th class="text-right text-[#0F4C81]">Event Used (&minus;)</th>
+                <th class="text-right">Remaining Stock</th>
                 <th class="text-right">Min Par</th>
-                <th class="text-right">Stock Value</th>
+                <th class="text-right">Valuation</th>
                 <th class="text-center">Status</th>
               </tr>
             </thead>
@@ -788,14 +751,14 @@
         </div>
       </div>
 
-      <!-- Recent Stock Movement Audit Trail -->
+      <!-- Recent Stock Movement Audit Log -->
       <div class="executive-card overflow-hidden">
         <div class="p-5 border-b border-slate-200">
-          <h3 class="font-semibold text-slate-900 text-base">Stock Movement Audit Trail (Inflows &amp; Outflows)</h3>
-          <p class="text-xs text-slate-600">Chronological log filtered by selected Year, Month, or Date Range</p>
+          <h3 class="font-semibold text-slate-900 text-base">Chronological Stock Movement Log (Inflows &amp; Outflows)</h3>
+          <p class="text-xs text-slate-600">Filtered by selected Year, Month, or Date Range</p>
         </div>
         <div class="table-scroll-touch max-h-80 overflow-y-auto">
-          <table class="data-table text-left min-w-[680px]">
+          <table class="data-table w-full text-left border-collapse min-w-[680px]">
             <thead>
               <tr>
                 <th>Date &amp; Reference</th>
@@ -813,42 +776,42 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom 5-Tab Navigation -->
   <nav class="mobile-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-300 shadow-lg flex items-center justify-around pt-1.5 px-1">
-    <button type="button" data-action="tab-dashboard" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-[#0F4C81] font-semibold text-[11px] flex-1 cursor-pointer">
+    <button type="button" onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-[#0F4C81] font-semibold text-[11px] flex-1 cursor-pointer">
       <span>Dashboard</span>
     </button>
-    <button type="button" data-action="tab-events" id="mob-nav-events" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
+    <button type="button" onclick="switchTab('events')" id="mob-nav-events" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
       <span>Events</span>
     </button>
-    <button type="button" data-action="tab-inventory" id="mob-nav-inventory" class="mob-nav-btn relative flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
+    <button type="button" onclick="switchTab('inventory')" id="mob-nav-inventory" class="mob-nav-btn relative flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
       <span>Inventory</span>
       <span id="mob-badge-lowstock" class="hidden absolute top-0.5 right-2 px-1.5 py-0.2 text-[9px] rounded-full bg-amber-400 text-slate-950 font-semibold">0</span>
     </button>
-    <button type="button" data-action="tab-sr" id="mob-nav-sr" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
+    <button type="button" onclick="switchTab('sr')" id="mob-nav-sr" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
       <span>SR</span>
     </button>
-    <button type="button" data-action="tab-summary" id="mob-nav-summary" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
+    <button type="button" onclick="switchTab('summary')" id="mob-nav-summary" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-600 font-medium text-[11px] flex-1 cursor-pointer">
       <span>Summary</span>
     </button>
   </nav>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 1: ADD / EDIT BANQUET EVENT                         -->
-  <!-- ========================================================= -->
-  <div id="eventModal" class="hidden bqt-modal-backdrop">
-    <div class="bqt-modal-card max-w-4xl w-full">
-      <div class="vhp-header-bg text-white px-5 py-4 flex items-center justify-between rounded-t-2xl">
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADD / EDIT BANQUET EVENT                                     -->
+  <!-- ===================================================================== -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-5">
+    <div class="relative z-10 bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-auto my-2 sm:my-6 overflow-hidden border border-slate-200">
+      <div class="vhp-header-bg text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <h3 id="eventModalTitle" class="font-semibold text-base sm:text-lg">Banquet Event Entry</h3>
+          <h3 id="eventModalTitle" class="font-semibold text-base sm:text-lg">New Banquet Event Entry</h3>
           <p class="text-xs text-sky-100">Used supplies automatically deduct stock from Master Inventory</p>
         </div>
-        <button type="button" data-action="close-event-modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+        <button type="button" data-action="close-modal" data-target="eventModal" onclick="closeModal('eventModal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div id="eventFormBody" class="p-5 sm:p-6 space-y-5">
+      <div id="eventFormContainer" class="p-5 sm:p-6 space-y-5">
         <input type="hidden" id="evEditId" value="" />
 
         <!-- Section 1: Event & Package -->
@@ -899,8 +862,8 @@
 
           <div class="mt-3 p-3 rounded-xl bg-[#EFF6FF] border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p id="packageRatioFormulaText" class="text-xs text-slate-700"></p>
-            <button type="button" data-action="apply-ideal-ratio" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-medium transition cursor-pointer">
-              Apply Ideal Package Ratio
+            <button type="button" onclick="onPackageOrPaxChange(true)" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-medium transition cursor-pointer">
+              Apply Ideal Ratio
             </button>
           </div>
         </div>
@@ -919,16 +882,16 @@
                   <input type="checkbox" name="evStaff" value="Octa" class="rounded text-[#0F4C81]"> Octa
                 </label>
                 <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-800 cursor-pointer">
-                  <input type="checkbox" name="evStaff" value="Dedi" class="rounded text-[#0F4C81]"> Dedi
+                  <input type="checkbox" name="evStaff" value="Satar" class="rounded text-[#0F4C81]"> Satar
                 </label>
                 <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-800 cursor-pointer">
-                  <input type="checkbox" name="evStaff" value="Satar" class="rounded text-[#0F4C81]"> Satar
+                  <input type="checkbox" name="evStaff" value="Pardi" class="rounded text-[#0F4C81]"> Pardi
                 </label>
                 <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-800 cursor-pointer">
                   <input type="checkbox" name="evStaff" value="Kila" class="rounded text-[#0F4C81]"> Kila
                 </label>
                 <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-800 cursor-pointer">
-                  <input type="checkbox" name="evStaff" value="Pardi" class="rounded text-[#0F4C81]"> Pardi
+                  <input type="checkbox" name="evStaff" value="Dedi" class="rounded text-[#0F4C81]"> Dedi
                 </label>
                 <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-xs font-medium text-amber-900 cursor-pointer">
                   <input type="checkbox" id="evCustomStaffCheck" onchange="toggleCustomStaffBox()" class="rounded text-amber-600"> + Custom Staff
@@ -954,26 +917,27 @@
               <p class="text-[11px] text-slate-600">Green = IDEAL within package ratio | Red = OVER package limit for Pax</p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" data-action="toggle-quick-custom" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-medium transition cursor-pointer">
+              <button type="button" onclick="toggleQuickCustomAmenity()" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-medium transition cursor-pointer">
                 + Add Custom Amenity
               </button>
-              <button type="button" data-action="reset-event-supplies" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition cursor-pointer">
+              <button type="button" onclick="resetEventSupplyQuantities()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition cursor-pointer">
                 Reset 0
               </button>
             </div>
           </div>
 
-          <!-- Quick Custom Amenity Inline Drawer -->
-          <div id="quickCustomAmenityDrawer" class="hidden mb-3 p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 space-y-2.5">
+          <!-- Quick Custom Amenity Inline Creator -->
+          <div id="quickCustomAmenityDrawer" class="hidden mb-3 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
             <div class="text-xs font-semibold text-indigo-950">Quick Add Custom Meeting Amenity (Saved to Master Inventory &amp; Allocated)</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <input type="text" id="qcName" placeholder="Custom item name..." class="col-span-2 px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
               <input type="text" id="qcUnit" placeholder="Unit (Pcs/Set)" value="Pcs" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
               <input type="number" id="qcCost" placeholder="Unit Cost" value="5000" min="0" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
+              <input type="number" id="qcStock" placeholder="Init Stock" value="100" min="1" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
             </div>
             <div class="flex justify-end gap-2">
-              <button type="button" data-action="toggle-quick-custom" class="px-3 py-1.5 text-xs text-slate-600 cursor-pointer">Cancel</button>
-              <button type="button" data-action="create-quick-custom" class="px-3.5 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-medium cursor-pointer">Save &amp; Add to Event</button>
+              <button type="button" onclick="toggleQuickCustomAmenity()" class="px-3 py-1.5 text-xs text-slate-600 cursor-pointer">Cancel</button>
+              <button type="button" onclick="createQuickCustomAmenity()" class="px-3.5 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-medium cursor-pointer">Save &amp; Add to Event</button>
             </div>
           </div>
 
@@ -989,12 +953,12 @@
           </div>
 
           <div class="table-scroll-touch max-h-64 overflow-y-auto border border-slate-200 rounded-xl">
-            <table class="data-table text-left min-w-[680px]">
+            <table class="data-table w-full text-left border-collapse min-w-[680px]">
               <thead class="sticky top-0 z-10">
                 <tr>
                   <th>Amenity / Supply Item</th>
-                  <th class="text-right">Stock</th>
-                  <th class="text-center">Ideal Max</th>
+                  <th class="text-right">Available Stock</th>
+                  <th class="text-center">Max Ideal (Ratio)</th>
                   <th class="text-center">Qty Used</th>
                   <th class="text-center">Ratio Status</th>
                   <th class="text-right">Subtotal</th>
@@ -1005,11 +969,14 @@
           </div>
         </div>
 
-        <!-- Visible In-Modal Validation Message -->
-        <div id="eventValidationBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold"></div>
+        <!-- Visible In-Modal Validation Banner -->
+        <div id="eventValidationBanner" class="hidden p-3.5 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-900 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2">
+          <span id="eventValidationText">Please complete all required fields.</span>
+          <button type="button" onclick="document.getElementById('eventValidationBanner').classList.add('hidden')" class="text-rose-700 hover:text-rose-950 px-2 py-0.5 text-xs font-bold cursor-pointer">✕</button>
+        </div>
 
-        <!-- Footer Bar -->
-        <div class="bqt-modal-footer p-4 rounded-2xl bg-[#0B3861] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <!-- Sticky Financial Footer -->
+        <div class="relative z-30 p-4 rounded-2xl bg-[#0B3861] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="grid grid-cols-3 gap-4 w-full sm:w-auto">
             <div>
               <span class="text-[10px] uppercase tracking-wider text-sky-200 block">Est. Revenue</span>
@@ -1025,10 +992,10 @@
             </div>
           </div>
           <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-            <button type="button" data-action="close-event-modal" class="touch-btn px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+            <button type="button" data-action="close-modal" data-target="eventModal" onclick="closeModal('eventModal')" class="touch-btn px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
               Cancel
             </button>
-            <button type="button" data-action="save-event" id="eventSubmitBtn" class="touch-btn px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-500 active:bg-emerald-600 text-slate-950 font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
+            <button type="button" id="eventSubmitBtn" data-action="save-event" onclick="saveBanquetEvent()" class="touch-btn px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-slate-950 font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
               Save &amp; Deduct Stock
             </button>
           </div>
@@ -1037,14 +1004,17 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 2: ADD / EDIT INVENTORY ITEM                        -->
-  <!-- ========================================================= -->
-  <div id="inventoryModal" class="hidden bqt-modal-backdrop">
-    <div class="bqt-modal-card max-w-lg w-full">
-      <div class="vhp-header-bg text-white px-5 py-4 flex items-center justify-between rounded-t-2xl">
-        <h3 id="invModalHeading" class="font-semibold text-base sm:text-lg">Add Custom Inventory Item</h3>
-        <button type="button" data-action="close-inv-modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD / EDIT MASTER INVENTORY ITEM                             -->
+  <!-- ===================================================================== -->
+  <div id="inventoryModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-5">
+    <div class="relative z-10 bg-white rounded-2xl shadow-2xl max-w-xl w-full mx-auto my-4 overflow-hidden border border-slate-200">
+      <div class="vhp-header-bg text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="invModalHeading" class="font-semibold text-base sm:text-lg">Add Custom Inventory Item</h3>
+          <p class="text-xs text-sky-100">Manage meeting amenity SKU, unit cost, stock on hand, par stock, and pax ratio</p>
+        </div>
+        <button type="button" data-action="close-modal" data-target="inventoryModal" onclick="closeModal('inventoryModal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1054,24 +1024,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">SKU Code *</label>
-            <input type="text" id="invSku" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
+            <input type="text" id="invSku" placeholder="e.g. CUST-101" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
           </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Unit *</label>
-            <input type="text" id="invUnit" placeholder="Pcs, Btl, Pack, Box" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Item Name *</label>
-          <input type="text" id="invName" placeholder="e.g. VIP Leather Notebook A5" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Category *</label>
             <select id="invCategory" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
-              <option value="Custom Amenities">Custom Amenities</option>
               <option value="Beverages & Condiments">Beverages &amp; Condiments</option>
               <option value="Writing & Stationery">Writing &amp; Stationery</option>
               <option value="Tissue & Table Napkins">Tissue &amp; Table Napkins</option>
@@ -1080,55 +1037,65 @@
               <option value="Hygiene & Sanitizer">Hygiene &amp; Sanitizer</option>
               <option value="Signage & VIP">Signage &amp; VIP</option>
               <option value="Room Setup & Hardware">Room Setup &amp; Hardware</option>
+              <option value="Custom Amenities">Custom Amenities</option>
             </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Unit Cost (IDR) *</label>
-            <input type="number" id="invUnitCost" min="0" value="5000" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Current Stock *</label>
-            <input type="number" id="invStock" min="0" value="100" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Minimum Par Stock *</label>
-            <input type="number" id="invPar" min="1" value="30" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Base Ratio per Pax (e.g. 1 = 1/pax, 0.1 = 1 per 10 pax)</label>
-          <input type="number" step="0.01" min="0" id="invRatio" value="1.0" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
+          <label class="block text-xs font-medium text-slate-700 mb-1">Amenity / Supply Name *</label>
+          <input type="text" id="invName" placeholder="e.g. Exclusive VIP Gold Pen & Leather Folder" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Unit *</label>
+            <input type="text" id="invUnit" value="Pcs" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Unit Cost (IDR)</label>
+            <input type="number" id="invUnitCost" min="0" value="5000" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Current Stock</label>
+            <input type="number" id="invStock" min="0" value="100" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Min Par Stock</label>
+            <input type="number" id="invPar" min="1" value="30" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Default Ratio per Pax (1 = 1/pax, 0.1 = 1 per 10 pax)</label>
+          <input type="number" id="invRatio" step="0.01" min="0" value="1.0" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
         </div>
 
         <div id="invValidationBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold"></div>
 
-        <div class="bqt-modal-footer flex justify-end gap-2.5 pt-3 border-t border-slate-200">
-          <button type="button" data-action="close-inv-modal" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">
+        <div class="relative z-30 flex justify-end gap-2.5 pt-2">
+          <button type="button" data-action="close-modal" data-target="inventoryModal" onclick="closeModal('inventoryModal')" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">
             Cancel
           </button>
-          <button type="button" data-action="save-inv-item" id="btnSaveInvItem" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] active:bg-[#0B3861] text-white text-sm font-semibold shadow cursor-pointer">
-            Save Item
+          <button type="button" data-action="save-inventory" onclick="saveInventoryItem()" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-sm font-semibold shadow transition cursor-pointer">
+            Save Inventory Item
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 3: STORE REQUISITION (SR) POPUP                     -->
-  <!-- ========================================================= -->
-  <div id="srModal" class="hidden bqt-modal-backdrop">
-    <div class="bqt-modal-card max-w-2xl w-full">
-      <div class="bg-amber-400 text-slate-950 px-5 py-4 flex items-center justify-between border-b border-amber-500 rounded-t-2xl">
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: STORE REQUISITION (SR) POPUP WITH LIVE BALANCE STOCK         -->
+  <!-- ===================================================================== -->
+  <div id="srModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-5">
+    <div class="relative z-10 bg-white rounded-2xl shadow-2xl max-w-3xl w-full mx-auto my-4 overflow-hidden border border-slate-200">
+      <div class="bg-amber-400 text-slate-950 px-5 py-4 flex items-center justify-between border-b border-amber-500">
         <div>
           <h3 class="font-semibold text-base sm:text-lg">Store Requisition (SR) — Below Par Stock Replenishment</h3>
           <p class="text-xs text-slate-900">Submit SR to General Store; once delivered, click "Receive Stock (+Add)" in SR tab</p>
         </div>
-        <button type="button" data-action="close-sr-modal" class="p-2 rounded-xl bg-slate-950/10 hover:bg-slate-950/20 text-slate-950 cursor-pointer">
+        <button type="button" data-action="close-modal" data-target="srModal" onclick="closeModal('srModal')" class="p-2 rounded-xl bg-slate-950/10 hover:bg-slate-950/20 text-slate-950 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1146,7 +1113,7 @@
         </div>
 
         <div class="table-scroll-touch max-h-64 overflow-y-auto border border-slate-200 rounded-xl">
-          <table class="data-table w-full text-left border-collapse min-w-[600px]">
+          <table class="data-table w-full text-left border-collapse min-w-[640px]">
             <thead class="sticky top-0 z-10">
               <tr>
                 <th>Item Name</th>
@@ -1156,7 +1123,7 @@
                 <th class="text-right">Est. Value</th>
               </tr>
             </thead>
-            <tbody id="srPopupItemsBody" class="text-xs sm:text-sm"></tbody>
+            <tbody id="srDraftTableBody" class="text-xs sm:text-sm"></tbody>
           </table>
         </div>
 
@@ -1167,11 +1134,11 @@
 
         <div id="srValidationBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold"></div>
 
-        <div class="bqt-modal-footer flex justify-end gap-2.5 pt-2">
-          <button type="button" data-action="close-sr-modal" id="btnSrLater" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">
+        <div class="relative z-30 flex justify-end gap-2.5 pt-2">
+          <button type="button" data-action="close-modal" data-target="srModal" onclick="closeModal('srModal')" class="touch-btn px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">
             Later
           </button>
-          <button type="button" data-action="submit-sr" id="btnSubmitSrVoucher" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] active:bg-[#092C4C] text-white text-sm font-semibold shadow transition cursor-pointer">
+          <button type="button" id="btnSubmitSrVoucher" data-action="submit-sr" onclick="submitNewSR()" class="touch-btn px-5 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] active:bg-[#092C4C] text-white text-sm font-semibold shadow transition cursor-pointer">
             Submit SR &amp; Print Voucher
           </button>
         </div>
@@ -1179,46 +1146,22 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 4: PRINTABLE VOUCHER PREVIEW & PRINT AREA           -->
-  <!-- ========================================================= -->
-  <div id="voucherPreviewModal" class="hidden bqt-modal-backdrop">
-    <div class="bqt-modal-card max-w-4xl w-full">
-      <div class="vhp-header-bg text-white px-5 py-3.5 flex items-center justify-between rounded-t-2xl">
-        <div>
-          <h3 class="font-semibold text-sm sm:text-base">Printable Voucher Preview</h3>
-          <p class="text-xs text-sky-100">Includes Current Stock (On Hand) &amp; Min Par for Management Verification</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" data-action="trigger-browser-print" class="px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-500 text-slate-950 text-xs font-semibold cursor-pointer">
-            Print Document
-          </button>
-          <button type="button" data-action="close-voucher-preview" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-medium cursor-pointer">
-            Close
-          </button>
-        </div>
-      </div>
-      <div id="printArea" class="p-5 sm:p-8 bg-white rounded-b-2xl"></div>
-    </div>
-  </div>
+  <!-- Printable Document Container -->
+  <div id="printArea" class="hidden"></div>
 
-  <!-- ========================================================= -->
-  <!-- SINGLE CLEAN VANILLA JS BLOCK AT BOTTOM OF BODY           -->
-  <!-- ========================================================= -->
   <script>
     // =========================================================================
-    // 0. SUPABASE CLOUD CLIENT (SAFE OPTIONAL INITIALIZATION)
+    // 0. SUPABASE CLOUD CONFIGURATION
     // =========================================================================
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
-
+    const SUPABASE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
     let supabaseClient = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === "function") {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       }
     } catch (e) {
-      supabaseClient = null;
+      console.warn("Supabase client init skipped:", e);
     }
 
     function setCloudStatus(mode, label) {
@@ -1226,13 +1169,9 @@
       const txt = document.getElementById("cloudStatusText");
       if (!dot || !txt) return;
       txt.textContent = label;
-      if (mode === "synced") {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-      } else if (mode === "syncing") {
-        dot.className = "w-2 h-2 rounded-full bg-sky-300";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400";
-      }
+      if (mode === "synced") dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+      else if (mode === "syncing") dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-pulse";
+      else dot.className = "w-2 h-2 rounded-full bg-amber-400";
     }
 
     // =========================================================================
@@ -1265,12 +1204,12 @@
         kpiStockLabel: "Inventory & SR",
         chartVenueTitle: "Revenue & Expense Performance by Venue",
         chartCatTitle: "Supplies Expense by Category",
-        ledgerTitle: "Banquet Event & Cost Ledger",
+        ledgerTitle: "Recent Banquet Events & Cost Ledger",
         eventsHeading: "Banquet Events & Amenities Allocation",
         btnAddEvent: "+ Add Banquet Event",
         invHeading: "Master Inventory — Meeting Amenities & Supplies",
         srHeading: "Store Requisition (SR) & Stock Opname",
-        sumHeading: "Warehouse Stock Summary & Movement Ledger"
+        sumHeading: "Warehouse Stock Summary & Audit Trail"
       },
       id: {
         appTitle: "Kontrol Biaya Banquet & Inventaris",
@@ -1307,18 +1246,11 @@
       }
     };
 
-    let currentLang = "en";
-    try {
-      currentLang = localStorage.getItem("ph_bnq_lang") || "en";
-    } catch (e) {
-      currentLang = "en";
-    }
+    let currentLang = localStorage.getItem("ph_bnq_lang") || "en";
 
     function setLanguage(lang) {
       currentLang = lang === "id" ? "id" : "en";
-      try {
-        localStorage.setItem("ph_bnq_lang", currentLang);
-      } catch (e) {}
+      localStorage.setItem("ph_bnq_lang", currentLang);
 
       const btnEn = document.getElementById("lang-btn-en");
       const btnId = document.getElementById("lang-btn-id");
@@ -1417,6 +1349,7 @@
       else if (item.category === "Hygiene & Sanitizer") mult = rule.hygiene;
       else if (item.category === "Signage & VIP") mult = rule.vip;
       else if (item.category === "Room Setup & Hardware") mult = rule.setup;
+      else mult = 1.0;
 
       const baseRatio = typeof item.defaultRatio === "number" ? item.defaultRatio : 1.0;
       if (baseRatio <= 0 || mult <= 0) return 0;
@@ -1429,6 +1362,7 @@
     // 4. 100 MASTER HOTEL MEETING AMENITIES & SUPPLIES CATALOG
     // =========================================================================
     const MASTER_100_AMENITIES = [
+      // 1-20: Beverages & Condiments
       ["AMN-001", "Mineral Water Bottle 330ml (Platinum Custom Label)", "Beverages & Condiments", "Btl", 2300, 1800, 500, 1.0],
       ["AMN-002", "Mineral Water Bottle 600ml (VIP / Speaker)", "Beverages & Condiments", "Btl", 3400, 450, 120, 0.15],
       ["AMN-003", "Sparkling Mineral Water Glass 330ml (VVIP)", "Beverages & Condiments", "Btl", 14500, 120, 36, 0.05],
@@ -1450,6 +1384,7 @@
       ["AMN-019", "Mini Dark Chocolate Praline (VIP Amenity)", "Beverages & Condiments", "Pcs", 3500, 400, 100, 0.1],
       ["AMN-020", "Medjool Dates / Kurma VIP Hospitality Pack", "Beverages & Condiments", "Pack", 12000, 150, 40, 0.05],
 
+      // 21-40: Writing & Stationery
       ["AMN-021", "Banquet Notepad A5 (Platinum Gold Embossed)", "Writing & Stationery", "Pcs", 4200, 1200, 350, 1.0],
       ["AMN-022", "Banquet Ballpoint Pen Exclusive (Platinum Logo)", "Writing & Stationery", "Pcs", 2800, 1400, 400, 1.0],
       ["AMN-023", "Wooden HB Pencil with Eraser (Seminar Kit)", "Writing & Stationery", "Pcs", 1500, 800, 200, 0.3],
@@ -1471,6 +1406,7 @@
       ["AMN-039", "Paper Clips & Binder Clips Assorted Box", "Writing & Stationery", "Box", 8000, 60, 15, 0.02],
       ["AMN-040", "Heavy-Duty Stapler + Staples No. 10 Set", "Writing & Stationery", "Set", 18500, 35, 10, 0.01],
 
+      // 41-52: Tissue & Table Napkins
       ["AMN-041", "Cocktail Paper Napkin White Embossed (2-Ply)", "Tissue & Table Napkins", "Pcs", 280, 6000, 1500, 2.0],
       ["AMN-042", "Dinner Paper Napkin Folded Gold/Ivory", "Tissue & Table Napkins", "Pcs", 650, 3500, 800, 1.0],
       ["AMN-043", "Facial Tissue Box 180 Sheets (Banquet Table)", "Tissue & Table Napkins", "Box", 8500, 280, 80, 0.12],
@@ -1484,6 +1420,7 @@
       ["AMN-051", "Table Skirting Pleated Satin (Laundry Fee)", "Tissue & Table Napkins", "Pcs", 15000, 120, 35, 0.05],
       ["AMN-052", "Banquet Chair Cover Stretch Spandex (Laundry Fee)", "Tissue & Table Napkins", "Pcs", 4500, 1000, 300, 0.5],
 
+      // 53-68: Tableware & Glassware
       ["AMN-053", "Sterno Gel Chafing Dish Fuel Can (200g)", "Tableware & Glassware", "Can", 9500, 420, 120, 0.18],
       ["AMN-054", "Wooden Coffee Stirrer Individually Wrapped", "Tableware & Glassware", "Pcs", 180, 5000, 1200, 1.0],
       ["AMN-055", "Hygienic Toothpick Paper Wrapped", "Tableware & Glassware", "Pcs", 120, 6000, 1500, 1.0],
@@ -1501,6 +1438,7 @@
       ["AMN-067", "Portable Butane Gas Cartridge (Live Cooking)", "Tableware & Glassware", "Can", 21000, 60, 20, 0.03],
       ["AMN-068", "Crystal Glass Candy Dish + Stainless Tongs", "Tableware & Glassware", "Set", 28000, 80, 25, 0.04],
 
+      // 69-78: AV & Presentation
       ["AMN-069", "Alkaline AA Battery (Wireless Mic / Pointer)", "AV & Presentation", "Pcs", 5500, 350, 100, 0.08],
       ["AMN-070", "Alkaline AAA Battery (Presenter Clicker)", "AV & Presentation", "Pcs", 5000, 250, 80, 0.05],
       ["AMN-071", "9V Alkaline Battery (Clip-On / Headset Mic)", "AV & Presentation", "Pcs", 18000, 80, 24, 0.02],
@@ -1512,6 +1450,7 @@
       ["AMN-077", "USB-C to HDMI Multiport Adapter", "AV & Presentation", "Pcs", 95000, 20, 6, 0.01],
       ["AMN-078", "Extension Power Strip 4-Socket Surge Protector", "AV & Presentation", "Pcs", 75000, 35, 10, 0.02],
 
+      // 79-86: Hygiene & Sanitizer
       ["AMN-079", "Refreshing Wet Towel Tissue Single Pack (Platinum)", "Hygiene & Sanitizer", "Pcs", 950, 3500, 900, 1.0],
       ["AMN-080", "Hand Sanitizer Gel Pump 500ml (Entrance & Buffet)", "Hygiene & Sanitizer", "Btl", 28000, 75, 25, 0.04],
       ["AMN-081", "Alcohol Disinfectant Spray 250ml (Mic & Podium)", "Hygiene & Sanitizer", "Btl", 22000, 60, 20, 0.03],
@@ -1521,6 +1460,7 @@
       ["AMN-085", "Heavy-Duty Garbage Bag Black 90x120cm (Pack)", "Hygiene & Sanitizer", "Pack", 26000, 90, 30, 0.04],
       ["AMN-086", "Air Freshener Automatic Refill Can (Ballroom/Hall)", "Hygiene & Sanitizer", "Can", 34000, 45, 15, 0.02],
 
+      // 87-94: Signage & VIP
       ["AMN-087", "Acrylic Table Tent Name Card Holder A5", "Signage & VIP", "Pcs", 18000, 180, 50, 0.08],
       ["AMN-088", "Buffet Food Label Tent Card (Allergen & Menu)", "Signage & VIP", "Pcs", 1500, 600, 150, 0.15],
       ["AMN-089", "Table Number Acrylic Stand (1–50)", "Signage & VIP", "Pcs", 15000, 100, 30, 0.05],
@@ -1530,6 +1470,7 @@
       ["AMN-093", "VIP Fresh Fruit Basket Arrangement", "Signage & VIP", "Basket", 125000, 25, 8, 0.02],
       ["AMN-094", "Cold Scented Oshibori Towel (VVIP Welcome)", "Signage & VIP", "Pcs", 3200, 400, 100, 0.1],
 
+      // 95-100: Room Setup & Hardware
       ["AMN-095", "Ceremonial Ribbon Cutting Kit (Gold Scissors & Tray)", "Room Setup & Hardware", "Set", 150000, 12, 4, 0.01],
       ["AMN-096", "Traditional Gong & Mallet Opening Ceremony Set", "Room Setup & Hardware", "Set", 200000, 10, 3, 0.01],
       ["AMN-097", "VIP Guest Book Hardcover Velvet + Gold Pen", "Room Setup & Hardware", "Set", 95000, 25, 8, 0.01],
@@ -1627,16 +1568,16 @@
         status: "PENDING",
         receivedAt: null,
         items: [
-          { itemId: "AMN-001", name: "Mineral Water Bottle 330ml (Platinum Custom Label)", unit: "Btl", stockAtRequest: 720, parAtRequest: 500, qtyOrder: 600, unitCost: 2300 },
+          { itemId: "AMN-001", name: "Mineral Water Bottle 330ml (Platinum Custom Label)", unit: "Btl", stockAtRequest: 1040, parAtRequest: 500, qtyOrder: 600, unitCost: 2300 },
           { itemId: "AMN-021", name: "Banquet Notepad A5 (Platinum Gold Embossed)", unit: "Pcs", stockAtRequest: 870, parAtRequest: 350, qtyOrder: 300, unitCost: 4200 }
         ]
       }
     ];
 
     // =========================================================================
-    // 5. STATE MANAGEMENT & SUPABASE + LOCALSTORAGE PERSISTENCE
+    // 5. STATE MANAGEMENT & SUPABASE CLOUD + LOCALSTORAGE SYNC
     // =========================================================================
-    const STORAGE_KEY = "phb_banquet_cloud_v7";
+    const STORAGE_KEY = "phb_banquet_cloud_v8";
 
     let state = {
       inventory: [],
@@ -1651,13 +1592,13 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn("localStorage save failed:", e);
+        console.warn("localStorage write warning:", e);
       }
     }
 
     async function syncAllToSupabase() {
       if (!supabaseClient) {
-        setCloudStatus("local", "Local Storage Ready");
+        setCloudStatus("local", "Local Cache Mode");
         return;
       }
       setCloudStatus("syncing", "Syncing Cloud...");
@@ -1714,14 +1655,14 @@
 
         setCloudStatus("synced", "Cloud Synced");
       } catch (err) {
-        console.warn("Supabase sync fallback to local:", err.message || err);
-        setCloudStatus("local", "Local Saved");
+        console.warn("Supabase sync warning (saved locally):", err.message || err);
+        setCloudStatus("local", "Local Cache");
       }
     }
 
     async function syncFromSupabase(showFeedback) {
       if (!supabaseClient) {
-        setCloudStatus("local", "Local Storage Ready");
+        setCloudStatus("local", "Local Cache Mode");
         return;
       }
       setCloudStatus("syncing", "Syncing Cloud...");
@@ -1787,29 +1728,30 @@
           await syncAllToSupabase();
         }
       } catch (err) {
-        console.warn("Supabase fetch fallback:", err.message || err);
-        setCloudStatus("local", "Local Saved");
+        console.warn("Supabase fetch fallback to localStorage:", err.message || err);
+        setCloudStatus("local", "Local Cache");
         if (showFeedback) {
-          showToast(currentLang === "id" ? "Menggunakan penyimpanan lokal." : "Using local storage.");
+          showToast(currentLang === "id" ? "Menggunakan cache lokal." : "Using local cache.");
         }
       }
     }
 
     function loadState() {
-      let saved = null;
-      try {
-        saved = localStorage.getItem(STORAGE_KEY);
-      } catch (e) {}
-
+      const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
-          state = JSON.parse(saved);
-          state.inventory.forEach(item => {
-            if (typeof item.openingStock !== "number") item.openingStock = item.stock;
-            if (typeof item.defaultRatio !== "number") item.defaultRatio = 1;
-          });
-          return;
-        } catch (e) {}
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.inventory) && parsed.inventory.length > 0) {
+            state = parsed;
+            state.inventory.forEach(item => {
+              if (typeof item.openingStock !== "number") item.openingStock = item.stock;
+              if (typeof item.defaultRatio !== "number") item.defaultRatio = 1;
+            });
+            return;
+          }
+        } catch (e) {
+          console.warn("Corrupt local cache, resetting:", e);
+        }
       }
 
       state.inventory = buildInitialInventory();
@@ -1831,24 +1773,37 @@
     }
 
     async function resetDemoData() {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
+      const msg = currentLang === "id"
+        ? "Reset seluruh data demo ke pengaturan awal dan sinkronkan ke Cloud?"
+        : "Reset all demo data to initial defaults and sync to Cloud?";
+      if (!confirm(msg)) return;
+
+      localStorage.removeItem(STORAGE_KEY);
       loadState();
       populateTraceYearOptions();
       refreshAllViews();
-      await persistState();
+
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from("bqt_events").delete().neq("id", "NONE");
+          await supabaseClient.from("bqt_srs").delete().neq("id", "NONE");
+          await supabaseClient.from("bqt_inventory").delete().neq("id", "NONE");
+          await syncAllToSupabase();
+        } catch (e) {
+          console.warn(e);
+        }
+      }
       showToast(currentLang === "id" ? "Data demo berhasil di-reset." : "Demo data restored to initial state.");
     }
 
     // =========================================================================
-    // 6. TRANSACTION TRACING FILTER (YEAR 2025-2030+, MONTH, FROM/TO DATE)
+    // 6. TRANSACTION TRACING FILTER (YEAR 2025-2030, MONTH, FROM DATE, TO DATE)
     // =========================================================================
     function populateTraceYearOptions() {
       const yearSelect = document.getElementById("traceYearFilter");
       if (!yearSelect) return;
       const prevVal = yearSelect.value;
-      const years = new Set(["2025", "2026", "2027", "2028", "2029", "2030"]);
+      const years = new Set(["2025", "2026", "2027", "2028", "2029", "2030", String(new Date().getFullYear())]);
 
       state.events.forEach(ev => {
         if (ev.date && ev.date.length >= 4) years.add(ev.date.slice(0, 4));
@@ -1948,20 +1903,20 @@
 
     function showToast(msg) {
       const container = document.getElementById("toastContainer");
-      if (!container) return;
       const toast = document.createElement("div");
-      toast.style.cssText = "pointer-events:auto; background:#0B3861; color:#FFFFFF; padding:12px 16px; border-radius:14px; box-shadow:0 10px 25px rgba(15,23,42,0.25); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:500; display:flex; align-items:center; gap:10px;";
-      toast.innerHTML = `<span style="width:8px; height:8px; border-radius:999px; background:#34D399; flex-shrink:0;"></span><span>${msg}</span>`;
+      toast.className = "pointer-events-auto bg-[#0B3861] text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span>${msg}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
-        if (toast.parentNode) toast.parentNode.removeChild(toast);
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
       }, 3600);
     }
 
     function switchTab(tabName) {
       document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
-      const target = document.getElementById("tab-" + tabName);
-      if (target) target.classList.remove("hidden");
+      const targetTab = document.getElementById("tab-" + tabName);
+      if (targetTab) targetTab.classList.remove("hidden");
 
       document.querySelectorAll(".desk-nav-btn").forEach(btn => {
         btn.className = "desk-nav-btn px-4 py-1.5 rounded-xl text-xs font-medium text-white hover:bg-white/15 transition-all flex items-center gap-2 cursor-pointer";
@@ -1984,26 +1939,37 @@
       refreshAllViews();
     }
 
-    function openModal(modalId) {
-      const m = document.getElementById(modalId);
-      if (m) m.classList.remove("hidden");
-    }
-
     function closeModal(modalId) {
-      const m = document.getElementById(modalId);
-      if (m) m.classList.add("hidden");
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add("hidden");
     }
 
     function populateVenues() {
       const evVenue = document.getElementById("evVenue");
       const filterVenue = document.getElementById("eventVenueFilter");
-      if (evVenue) {
-        evVenue.innerHTML = PLATINUM_VENUES.map(v => `<option value="${v}">${v}</option>`).join("");
-      }
+      if (evVenue) evVenue.innerHTML = PLATINUM_VENUES.map(v => `<option value="${v}">${v}</option>`).join("");
       if (filterVenue) {
         filterVenue.innerHTML = `<option value="ALL">All Venues (${PLATINUM_VENUES.length})</option>` +
           PLATINUM_VENUES.map(v => `<option value="${v}">${v}</option>`).join("");
       }
+    }
+
+    function generateNextEventId() {
+      let maxNum = 0;
+      state.events.forEach(ev => {
+        const m = String(ev.id || "").match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      });
+      return "EVT-2026-" + String(maxNum + 1).padStart(3, "0");
+    }
+
+    function generateNextSRId() {
+      let maxNum = 100;
+      state.srs.forEach(sr => {
+        const m = String(sr.id || "").match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      });
+      return "SR-2026-" + String(maxNum + 1);
     }
 
     // =========================================================================
@@ -2052,7 +2018,7 @@
     }
 
     // =========================================================================
-    // 9. TAB 1: EXECUTIVE DASHBOARD
+    // 9. TAB 1: EXECUTIVE DASHBOARD (WITH DATE TRACE FILTERING)
     // =========================================================================
     function renderDashboard() {
       const search = (document.getElementById("dashSearchInput").value || "").toLowerCase();
@@ -2186,7 +2152,7 @@
     }
 
     function renderDashboardCharts(venueAgg, catAgg) {
-      if (!window.Chart) return;
+      if (typeof window.Chart === "undefined") return;
       try {
         Chart.defaults.font.family = "'Montserrat', sans-serif";
         Chart.defaults.font.weight = 500;
@@ -2251,12 +2217,12 @@
           }
         });
       } catch (e) {
-        console.warn("Chart rendering skipped:", e);
+        console.warn("Chart render skipped:", e);
       }
     }
 
     // =========================================================================
-    // 10. TAB 2: BANQUET EVENTS (ADD, EDIT, DELETE & RATIO GUARDRAILS)
+    // 10. TAB 2: BANQUET EVENTS (WITH DATE TRACE, EDIT & DELETE FLOW)
     // =========================================================================
     function renderEventsTable() {
       const search = (document.getElementById("eventSearch").value || "").toLowerCase();
@@ -2314,10 +2280,10 @@
             <td class="text-center whitespace-nowrap">${costPctBadge}</td>
             <td class="text-center whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
-                <button type="button" data-action="edit-event" data-id="${ev.id}" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#0B3861] border border-blue-200 text-xs font-semibold transition cursor-pointer">
+                <button type="button" onclick="openEditEventModal('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#0B3861] border border-blue-200 text-xs font-semibold transition cursor-pointer">
                   Edit
                 </button>
-                <button type="button" data-action="delete-event" data-id="${ev.id}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer">
+                <button type="button" onclick="deleteBanquetEvent('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer">
                   Delete
                 </button>
               </div>
@@ -2350,8 +2316,8 @@
             <div class="flex items-center justify-between gap-2 pt-1">
               <span class="text-xs text-slate-600 truncate">PIC: ${(ev.staff || []).join(", ")}</span>
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-action="edit-event" data-id="${ev.id}" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#EFF6FF] text-[#0B3861] border border-blue-200 text-xs font-semibold cursor-pointer">Edit</button>
-                <button type="button" data-action="delete-event" data-id="${ev.id}" class="touch-btn px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">Delete</button>
+                <button type="button" onclick="openEditEventModal('${ev.id}')" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#EFF6FF] text-[#0B3861] border border-blue-200 text-xs font-semibold cursor-pointer">Edit</button>
+                <button type="button" onclick="deleteBanquetEvent('${ev.id}')" class="touch-btn px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">Delete</button>
               </div>
             </div>
           </div>
@@ -2359,19 +2325,40 @@
       }).join("");
     }
 
+    // Event Modal (Add & Edit)
     let draftEventQty = {};
     let editingOriginalSupplies = [];
 
-    function resetEventFormInputs() {
+    function showEventValidation(msg, focusEl) {
+      const banner = document.getElementById("eventValidationBanner");
+      const textEl = document.getElementById("eventValidationText");
+      if (banner && textEl) {
+        textEl.textContent = msg;
+        banner.classList.remove("hidden");
+      }
+      showToast(msg);
+      if (focusEl && typeof focusEl.scrollIntoView === "function") {
+        focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (typeof focusEl.focus === "function") focusEl.focus();
+      }
+    }
+
+    function openEventModal() {
       document.getElementById("evEditId").value = "";
+      editingOriginalSupplies = [];
+      document.getElementById("eventValidationBanner").classList.add("hidden");
+      document.getElementById("eventModalTitle").textContent = currentLang === "id" ? "Input Event Banquet Baru" : "New Banquet Event Entry";
+      document.getElementById("eventSubmitBtn").textContent = currentLang === "id" ? "Simpan & Potong Stok" : "Save & Deduct Stock";
+
       document.getElementById("evName").value = "";
       document.getElementById("evCompany").value = "";
       document.getElementById("evDate").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("evVenue").value = PLATINUM_VENUES[0];
-      document.getElementById("evPackage").value = "Half Day Meeting";
+      document.getElementById("evVenue").selectedIndex = 0;
+      document.getElementById("evPackage").selectedIndex = 0;
       document.getElementById("evPax").value = 60;
       document.getElementById("evPricePax").value = 325000;
       document.getElementById("evCrewCost").value = 0;
+
       document.querySelectorAll('input[name="evStaff"]').forEach(cb => { cb.checked = false; });
       document.getElementById("evCustomStaffCheck").checked = false;
       document.getElementById("customStaffInputWrap").classList.add("hidden");
@@ -2379,27 +2366,19 @@
       document.getElementById("quickCustomAmenityDrawer").classList.add("hidden");
       document.getElementById("modalSupplySearch").value = "";
       document.getElementById("modalSupplyMode").value = "ALL";
-      const valBanner = document.getElementById("eventValidationBanner");
-      if (valBanner) valBanner.classList.add("hidden");
-    }
 
-    function openEventModal() {
-      resetEventFormInputs();
-      editingOriginalSupplies = [];
-      document.getElementById("eventModalTitle").textContent = currentLang === "id" ? "Input Event Banquet Baru" : "New Banquet Event Entry";
-      document.getElementById("eventSubmitBtn").textContent = currentLang === "id" ? "Simpan & Potong Stok" : "Save & Deduct Stock";
       draftEventQty = {};
       onPackageOrPaxChange(true);
-      openModal("eventModal");
+      document.getElementById("eventModal").classList.remove("hidden");
     }
 
     function openEditEventModal(eventId) {
       const ev = state.events.find(e => e.id === eventId);
       if (!ev) return;
 
-      resetEventFormInputs();
       document.getElementById("evEditId").value = ev.id;
       editingOriginalSupplies = JSON.parse(JSON.stringify(ev.suppliesUsed || []));
+      document.getElementById("eventValidationBanner").classList.add("hidden");
 
       document.getElementById("eventModalTitle").textContent = currentLang === "id"
         ? `Edit Event Banquet — ${ev.id}`
@@ -2408,16 +2387,16 @@
         ? "Update Event & Sesuaikan Stok"
         : "Update Event & Sync Stock";
 
-      document.getElementById("evName").value = ev.name || "";
-      document.getElementById("evCompany").value = ev.company || "";
-      document.getElementById("evDate").value = ev.date || new Date().toISOString().slice(0, 10);
-      document.getElementById("evVenue").value = ev.venue || PLATINUM_VENUES[0];
-      document.getElementById("evPackage").value = ev.package || "Half Day Meeting";
-      document.getElementById("evPax").value = ev.pax || 60;
-      document.getElementById("evPricePax").value = ev.pricePax || 0;
+      document.getElementById("evName").value = ev.name;
+      document.getElementById("evCompany").value = ev.company;
+      document.getElementById("evDate").value = ev.date;
+      document.getElementById("evVenue").value = ev.venue;
+      document.getElementById("evPackage").value = ev.package;
+      document.getElementById("evPax").value = ev.pax;
+      document.getElementById("evPricePax").value = ev.pricePax;
       document.getElementById("evCrewCost").value = ev.crewCost || 0;
 
-      const standardNames = ["Faisal", "Octa", "Dedi", "Satar", "Kila", "Pardi"];
+      const standardNames = ["Faisal", "Octa", "Satar", "Pardi", "Kila", "Dedi"];
       const customStaffList = [];
       document.querySelectorAll('input[name="evStaff"]').forEach(cb => {
         cb.checked = (ev.staff || []).includes(cb.value);
@@ -2430,6 +2409,10 @@
         document.getElementById("evCustomStaffCheck").checked = true;
         document.getElementById("customStaffInputWrap").classList.remove("hidden");
         document.getElementById("evCustomStaffName").value = customStaffList.join(", ");
+      } else {
+        document.getElementById("evCustomStaffCheck").checked = false;
+        document.getElementById("customStaffInputWrap").classList.add("hidden");
+        document.getElementById("evCustomStaffName").value = "";
       }
 
       draftEventQty = {};
@@ -2437,8 +2420,12 @@
         draftEventQty[su.itemId] = su.qty;
       });
 
+      document.getElementById("quickCustomAmenityDrawer").classList.add("hidden");
+      document.getElementById("modalSupplySearch").value = "";
+      document.getElementById("modalSupplyMode").value = "ALL";
+
       onPackageOrPaxChange(false);
-      openModal("eventModal");
+      document.getElementById("eventModal").classList.remove("hidden");
     }
 
     function toggleCustomStaffBox() {
@@ -2463,15 +2450,15 @@
       const name = document.getElementById("qcName").value.trim();
       const unit = document.getElementById("qcUnit").value.trim() || "Pcs";
       const unitCost = Math.max(0, Number(document.getElementById("qcCost").value) || 0);
+      const initStock = Math.max(1, Number(document.getElementById("qcStock").value) || 100);
       if (!name) {
-        showEventValidation(currentLang === "id" ? "Masukkan nama item custom terlebih dahulu." : "Please enter custom amenity name first.");
+        showEventValidation(currentLang === "id" ? "Isi nama item custom." : "Enter custom amenity name.", document.getElementById("qcName"));
         return;
       }
 
       const nextNum = state.inventory.length + 1;
       const sku = "CUST-" + String(nextNum).padStart(3, "0");
       const pax = Math.max(1, Number(document.getElementById("evPax").value) || 1);
-      const initialStock = Math.max(100, pax * 2);
 
       state.inventory.unshift({
         id: sku,
@@ -2480,20 +2467,20 @@
         category: "Custom Amenities",
         unit,
         unitCost,
-        openingStock: initialStock,
-        stock: initialStock,
-        parStock: 25,
+        openingStock: initStock,
+        stock: initStock,
+        parStock: Math.max(10, Math.ceil(initStock * 0.25)),
         defaultRatio: 1.0,
         isCustom: true
       });
 
-      draftEventQty[sku] = pax;
+      draftEventQty[sku] = Math.min(initStock, pax);
       document.getElementById("qcName").value = "";
       document.getElementById("quickCustomAmenityDrawer").classList.add("hidden");
 
+      await persistState();
       renderEventSupplyRows();
       recalculateEventTotals();
-      await persistState();
       showToast(currentLang === "id" ? `Item custom "${name}" ditambahkan.` : `Custom amenity "${name}" added.`);
     }
 
@@ -2647,53 +2634,58 @@
         : "text-sm sm:text-base font-semibold text-rose-300 tabular-nums";
     }
 
-    function showEventValidation(msg) {
-      const banner = document.getElementById("eventValidationBanner");
-      if (!banner) return;
-      banner.textContent = msg;
-      banner.classList.remove("hidden");
-      banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
     async function saveBanquetEvent() {
-      const valBanner = document.getElementById("eventValidationBanner");
-      if (valBanner) valBanner.classList.add("hidden");
+      document.getElementById("eventValidationBanner").classList.add("hidden");
+      const editId = document.getElementById("evEditId").value.trim();
+      const nameEl = document.getElementById("evName");
+      const companyEl = document.getElementById("evCompany");
+      const dateEl = document.getElementById("evDate");
+      const paxEl = document.getElementById("evPax");
 
-      const editId = document.getElementById("evEditId").value;
-      const name = (document.getElementById("evName").value || "").trim();
-      const company = (document.getElementById("evCompany").value || "").trim();
-      const date = document.getElementById("evDate").value || new Date().toISOString().slice(0, 10);
-      const venue = document.getElementById("evVenue").value || PLATINUM_VENUES[0];
-      const pkg = document.getElementById("evPackage").value || "Half Day Meeting";
-      const pax = Math.max(1, Number(document.getElementById("evPax").value) || 1);
+      const name = nameEl.value.trim();
+      const company = companyEl.value.trim();
+      const date = dateEl.value;
+      const venue = document.getElementById("evVenue").value;
+      const pkg = document.getElementById("evPackage").value;
+      const pax = Number(paxEl.value) || 0;
       const pricePax = Math.max(0, Number(document.getElementById("evPricePax").value) || 0);
       const crewCost = Math.max(0, Number(document.getElementById("evCrewCost").value) || 0);
 
       if (!name) {
-        showEventValidation(currentLang === "id" ? "Mohon isi Event Name terlebih dahulu." : "Please enter Event Name first.");
-        document.getElementById("evName").focus();
+        showEventValidation(currentLang === "id" ? "Mohon isi Event Name terlebih dahulu." : "Please enter Event Name.", nameEl);
         return;
       }
       if (!company) {
-        showEventValidation(currentLang === "id" ? "Mohon isi Company / Organization Name terlebih dahulu." : "Please enter Company / Organization Name first.");
-        document.getElementById("evCompany").focus();
+        showEventValidation(currentLang === "id" ? "Mohon isi Company / Organization Name." : "Please enter Company / Organization Name.", companyEl);
+        return;
+      }
+      if (!date) {
+        showEventValidation(currentLang === "id" ? "Mohon pilih Event Date." : "Please select Event Date.", dateEl);
+        return;
+      }
+      if (pax < 1) {
+        showEventValidation(currentLang === "id" ? "Pax Count minimal 1." : "Pax Count must be at least 1.", paxEl);
         return;
       }
 
       const staff = Array.from(document.querySelectorAll('input[name="evStaff"]:checked')).map(cb => cb.value);
       if (document.getElementById("evCustomStaffCheck").checked) {
-        const raw = (document.getElementById("evCustomStaffName").value || "").trim();
+        const raw = document.getElementById("evCustomStaffName").value.trim();
         if (raw) raw.split(",").map(s => s.trim()).filter(Boolean).forEach(s => staff.push(s));
       }
       if (!staff.length) {
-        showEventValidation(currentLang === "id" ? "Pilih minimal 1 Staff in Charge (PIC) atau isi + Custom Staff." : "Please select at least 1 Staff in Charge (PIC) or enter + Custom Staff.");
+        showEventValidation(
+          currentLang === "id" ? "Pilih minimal 1 Staff in Charge (PIC)." : "Please select at least 1 Staff in Charge (PIC).",
+          document.querySelector('input[name="evStaff"]')
+        );
         return;
       }
 
+      // Restore previous stock quantities when editing an existing event
       if (editId && editingOriginalSupplies.length > 0) {
         editingOriginalSupplies.forEach(oldSu => {
           const item = state.inventory.find(i => i.id === oldSu.itemId);
-          if (item) item.stock += oldSu.qty;
+          if (item) item.stock += (Number(oldSu.qty) || 0);
         });
       }
 
@@ -2738,10 +2730,8 @@
           };
         }
       } else {
-        const nextNum = state.events.length + 1;
-        const newId = "EVT-2026-" + String(nextNum).padStart(3, "0");
         state.events.unshift({
-          id: newId,
+          id: generateNextEventId(),
           date,
           name,
           company,
@@ -2757,20 +2747,20 @@
       }
 
       editingOriginalSupplies = [];
-      closeModal("eventModal");
-      populateTraceYearOptions();
-      refreshAllViews();
       await persistState();
+      populateTraceYearOptions();
+      closeModal("eventModal");
+      refreshAllViews();
 
       const lowItems = getLowStockItems();
       if (lowItems.length > 0) {
         showToast(currentLang === "id"
           ? `Event disimpan! ${lowItems.length} item di bawah Par Stock — Pop-up SR dibuka.`
           : `Event saved! ${lowItems.length} item(s) below Par Stock — opening SR Pop-up.`);
-        setTimeout(() => openSRModal(false), 300);
+        setTimeout(() => openSRModal(false), 400);
       } else {
         showToast(editId
-          ? (currentLang === "id" ? "Perubahan event & stok berhasil disimpan." : "Event updated & inventory stock adjusted.")
+          ? (currentLang === "id" ? "Event diperbarui & stok disesuaikan." : "Event updated & inventory stock adjusted.")
           : (currentLang === "id" ? "Event Banquet disimpan & stok otomatis terpotong." : "Banquet event saved & stock deducted."));
       }
     }
@@ -2778,27 +2768,33 @@
     async function deleteBanquetEvent(eventId) {
       const idx = state.events.findIndex(e => e.id === eventId);
       if (idx === -1) return;
+      const msg = currentLang === "id"
+        ? "Hapus event ini dan kembalikan stok amenities ke Master Inventaris?"
+        : "Delete this event and restore used amenities stock back to Master Inventory?";
+      if (!confirm(msg)) return;
 
       const ev = state.events[idx];
       (ev.suppliesUsed || []).forEach(su => {
         const item = state.inventory.find(i => i.id === su.itemId);
-        if (item) item.stock += su.qty;
+        if (item) item.stock += (Number(su.qty) || 0);
       });
       state.events.splice(idx, 1);
 
       if (supabaseClient) {
         try {
           await supabaseClient.from("bqt_events").delete().eq("id", eventId);
-        } catch (e) {}
+        } catch (e) {
+          console.warn(e);
+        }
       }
 
-      refreshAllViews();
       await persistState();
+      refreshAllViews();
       showToast(currentLang === "id" ? "Event dihapus & stok dikembalikan." : "Event deleted & stock restored.");
     }
 
     // =========================================================================
-    // 11. TAB 3: MASTER INVENTORY MANAGEMENT (SAVE ITEM)
+    // 11. TAB 3: MASTER INVENTORY MANAGEMENT (100+ ITEMS & CUSTOM)
     // =========================================================================
     function renderInventoryTable() {
       const search = (document.getElementById("invSearch").value || "").toLowerCase();
@@ -2841,7 +2837,7 @@
                 : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Healthy</span>`}
             </td>
             <td class="text-center whitespace-nowrap">
-              <button type="button" data-action="edit-inv-item" data-id="${item.id}" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#0B3861] border border-blue-200 text-xs font-semibold transition cursor-pointer">Edit</button>
+              <button type="button" onclick="openInventoryModal('${item.id}')" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#0B3861] border border-blue-200 text-xs font-semibold transition cursor-pointer">Edit</button>
             </td>
           </tr>
         `;
@@ -2864,7 +2860,7 @@
               <span class="tabular-nums">Stock: <strong>${item.stock}</strong> / Par ${item.parStock} ${item.unit}</span>
               <div class="flex items-center gap-3">
                 <span class="font-medium text-slate-700 tabular-nums">${formatIDR(item.unitCost)}</span>
-                <button type="button" data-action="edit-inv-item" data-id="${item.id}" class="touch-btn px-3 py-1 rounded-lg bg-[#EFF6FF] text-[#0B3861] font-semibold cursor-pointer">Edit</button>
+                <button type="button" onclick="openInventoryModal('${item.id}')" class="touch-btn px-3 py-1 rounded-lg bg-[#EFF6FF] text-[#0B3861] font-semibold cursor-pointer">Edit</button>
               </div>
             </div>
           </div>
@@ -2873,10 +2869,8 @@
     }
 
     function openInventoryModal(editId) {
+      document.getElementById("invValidationBanner").classList.add("hidden");
       const heading = document.getElementById("invModalHeading");
-      const valBanner = document.getElementById("invValidationBanner");
-      if (valBanner) valBanner.classList.add("hidden");
-
       if (editId) {
         const item = state.inventory.find(i => i.id === editId);
         if (!item) return;
@@ -2903,29 +2897,26 @@
         document.getElementById("invPar").value = 30;
         document.getElementById("invRatio").value = 1.0;
       }
-      openModal("inventoryModal");
+      document.getElementById("inventoryModal").classList.remove("hidden");
     }
 
     async function saveInventoryItem() {
-      const valBanner = document.getElementById("invValidationBanner");
-      if (valBanner) valBanner.classList.add("hidden");
+      const banner = document.getElementById("invValidationBanner");
+      banner.classList.add("hidden");
 
       const editId = document.getElementById("invEditId").value;
-      const sku = (document.getElementById("invSku").value || "").trim() || ("CUST-" + String(state.inventory.length + 1).padStart(3, "0"));
-      const name = (document.getElementById("invName").value || "").trim();
-      const category = document.getElementById("invCategory").value || "Custom Amenities";
-      const unit = (document.getElementById("invUnit").value || "").trim() || "Pcs";
+      const sku = document.getElementById("invSku").value.trim();
+      const name = document.getElementById("invName").value.trim();
+      const category = document.getElementById("invCategory").value;
+      const unit = document.getElementById("invUnit").value.trim() || "Pcs";
       const unitCost = Math.max(0, Number(document.getElementById("invUnitCost").value) || 0);
       const stock = Math.max(0, Number(document.getElementById("invStock").value) || 0);
       const parStock = Math.max(1, Number(document.getElementById("invPar").value) || 1);
       const defaultRatio = Math.max(0, Number(document.getElementById("invRatio").value) || 0);
 
-      if (!name) {
-        if (valBanner) {
-          valBanner.textContent = currentLang === "id" ? "Mohon isi Nama Item terlebih dahulu." : "Please enter Item Name first.";
-          valBanner.classList.remove("hidden");
-        }
-        document.getElementById("invName").focus();
+      if (!sku || !name) {
+        banner.textContent = currentLang === "id" ? "SKU dan Nama Item wajib diisi." : "SKU Code and Item Name are required.";
+        banner.classList.remove("hidden");
         return;
       }
 
@@ -2948,21 +2939,19 @@
         });
       }
 
+      await persistState();
       closeModal("inventoryModal");
       refreshAllViews();
-      await persistState();
-      showToast(currentLang === "id" ? `Item "${name}" berhasil disimpan.` : `Item "${name}" saved.`);
+      showToast(currentLang === "id" ? "Item inventaris berhasil disimpan." : "Inventory item saved.");
     }
 
     // =========================================================================
-    // 12. TAB 4: STORE REQUISITION (SR) + PRINT PREVIEW + STOCK OPNAME
+    // 12. TAB 4: STORE REQUISITION (SR) + BALANCE STOCK (AFTER SR) + OPNAME
     // =========================================================================
     let draftSRRows = [];
 
     function openSRModal(includeAllIfHealthy) {
-      const valBanner = document.getElementById("srValidationBanner");
-      if (valBanner) valBanner.classList.add("hidden");
-
+      document.getElementById("srValidationBanner").classList.add("hidden");
       const lowItems = getLowStockItems();
       const source = lowItems.length > 0 ? lowItems : (includeAllIfHealthy ? state.inventory.slice(0, 12) : []);
       if (!source.length) {
@@ -2981,24 +2970,21 @@
       }));
 
       renderSRDraftTable();
-      openModal("srModal");
+      document.getElementById("srModal").classList.remove("hidden");
     }
 
     function updateDraftSRQty(idx, val) {
-      if (!draftSRRows[idx]) return;
       draftSRRows[idx].qtyOrder = Math.max(0, parseInt(val, 10) || 0);
       renderSRDraftTable();
     }
 
     function renderSRDraftTable() {
-      const tbody = document.getElementById("srDraftTableBody") || document.getElementById("srPopupItemsBody");
-      if (!tbody) return;
+      const tbody = document.getElementById("srDraftTableBody");
       let totalVal = 0;
 
       tbody.innerHTML = draftSRRows.map((r, idx) => {
         const sub = r.qtyOrder * r.unitCost;
-        const balanceAfter = (Number(r.currentStock) || 0) + (Number(r.qtyOrder) || 0);
-        const meetsPar = balanceAfter >= (Number(r.parStock) || 0);
+        const balanceAfterSR = r.currentStock + r.qtyOrder;
         totalVal += sub;
         return `
           <tr>
@@ -3013,8 +2999,8 @@
               <input type="number" min="0" value="${r.qtyOrder}" oninput="updateDraftSRQty(${idx}, this.value)" onchange="updateDraftSRQty(${idx}, this.value)" class="w-24 text-center border border-slate-300 rounded-xl px-2 py-1.5 text-xs font-semibold tabular-nums">
             </td>
             <td class="text-center tabular-nums whitespace-nowrap">
-              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${meetsPar ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
-                ${balanceAfter.toLocaleString()} ${r.unit}
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                ${balanceAfterSR} ${r.unit}
               </span>
             </td>
             <td class="text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">${formatIDR(sub)}</td>
@@ -3022,21 +3008,23 @@
         `;
       }).join("");
 
-      const totalEl = document.getElementById("srDraftTotalVal") || document.getElementById("srPopupTotalValue");
-      if (totalEl) totalEl.textContent = formatIDR(totalVal);
+      document.getElementById("srDraftTotalVal").textContent = formatIDR(totalVal);
     }
 
     async function submitNewSR() {
-      const reqByEl = document.getElementById("srReqBy") || document.getElementById("srRequestedBy");
-      const reqBy = (reqByEl ? reqByEl.value.trim() : "") || "Banquet PIC";
-      const notes = document.getElementById("srNotes").value.trim() || "Replenish meeting amenities below minimum par stock";
-      const valid = draftSRRows.filter(r => r.qtyOrder > 0);
+      const banner = document.getElementById("srValidationBanner");
+      banner.classList.add("hidden");
+
+      const reqBy = (document.getElementById("srReqBy").value || "").trim() || "Banquet PIC";
+      const notes = (document.getElementById("srNotes").value || "").trim() || "Replenish meeting amenities below minimum par stock";
+      const valid = draftSRRows.filter(r => (Number(r.qtyOrder) || 0) > 0);
       if (!valid.length) {
-        alert(currentLang === "id" ? "Masukkan minimal 1 kuantitas SR." : "Please enter at least 1 SR quantity.");
+        banner.textContent = currentLang === "id" ? "Masukkan minimal 1 kuantitas SR." : "Please specify at least 1 SR order quantity.";
+        banner.classList.remove("hidden");
         return;
       }
 
-      const newId = "SR-2026-" + String(101 + state.srs.length);
+      const newId = generateNextSRId();
       state.srs.unshift({
         id: newId,
         date: new Date().toISOString().slice(0, 10),
@@ -3044,44 +3032,44 @@
         notes,
         status: "PENDING",
         receivedAt: null,
-        items: valid.map(v => {
-          const stockBefore = Number(v.currentStock) || 0;
-          const orderQty = Number(v.qtyOrder) || 0;
-          return {
-            itemId: v.itemId,
-            name: v.name,
-            unit: v.unit,
-            stockAtRequest: stockBefore,
-            parAtRequest: Number(v.parStock) || 0,
-            qtyOrder: orderQty,
-            balanceAfterRequest: stockBefore + orderQty,
-            unitCost: Number(v.unitCost) || 0
-          };
-        })
+        items: valid.map(v => ({
+          itemId: v.itemId,
+          name: v.name,
+          unit: v.unit,
+          stockAtRequest: v.currentStock,
+          parAtRequest: v.parStock,
+          balanceAfterSr: v.currentStock + v.qtyOrder,
+          qtyOrder: v.qtyOrder,
+          unitCost: v.unitCost
+        }))
       });
 
       await persistState();
       populateTraceYearOptions();
       closeModal("srModal");
-      closeModal("srPopupModal");
       refreshAllViews();
       showToast(currentLang === "id" ? `Dokumen ${newId} dibuat.` : `Document ${newId} created.`);
-      printSRVoucher(newId);
+      setTimeout(() => printSRVoucher(newId), 200);
     }
 
     async function receiveSRIntoStock(srId) {
       const sr = state.srs.find(s => s.id === srId);
       if (!sr || sr.status === "RECEIVED") return;
 
+      const msg = currentLang === "id"
+        ? `Konfirmasi penerimaan barang untuk ${sr.id}? Seluruh kuantitas akan ditambahkan ke stok Master Inventaris.`
+        : `Confirm receipt of delivered goods for ${sr.id}? Quantities will be added to Master Inventory stock.`;
+      if (!confirm(msg)) return;
+
       sr.items.forEach(si => {
         const inv = state.inventory.find(i => i.id === si.itemId);
-        if (inv) inv.stock += si.qtyOrder;
+        if (inv) inv.stock += (Number(si.qtyOrder) || 0);
       });
       sr.status = "RECEIVED";
       sr.receivedAt = new Date().toISOString().slice(0, 10);
 
-      refreshAllViews();
       await persistState();
+      refreshAllViews();
       showToast(currentLang === "id"
         ? `Stok dari ${sr.id} berhasil ditambahkan ke gudang!`
         : `Stock from ${sr.id} added to warehouse inventory!`);
@@ -3107,21 +3095,12 @@
               <div class="text-[11px] text-slate-500">${sr.requestedBy}</div>
             </td>
             <td>
-              <div class="space-y-1.5 text-xs">
+              <div class="space-y-1 text-xs">
                 ${sr.items.map(i => {
                   const liveInv = state.inventory.find(inv => inv.id === i.itemId);
-                  const curStock = typeof i.stockAtRequest === "number" ? i.stockAtRequest : (liveInv ? liveInv.stock : 0);
-                  const balAfter = isRec
-                    ? (liveInv ? liveInv.stock : curStock + i.qtyOrder)
-                    : (typeof i.balanceAfterRequest === "number" ? i.balanceAfterRequest : curStock + i.qtyOrder);
-                  return `
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span>&bull; ${i.name}</span>
-                      <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium tabular-nums">
-                        ${curStock} &rarr; <strong class="text-[#0B3861]">+${i.qtyOrder}</strong> &rarr; <strong class="text-emerald-700">Bal: ${balAfter} ${i.unit}</strong>
-                      </span>
-                    </div>
-                  `;
+                  const baseStock = typeof i.stockAtRequest === "number" ? i.stockAtRequest : (liveInv ? liveInv.stock : 0);
+                  const balStock = isRec && liveInv ? liveInv.stock : (baseStock + i.qtyOrder);
+                  return `<div>&bull; ${i.name} <span class="text-slate-600 tabular-nums">(On Hand: ${baseStock}</span> &rarr; <strong class="text-[#0B3861] tabular-nums">+${i.qtyOrder}</strong> &rarr; <strong class="text-emerald-700 tabular-nums">Bal: ${balStock} ${i.unit}</strong>)</div>`;
                 }).join("")}
               </div>
             </td>
@@ -3134,12 +3113,12 @@
             <td class="text-center whitespace-nowrap">
               <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
                 ${!isRec ? `
-                  <button type="button" data-action="receive-sr" data-id="${sr.id}" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition cursor-pointer">
+                  <button type="button" onclick="receiveSRIntoStock('${sr.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition cursor-pointer">
                     Receive Stock (+Add)
                   </button>
                 ` : ""}
-                <button type="button" data-action="print-sr" data-id="${sr.id}" class="px-3 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-xs font-semibold transition cursor-pointer">
-                  Print SR
+                <button type="button" onclick="printSRVoucher('${sr.id}')" class="px-3 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#1D63B8] text-white text-xs font-semibold transition cursor-pointer">
+                  Print SR Voucher
                 </button>
               </div>
             </td>
@@ -3184,8 +3163,8 @@
         if (item) item.stock = val;
       });
 
-      refreshAllViews();
       await persistState();
+      refreshAllViews();
 
       const lowItems = getLowStockItems();
       if (lowItems.length > 0) {
@@ -3225,7 +3204,7 @@
     function renderStockSummary() {
       const { usedMap, inMap } = getMovementMaps();
       let totalVal = 0, totalUnits = 0, recVal = 0, recUnits = 0, usedVal = 0, usedUnits = 0;
-      let healthyCount = 0, lowCount = 0, outCount = 0;
+      let healthyCount = 0, lowCount = 0;
 
       const catAgg = {};
 
@@ -3241,7 +3220,6 @@
         usedUnits += uQty;
         usedVal += uQty * item.unitCost;
 
-        if (item.stock === 0) outCount++;
         if (item.stock < item.parStock) lowCount++;
         else healthyCount++;
 
@@ -3255,15 +3233,14 @@
         catAgg[item.category].val += val;
       });
 
+      document.getElementById("sumKpiSkus").textContent = `${state.inventory.length} SKUs`;
+      document.getElementById("sumKpiTotalUnits").textContent = `${totalUnits.toLocaleString()} remaining units in warehouse`;
+      document.getElementById("sumKpiConsumedUnits").textContent = `${usedUnits.toLocaleString()} Units`;
+      document.getElementById("sumKpiConsumedVal").textContent = `${formatIDR(usedVal)} issued to events`;
+      document.getElementById("sumKpiReceivedUnits").textContent = `+${recUnits.toLocaleString()} Units`;
+      document.getElementById("sumKpiReceivedVal").textContent = `${formatIDR(recVal)} stocked from SR`;
       document.getElementById("sumKpiValuation").textContent = formatIDR(totalVal);
-      document.getElementById("sumKpiTotalUnits").textContent = `${totalUnits.toLocaleString()} total units in warehouse`;
-      document.getElementById("sumKpiReceivedVal").textContent = formatIDR(recVal);
-      document.getElementById("sumKpiReceivedUnits").textContent = `${recUnits.toLocaleString()} units stocked from SR`;
-      document.getElementById("sumKpiConsumedVal").textContent = formatIDR(usedVal);
-      document.getElementById("sumKpiConsumedUnits").textContent = `${usedUnits.toLocaleString()} units issued to events`;
-      document.getElementById("sumKpiHealthyCount").textContent = `${healthyCount} Healthy`;
-      document.getElementById("sumKpiLowCount").textContent = `${lowCount} Below Par`;
-      document.getElementById("sumKpiOutCount").textContent = `${outCount} items out of stock (0 qty)`;
+      document.getElementById("sumKpiHealthSummary").textContent = `${healthyCount} Healthy • ${lowCount} Below Par`;
 
       document.getElementById("categorySummaryBody").innerHTML = Object.entries(catAgg).map(([cat, d]) => `
         <tr>
@@ -3300,17 +3277,14 @@
 
         return `
           <tr class="${isLow ? 'bg-amber-50/50' : ''}">
-            <td>
-              <span class="text-xs font-semibold text-[#0F4C81]">${item.sku}</span>
-              <span class="font-medium text-slate-900 ml-1.5">${item.name}</span>
-            </td>
+            <td class="font-semibold text-[#0F4C81] whitespace-nowrap">${item.sku}</td>
+            <td class="font-medium text-slate-900">${item.name}</td>
             <td class="text-slate-600 whitespace-nowrap">${item.category}</td>
-            <td class="text-center text-slate-600">${item.unit}</td>
-            <td class="text-right tabular-nums text-slate-700">${opening}</td>
-            <td class="text-right tabular-nums font-semibold text-emerald-700">${iQty > 0 ? '+' + iQty : '0'}</td>
-            <td class="text-right tabular-nums font-semibold text-[#0F4C81]">${uQty > 0 ? '-' + uQty : '0'}</td>
-            <td class="text-right tabular-nums font-bold ${isLow ? 'text-amber-800' : 'text-slate-900'}">${item.stock}</td>
-            <td class="text-right tabular-nums text-slate-600">${item.parStock}</td>
+            <td class="text-right tabular-nums text-slate-700 whitespace-nowrap">${opening} ${item.unit}</td>
+            <td class="text-right tabular-nums font-semibold text-emerald-700 whitespace-nowrap">${iQty > 0 ? '+' + iQty : '0'}</td>
+            <td class="text-right tabular-nums font-semibold text-[#0F4C81] whitespace-nowrap">${uQty > 0 ? '-' + uQty : '0'}</td>
+            <td class="text-right tabular-nums font-bold ${isLow ? 'text-amber-800' : 'text-slate-900'} whitespace-nowrap">${item.stock} ${item.unit}</td>
+            <td class="text-right tabular-nums text-slate-600 whitespace-nowrap">${item.parStock}</td>
             <td class="text-right tabular-nums font-medium text-slate-900 whitespace-nowrap">${formatIDR(item.stock * item.unitCost)}</td>
             <td class="text-center whitespace-nowrap">
               ${isLow
@@ -3383,24 +3357,18 @@
     }
 
     // =========================================================================
-    // 14. PRINTABLE SR VOUCHER (WITH CURRENT STOCK ON HAND) & EXPORTS
+    // 14. PRINTABLE SR VOUCHER (WITH CURRENT STOCK, ORDER QTY & BALANCE STOCK)
     // =========================================================================
-    function safeTriggerPrint() {
-      try {
-        window.print();
-      } catch (e) {
-        showToast(currentLang === "id" ? "Pratinjau voucher siap. Gunakan Ctrl+P / Cmd+P untuk mencetak." : "Voucher preview ready. Use Ctrl+P / Cmd+P to print.");
-      }
-    }
-
     function printSRVoucher(srId) {
       const sr = state.srs.find(s => s.id === srId);
       if (!sr) return;
       const totalVal = sr.items.reduce((s, i) => s + (i.qtyOrder * i.unitCost), 0);
+      const isRec = sr.status === "RECEIVED";
 
       const printArea = document.getElementById("printArea");
+      printArea.classList.remove("hidden");
       printArea.innerHTML = `
-        <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 820px; margin: 0 auto; color: #0f172a;">
+        <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 840px; margin: 0 auto; color: #0f172a;">
           <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2.5px solid #0B3861; padding-bottom: 14px; margin-bottom: 18px;">
             <div style="display:flex; align-items:center; gap: 14px;">
               <img src="./logo.png" alt="Platinum Hotel Balikpapan" style="height: 44px; width: auto; object-fit: contain;" onerror="this.style.display='none'" />
@@ -3415,6 +3383,13 @@
               <div><strong>Dept:</strong> F&amp;B Banquet Operations</div>
             </div>
           </div>
+
+          <div style="font-size: 12.5px; margin-bottom: 16px; line-height: 1.7;">
+            <div><strong>Requested By:</strong> ${sr.requestedBy}</div>
+            <div><strong>Status:</strong> ${sr.status}${sr.receivedAt ? ' (' + sr.receivedAt + ')' : ''}</div>
+            <div><strong>Notes:</strong> ${sr.notes}</div>
+          </div>
+
           <table style="width:100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 22px;">
             <thead>
               <tr style="background:#f1f5f9; border-top:1.5px solid #cbd5e1; border-bottom:1.5px solid #cbd5e1;">
@@ -3435,10 +3410,12 @@
                 const stockOnHand = typeof item.stockAtRequest === "number"
                   ? item.stockAtRequest
                   : (liveInv ? liveInv.stock : 0);
-                const minPar = liveInv ? liveInv.parStock : (typeof item.parAtRequest === "number" ? item.parAtRequest : 0);
-                const balanceAfterSR = sr.status === "RECEIVED"
-                  ? (liveInv ? liveInv.stock : stockOnHand + item.qtyOrder)
-                  : (typeof item.balanceAfterRequest === "number" ? item.balanceAfterRequest : stockOnHand + item.qtyOrder);
+                const minPar = typeof item.parAtRequest === "number"
+                  ? item.parAtRequest
+                  : (liveInv ? liveInv.parStock : 0);
+                const balanceAfterSR = isRec && liveInv
+                  ? liveInv.stock
+                  : (typeof item.balanceAfterSr === "number" ? item.balanceAfterSr : (stockOnHand + item.qtyOrder));
                 return `
                   <tr style="border-bottom: 1px solid #e2e8f0;">
                     <td style="padding:8px;">${i + 1}</td>
@@ -3447,7 +3424,7 @@
                     <td style="padding:8px; text-align:right; font-weight:600; color:#b45309;">${stockOnHand} ${item.unit}</td>
                     <td style="padding:8px; text-align:right; color:#475569;">${minPar} ${item.unit}</td>
                     <td style="padding:8px; text-align:right; font-weight:700; color:#0B3861;">+${item.qtyOrder} ${item.unit}</td>
-                    <td style="padding:8px; text-align:right; font-weight:700; color:#047857; background:#ecfdf5;">${balanceAfterSR} ${item.unit}</td>
+                    <td style="padding:8px; text-align:right; font-weight:700; color:#047857;">${balanceAfterSR} ${item.unit}</td>
                     <td style="padding:8px; text-align:right;">${formatIDR(item.unitCost)}</td>
                     <td style="padding:8px; text-align:right; font-weight:600;">${formatIDR(item.qtyOrder * item.unitCost)}</td>
                   </tr>
@@ -3482,8 +3459,14 @@
         </div>
       `;
 
-      openModal("voucherPreviewModal");
-      safeTriggerPrint();
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          console.warn("Print dialog blocked:", err);
+        }
+        printArea.classList.add("hidden");
+      }, 200);
     }
 
     function openPrintExecutiveReport() {
@@ -3498,6 +3481,7 @@
       const ratio = totalRev > 0 ? ((totalExp / totalRev) * 100).toFixed(2) : "0.00";
 
       const printArea = document.getElementById("printArea");
+      printArea.classList.remove("hidden");
       printArea.innerHTML = `
         <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 820px; margin: 0 auto; color: #0f172a;">
           <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2.5px solid #0B3861; padding-bottom: 12px; margin-bottom: 16px;">
@@ -3547,9 +3531,14 @@
           </table>
         </div>
       `;
-
-      openModal("voucherPreviewModal");
-      safeTriggerPrint();
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          console.warn("Print dialog blocked:", err);
+        }
+        printArea.classList.add("hidden");
+      }, 200);
     }
 
     function exportAllCSV() {
@@ -3580,7 +3569,7 @@
     function exportStockSummaryCSV() {
       const { usedMap, inMap } = getMovementMaps();
       const rows = [
-        ["SKU", "Amenity Name", "Category", "Unit", "Unit Cost (IDR)", "Opening Stock", "SR Inflow (+)", "Event Outflow (-)", "Current Stock", "Min Par Stock", "Stock Valuation (IDR)", "Status"]
+        ["SKU", "Amenity Name", "Category", "Unit", "Unit Cost (IDR)", "Opening Stock", "SR Added (+)", "Event Used (-)", "Remaining Stock", "Min Par Stock", "Stock Valuation (IDR)", "Status"]
       ];
       state.inventory.forEach(item => {
         const uQty = usedMap[item.id] || 0;
@@ -3613,74 +3602,32 @@
       renderStockSummary();
     }
 
-    // =========================================================================
-    // 15. CENTRAL EVENT DELEGATION & BOOTSTRAP
-    // =========================================================================
-    document.addEventListener("click", function(event) {
-      const btn = event.target.closest("[data-action]");
+    // Document-Level Click Delegation for Bulletproof Modal Buttons
+    document.addEventListener("click", function (ev) {
+      const btn = ev.target.closest("[data-action]");
       if (!btn) return;
       const action = btn.getAttribute("data-action");
-      const id = btn.getAttribute("data-id") || "";
-
-      switch (action) {
-        case "set-lang-en": setLanguage("en"); break;
-        case "set-lang-id": setLanguage("id"); break;
-        case "sync-cloud": syncFromSupabase(true); break;
-        case "print-exec": openPrintExecutiveReport(); break;
-        case "export-events-csv": exportAllCSV(); break;
-        case "reset-demo": resetDemoData(); break;
-
-        case "tab-dashboard": switchTab("dashboard"); break;
-        case "tab-events": switchTab("events"); break;
-        case "tab-inventory": switchTab("inventory"); break;
-        case "tab-sr": switchTab("sr"); break;
-        case "tab-summary": switchTab("summary"); break;
-
-        case "reset-trace": resetTraceFilters(); break;
-        case "open-new-event-tab": switchTab("events"); openEventModal(); break;
-        case "open-new-event": openEventModal(); break;
-        case "edit-event": openEditEventModal(id); break;
-        case "delete-event": deleteBanquetEvent(id); break;
-
-        case "close-event-modal": closeModal("eventModal"); break;
-        case "apply-ideal-ratio": onPackageOrPaxChange(true); break;
-        case "toggle-quick-custom": toggleQuickCustomAmenity(); break;
-        case "create-quick-custom": createQuickCustomAmenity(); break;
-        case "reset-event-supplies": resetEventSupplyQuantities(); break;
-        case "save-event": saveBanquetEvent(); break;
-
-        case "open-new-inv": openInventoryModal(""); break;
-        case "edit-inv-item": openInventoryModal(id); break;
-        case "close-inv-modal": closeModal("inventoryModal"); break;
-        case "save-inv-item": saveInventoryItem(); break;
-
-        case "open-sr-low": openSRModal(false); break;
-        case "open-sr-all": openSRModal(true); break;
-        case "close-sr-modal": closeModal("srModal"); break;
-        case "submit-sr": submitNewSR(); break;
-        case "receive-sr": receiveSRIntoStock(id); break;
-        case "print-sr": printSRVoucher(id); break;
-
-        case "save-opname": saveStockOpname(); break;
-        case "export-summary-csv": exportStockSummaryCSV(); break;
-
-        case "trigger-browser-print": safeTriggerPrint(); break;
-        case "close-voucher-preview": closeModal("voucherPreviewModal"); break;
+      if (action === "close-modal") {
+        const target = btn.getAttribute("data-target");
+        if (target) closeModal(target);
+      } else if (action === "save-event") {
+        saveBanquetEvent();
+      } else if (action === "save-inventory") {
+        saveInventoryItem();
+      } else if (action === "submit-sr") {
+        submitNewSR();
       }
     });
 
-    (function initApp() {
+    // Boot Application
+    window.addEventListener("DOMContentLoaded", async () => {
       loadState();
       populateVenues();
       populateTraceYearOptions();
       setLanguage(currentLang);
       refreshAllViews();
-      if (supabaseClient) {
-        syncFromSupabase(false);
-      } else {
-        setCloudStatus("local", "Local Storage Ready");
-      }
-    })();
+      await syncFromSupabase(false);
+    });
   </script>
 </body>
 </html>
