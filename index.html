@@ -85,7 +85,7 @@
   <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="flex-1 flex flex-col w-full">
 
-    <!-- HEADER & TOP NAVIGATION -->
+    <!-- HEADER & NEAT TOP NAVIGATION -->
     <header class="luxury-header text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -122,14 +122,14 @@
           </div>
 
           <button type="button" onclick="syncFromSupabase(true)" title="Sync Cloud"
-            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition min-h-[36px] min-w-[36px] flex items-center justify-center">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
             </svg>
           </button>
 
           <button type="button" onclick="openPrintExecutiveReport()" title="Print Report"
-            class="hidden sm:inline-flex p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition min-h-[36px] min-w-[36px] flex items-center justify-center">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
@@ -139,28 +139,28 @@
 
       <div class="bg-[#061E36]/75 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2">
-          <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5">
+          <nav class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5">
             <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard"
-              class="nav-btn px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-[#0B3861] shadow-sm transition text-center">
+              class="nav-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-[#0B3861] shadow-sm transition text-center min-h-[38px]">
               <span data-i18n="navDashboard">Dashboard</span>
             </button>
             <button type="button" onclick="switchTab('events')" id="nav-events"
-              class="nav-btn px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-sky-100 hover:bg-white/10 transition flex items-center justify-center gap-1">
+              class="nav-btn px-3 py-2 rounded-xl text-xs font-medium text-sky-100 hover:bg-white/10 transition flex items-center justify-center gap-1.5 min-h-[38px]">
               <span data-i18n="navEvents">Events</span>
               <span id="badgeEventsCount" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-sky-400/25 text-white tabular-nums">0</span>
             </button>
             <button type="button" onclick="switchTab('inventory')" id="nav-inventory"
-              class="nav-btn px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-sky-100 hover:bg-white/10 transition flex items-center justify-center gap-1">
+              class="nav-btn px-3 py-2 rounded-xl text-xs font-medium text-sky-100 hover:bg-white/10 transition flex items-center justify-center gap-1.5 min-h-[38px]">
               <span data-i18n="navInventory">Inventory</span>
               <span id="badgeLowStock" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950 tabular-nums">0</span>
             </button>
             <button type="button" onclick="switchTab('sr')" id="nav-sr"
-              class="nav-btn px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-sky-100 hover:bg-white/10 transition flex items-center justify-center gap-1">
+              class="nav-btn px-3 py-2 rounded-xl text-xs font-medium text-sky-100 hover:bg-white/10 transition flex items-center justify-center gap-1.5 min-h-[38px]">
               <span data-i18n="navSr">SR &amp; Opname</span>
               <span id="badgeSrOpen" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-sky-400/25 text-white tabular-nums">0</span>
             </button>
             <button type="button" onclick="switchTab('summary')" id="nav-summary"
-              class="nav-btn col-span-2 sm:col-span-1 px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-sky-100 hover:bg-white/10 transition text-center">
+              class="nav-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-xs font-medium text-sky-100 hover:bg-white/10 transition text-center min-h-[38px]">
               <span data-i18n="navSummary">Stock Summary</span>
             </button>
           </nav>
@@ -185,63 +185,37 @@
           </div>
         </div>
         <button type="button" onclick="openAutoSRModal(false)"
-          class="px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition shrink-0 text-center">
+          class="px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition shrink-0 text-center min-h-[40px]">
           <span data-i18n="btnCreateSrNow">Create Store Requisition</span>
         </button>
       </div>
 
-      <!-- TRANSACTION PERIOD & DATE RANGE FILTER -->
+      <!-- GLOBAL TRANSACTION DATE RANGE FILTER (FROM DATE & TO DATE ONLY) -->
       <section class="elegant-card p-3.5 sm:p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 mb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-sky-100 text-[#0B3861] text-[10px] font-bold uppercase tracking-wider">TRACE</span>
             <div>
-              <h2 class="text-xs sm:text-sm font-bold text-slate-900" data-i18n="traceTitle">Transaction Period &amp; Date Range Filter</h2>
+              <h2 class="text-xs sm:text-sm font-bold text-slate-900" data-i18n="traceTitle">Transaction Date Range Filter</h2>
               <p id="traceStatusSummary" class="text-[11px] font-medium text-slate-600 mt-0.5">Showing all recorded banquet transactions</p>
             </div>
           </div>
           <button type="button" onclick="resetTraceFilters()"
-            class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition self-start sm:self-auto">
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition self-start sm:self-auto min-h-[36px]">
             <span data-i18n="btnResetTrace">Reset Filter</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1" data-i18n="lblFilterYear">Year</label>
-            <select id="traceYearFilter" onchange="onTraceFilterChange()"
-              class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]">
-              <option value="ALL">All Years</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1" data-i18n="lblFilterMonth">Month</label>
-            <select id="traceMonthFilter" onchange="onTraceFilterChange()"
-              class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]">
-              <option value="ALL" data-i18n="optAllMonths">All Months</option>
-              <option value="01">01 - January</option>
-              <option value="02">02 - February</option>
-              <option value="03">03 - March</option>
-              <option value="04">04 - April</option>
-              <option value="05">05 - May</option>
-              <option value="06">06 - June</option>
-              <option value="07">07 - July</option>
-              <option value="08">08 - August</option>
-              <option value="09">09 - September</option>
-              <option value="10">10 - October</option>
-              <option value="11">11 - November</option>
-              <option value="12">12 - December</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1" data-i18n="lblFromDate">From Date</label>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1" data-i18n="lblFromDate">From Date</label>
             <input type="date" id="traceFromDate" onchange="onTraceFilterChange()"
-              class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]" />
           </div>
           <div>
-            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1" data-i18n="lblToDate">To Date</label>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1" data-i18n="lblToDate">To Date</label>
             <input type="date" id="traceToDate" onchange="onTraceFilterChange()"
-              class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]" />
           </div>
         </div>
       </section>
@@ -255,13 +229,13 @@
               Real-time integration across Banquet Revenue (Price × Pax), Amenities Cost, Venues, Inventory &amp; SR
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="grid grid-cols-2 sm:flex items-center gap-2">
             <button type="button" onclick="exportAllCSV()"
-              class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 transition">
+              class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition text-center min-h-[40px]">
               Export CSV
             </button>
             <button type="button" onclick="openEventModal(null)"
-              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center">
+              class="px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center min-h-[40px]">
               + <span data-i18n="btnNewEvent">New Banquet Event</span>
             </button>
           </div>
@@ -365,7 +339,7 @@
             </p>
           </div>
           <button type="button" onclick="openEventModal(null)"
-            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center">
+            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center min-h-[40px]">
             + <span data-i18n="btnAddEvent">Add Banquet Event</span>
           </button>
         </div>
@@ -426,13 +400,13 @@
               Standardized meeting supplies, unit costs, Minimum Par Stock guardrails, and custom item additions
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="grid grid-cols-2 sm:flex items-center gap-2">
             <button type="button" onclick="openAutoSRModal(true)"
-              class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition text-center">
+              class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition text-center min-h-[40px]">
               <span data-i18n="btnTriggerSr">Stock SR</span>
             </button>
             <button type="button" onclick="openInventoryModal(null)"
-              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center">
+              class="px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center min-h-[40px]">
               + <span data-i18n="btnAddCustomInv">Add Custom Item</span>
             </button>
           </div>
@@ -446,12 +420,13 @@
           <select id="invCategoryFilter" onchange="renderInventoryList()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#155799]">
             <option value="ALL">All Categories</option>
-            <option value="Beverages & Condiments">Beverages &amp; Condiments</option>
-            <option value="Stationery & Writing">Stationery &amp; Writing</option>
-            <option value="Tableware & Napkins">Tableware &amp; Napkins</option>
-            <option value="Hygiene & Sanitation">Hygiene &amp; Sanitation</option>
+            <option value="Beverage & Water">Beverage &amp; Water</option>
+            <option value="Stationery & Kit">Stationery &amp; Kit</option>
+            <option value="Mints & Confectionery">Mints &amp; Confectionery</option>
+            <option value="Table Linen & Napkins">Table Linen &amp; Napkins</option>
             <option value="Buffet & Chafing">Buffet &amp; Chafing</option>
-            <option value="AV & Stage Support">AV &amp; Stage Support</option>
+            <option value="AV & Stage Accessories">AV &amp; Stage Accessories</option>
+            <option value="Hygiene & Sanitation">Hygiene &amp; Sanitation</option>
             <option value="VIP & Ceremonial">VIP &amp; Ceremonial</option>
             <option value="Custom Item">Custom Item</option>
           </select>
@@ -494,13 +469,13 @@
               Verify physical counts, trigger SR below Par Stock, and receive delivered SR items back into stock
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="grid grid-cols-2 sm:flex items-center gap-2">
             <button type="button" onclick="openAutoSRModal(true)"
-              class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition text-center">
+              class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition text-center min-h-[40px]">
               + <span data-i18n="btnNewManualSr">New Store Requisition</span>
             </button>
             <button type="button" onclick="submitStockOpname()"
-              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center">
+              class="px-4 py-2.5 rounded-xl bg-[#0B3861] hover:bg-[#155799] text-white text-xs font-bold shadow-sm transition text-center min-h-[40px]">
               <span data-i18n="btnSaveOpname">Save Physical Opname</span>
             </button>
           </div>
@@ -547,7 +522,7 @@
             <p class="text-xs font-medium text-slate-600 mt-0.5">Complete ledger of Opening Stock, SR Added (+), Event Consumed (-), Remaining Stock &amp; Valuation</p>
           </div>
           <button type="button" onclick="exportStockSummaryCSV()"
-            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition text-center">
+            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition text-center min-h-[40px]">
             Export Stock Summary CSV
           </button>
         </div>
@@ -578,12 +553,13 @@
           <select id="sumCategoryFilter" onchange="renderStockSummary()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-slate-900">
             <option value="ALL">All Categories</option>
-            <option value="Beverages & Condiments">Beverages &amp; Condiments</option>
-            <option value="Stationery & Writing">Stationery &amp; Writing</option>
-            <option value="Tableware & Napkins">Tableware &amp; Napkins</option>
-            <option value="Hygiene & Sanitation">Hygiene &amp; Sanitation</option>
+            <option value="Beverage & Water">Beverage &amp; Water</option>
+            <option value="Stationery & Kit">Stationery &amp; Kit</option>
+            <option value="Mints & Confectionery">Mints &amp; Confectionery</option>
+            <option value="Table Linen & Napkins">Table Linen &amp; Napkins</option>
             <option value="Buffet & Chafing">Buffet &amp; Chafing</option>
-            <option value="AV & Stage Support">AV &amp; Stage Support</option>
+            <option value="AV & Stage Accessories">AV &amp; Stage Accessories</option>
+            <option value="Hygiene & Sanitation">Hygiene &amp; Sanitation</option>
             <option value="VIP & Ceremonial">VIP &amp; Ceremonial</option>
             <option value="Custom Item">Custom Item</option>
           </select>
@@ -715,11 +691,11 @@
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-4 space-y-3">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B3861]">2. Staff in Charge (PIC Dropdown) &amp; Crew Cost</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B3861]">2. Staff in Charge (PIC Dropdown &amp; Delete Unused Names) &amp; Crew Cost</h4>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="relative">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Staff in Charge (PIC) * <span class="text-slate-500 font-normal">(Click to select)</span></label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Staff in Charge (PIC) * <span class="text-slate-500 font-normal">(Click to select / delete unused)</span></label>
               <button type="button" id="staffDropdownBtn" onclick="toggleStaffDropdown(event)"
                 class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-left text-sm font-medium text-slate-900 flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#155799]">
                 <span id="staffDropdownLabel" class="truncate text-slate-700">Click to select Staff PIC...</span>
@@ -729,7 +705,7 @@
               </button>
 
               <div id="staffDropdownMenu" class="hidden absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-2xl border border-slate-300 shadow-xl p-3 space-y-2.5">
-                <div id="staffOptionsList" class="grid grid-cols-2 gap-1.5 max-h-44 overflow-y-auto"></div>
+                <div id="staffOptionsList" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
                 <div class="pt-2 border-t border-slate-200 flex items-center gap-1.5">
                   <input type="text" id="newCustomStaffInput" placeholder="+ Add Custom Staff Name..."
                     class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-900" />
@@ -757,13 +733,13 @@
         <div class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B3861]">3. Meeting Amenities Usage (IDEAL vs OVER Guardrail)</h4>
-              <p class="text-[11px] font-medium text-slate-600">Green = IDEAL within package ratio | Red = OVER exceeds ratio | Delete removes unused rows</p>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B3861]">3. Meeting Amenities Usage (Integrated Package Ideal Max, Edit Qty &amp; Delete)</h4>
+              <p class="text-[11px] font-medium text-slate-600">Ideal Max adapts automatically by Package &amp; Pax | Click Edit to adjust qty | Delete hides unused rows</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onclick="openQuickCustomAmenityBox()"
                 class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold hover:bg-indigo-100">
-                + Quick Custom Item
+                + Custom Item
               </button>
               <button type="button" onclick="restoreHiddenDraftAmenities()"
                 class="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[#0B3861] text-xs font-bold hover:bg-sky-100">
@@ -805,7 +781,7 @@
               class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
             <select id="eventSupplyViewFilter" onchange="renderEventSuppliesTable()"
               class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium">
-              <option value="ALL">Show All Amenities</option>
+              <option value="ALL">Show All 100+ Amenities</option>
               <option value="ACTIVE">Show Used Only (&gt;0)</option>
               <option value="OVER">Show OVER Ratio Only (!)</option>
             </select>
@@ -819,6 +795,7 @@
                   <th class="text-right">Stock</th>
                   <th class="text-center">Ideal Max</th>
                   <th class="text-center">Qty Used</th>
+                  <th class="text-center">Edit</th>
                   <th class="text-center">Status</th>
                   <th class="text-right">Subtotal</th>
                   <th class="text-center">Delete</th>
@@ -888,12 +865,13 @@
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
           <select id="invCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
-            <option value="Beverages & Condiments">Beverages &amp; Condiments</option>
-            <option value="Stationery & Writing">Stationery &amp; Writing</option>
-            <option value="Tableware & Napkins">Tableware &amp; Napkins</option>
-            <option value="Hygiene & Sanitation">Hygiene &amp; Sanitation</option>
+            <option value="Beverage & Water">Beverage &amp; Water</option>
+            <option value="Stationery & Kit">Stationery &amp; Kit</option>
+            <option value="Mints & Confectionery">Mints &amp; Confectionery</option>
+            <option value="Table Linen & Napkins">Table Linen &amp; Napkins</option>
             <option value="Buffet & Chafing">Buffet &amp; Chafing</option>
-            <option value="AV & Stage Support">AV &amp; Stage Support</option>
+            <option value="AV & Stage Accessories">AV &amp; Stage Accessories</option>
+            <option value="Hygiene & Sanitation">Hygiene &amp; Sanitation</option>
             <option value="VIP & Ceremonial">VIP &amp; Ceremonial</option>
             <option value="Custom Item">Custom Item</option>
           </select>
@@ -997,7 +975,7 @@
   <script>
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
-    const STORAGE_KEY = "phb_bqt_expense_state_v11";
+    const STORAGE_KEY = "phb_bqt_expense_state_v14";
 
     function setCloudStatus(mode) {
       const dot = document.getElementById("cloudDot");
@@ -1139,8 +1117,8 @@
       en: {
         navDashboard: "Dashboard", navEvents: "Events", navInventory: "Inventory", navSr: "SR & Opname", navSummary: "Stock Summary",
         lowStockTitle: "Low Stock Alert (Below Minimum Par Stock)", btnCreateSrNow: "Create Store Requisition",
-        traceTitle: "Transaction Period & Date Range Filter", btnResetTrace: "Reset Filter",
-        lblFilterYear: "Year", lblFilterMonth: "Month", optAllMonths: "All Months", lblFromDate: "From Date", lblToDate: "To Date",
+        traceTitle: "Transaction Date Range Filter", btnResetTrace: "Reset Filter",
+        lblFromDate: "From Date", lblToDate: "To Date",
         dashTitle: "Executive Banquet Dashboard",
         dashSubtitle: "Real-time integration across Banquet Revenue (Price × Pax), Amenities Cost, Venues, Inventory & SR",
         btnNewEvent: "New Banquet Event", kpiRevLabel: "Banquet Revenue", kpiExpLabel: "Supplies & Crew",
@@ -1163,8 +1141,8 @@
       id: {
         navDashboard: "Dashboard", navEvents: "Event BQT", navInventory: "Inventaris", navSr: "SR & Opname", navSummary: "Ringkasan Stok",
         lowStockTitle: "Peringatan Stok Rendah (Di Bawah Minimum Par Stock)", btnCreateSrNow: "Buat Store Requisition",
-        traceTitle: "Filter Pelacakan Periode & Rentang Tanggal Transaksi", btnResetTrace: "Reset Filter",
-        lblFilterYear: "Tahun", lblFilterMonth: "Bulan", optAllMonths: "Semua Bulan", lblFromDate: "Dari Tanggal", lblToDate: "Sampai Tanggal",
+        traceTitle: "Filter Rentang Tanggal Transaksi", btnResetTrace: "Reset Filter",
+        lblFromDate: "Dari Tanggal", lblToDate: "Sampai Tanggal",
         dashTitle: "Dashboard Eksekutif Banquet",
         dashSubtitle: "Integrasi real-time Pendapatan (Harga × Pax), Biaya Amenities, Ruangan, Inventaris & SR",
         btnNewEvent: "Tambah Event Banquet", kpiRevLabel: "Pendapatan Banquet", kpiExpLabel: "Biaya Supplies & Kru",
@@ -1187,10 +1165,6 @@
     };
 
     let currentLang = localStorage.getItem("phb_bqt_lang") || "en";
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -1231,29 +1205,75 @@
     const DEFAULT_STAFF_LIST = ["Faisal", "Pardi", "Octa", "Satar", "Dedi", "Kila", "Andini", "Nila", "Saras"];
 
     const PACKAGE_RATIO_RULES = {
-      "Half Day Meeting": { bev: 1.0, stat: 1.0, tab: 1.0, hyg: 1.0, buf: 0.7, av: 1.0, vip: 1.0, en: "1.0x Beverages & Mints, 1.0x Writing Kit, 1.0x Table Tissue & Hygiene per Pax (1 Coffee Break + 1 Meal)", id: "1,0x Minuman & Permen, 1,0x ATK Meeting, 1,0x Tisu & Kebersihan per Pax (1x Coffee Break + 1x Makan)" },
-      "Full Day Meeting": { bev: 2.0, stat: 1.0, tab: 1.5, hyg: 1.2, buf: 1.0, av: 1.0, vip: 1.0, en: "2.0x Beverages & Mints, 1.0x Writing Kit, 1.5x Table Napkins per Pax (2 Coffee Breaks + 1 Meal)", id: "2,0x Minuman & Permen, 1,0x ATK Meeting, 1,5x Napkin per Pax (2x Coffee Break + 1x Makan)" },
-      "Full Board Meeting": { bev: 2.5, stat: 1.0, tab: 2.0, hyg: 1.5, buf: 1.5, av: 1.0, vip: 1.0, en: "2.5x Beverages & Mints, 1.0x Writing Kit, 1.5x Buffet Supplies per Pax (2 Coffee Breaks + Lunch & Dinner)", id: "2,5x Minuman & Permen, 1,0x ATK Meeting, 1,5x Perlengkapan Buffet per Pax (2x Coffee Break + Makan Siang & Malam)" },
-      "Full Board Residential": { bev: 3.0, stat: 1.0, tab: 2.2, hyg: 1.5, buf: 1.6, av: 1.0, vip: 1.2, en: "3.0x Beverages & Mints, 1.0x Writing Kit, 1.6x Buffet Supplies per Pax (Residential Full Package)", id: "3,0x Minuman & Permen, 1,0x ATK Meeting, 1,6x Perlengkapan Buffet per Pax (Paket Residential Penuh)" },
-      "Coffee Break Only": { bev: 1.0, stat: 0.0, tab: 1.0, hyg: 0.8, buf: 0.8, av: 0.5, vip: 0.5, en: "1.0x Mineral Water/Coffee, 1.0x Cocktail Napkin, 0x Stationery per Pax", id: "1,0x Air Mineral/Kopi, 1,0x Napkin Coffee Break, 0x ATK per Pax" },
-      "Lunch / Dinner Buffet": { bev: 1.0, stat: 0.0, tab: 1.2, hyg: 1.0, buf: 1.2, av: 0.4, vip: 0.5, en: "1.0x Mineral Water, 1.2x Dinner Napkin & Buffet Supplies, 0x Stationery per Pax", id: "1,0x Air Mineral, 1,2x Napkin & Perlengkapan Buffet, 0x ATK per Pax" },
-      "Gala Dinner / Corporate Banquet": { bev: 1.2, stat: 0.0, tab: 1.5, hyg: 1.2, buf: 1.4, av: 1.2, vip: 1.5, en: "1.2x Water, 1.5x Banquet Napkins & VIP Centerpieces, 0x Stationery per Pax", id: "1,2x Air Mineral, 1,5x Napkin Banquet & Dekorasi VIP, 0x ATK per Pax" },
-      "Wedding Reception": { bev: 1.0, stat: 0.0, tab: 1.5, hyg: 1.2, buf: 1.5, av: 1.2, vip: 2.0, en: "1.0x Water, 1.5x Luxury Napkins & Sterno Fuel, 2.0x VIP/Ceremonial Items per Pax", id: "1,0x Air Mineral, 1,5x Napkin & Sterno Buffet, 2,0x Perlengkapan VIP/Seremonial per Pax" },
-      "Social Event / Birthday": { bev: 1.0, stat: 0.0, tab: 1.2, hyg: 1.0, buf: 1.1, av: 0.8, vip: 1.0, en: "1.0x Water & Tableware, 1.1x Buffet Supplies, 0x Stationery per Pax", id: "1,0x Air Mineral & Perlengkapan Meja, 1,1x Buffet Supplies, 0x ATK per Pax" },
-      "Meal Box / Outside Catering": { bev: 1.0, stat: 0.0, tab: 1.0, hyg: 1.0, buf: 1.0, av: 0.0, vip: 0.0, en: "1.0x Water, 1.0x Disposable Cutlery & Wet Tissue, 0x Stationery/AV per Pax", id: "1,0x Air Mineral, 1,0x Sendok Plastik & Tisu Basah, 0x ATK/AV per Pax" },
-      "Custom Package": { bev: 1.5, stat: 1.0, tab: 1.2, hyg: 1.0, buf: 1.0, av: 1.0, vip: 1.0, en: "Flexible 1.5x Beverages & 1.0x Full Amenities Ratio per Pax", id: "Fleksibel 1,5x Minuman & 1,0x Rasio Amenities Lengkap per Pax" }
+      "Half Day Meeting": {
+        bev: 1.0, stat: 1.0, mint: 1.0, linen: 1.0, buffet: 0.7, av: 1.0, hygiene: 1.0, vip: 1.0,
+        en: "1.0x Beverages, Stationery & Mints/Pax; 0.7x Buffet; 1.0x Linen, AV, Hygiene & VIP (1 Coffee Break + 1 Meal)",
+        id: "1,0x Minuman, ATK & Permen/Pax; 0,7x Buffet; 1,0x Linen, AV, Kebersihan & VIP (1x Coffee Break + 1x Makan)"
+      },
+      "Full Day Meeting": {
+        bev: 2.0, stat: 1.0, mint: 2.0, linen: 1.2, buffet: 1.0, av: 1.0, hygiene: 1.2, vip: 1.0,
+        en: "2.0x Beverages & Mints, 1.0x Stationery, 1.2x Linen & Hygiene, 1.0x Buffet/AV/VIP per Pax (2 Coffee Breaks + 1 Meal)",
+        id: "2,0x Minuman & Permen, 1,0x ATK, 1,2x Linen & Kebersihan, 1,0x Buffet/AV/VIP per Pax (2x Coffee Break + 1x Makan)"
+      },
+      "Full Board Meeting": {
+        bev: 2.5, stat: 1.0, mint: 2.5, linen: 1.3, buffet: 1.5, av: 1.1, hygiene: 1.5, vip: 1.1,
+        en: "2.5x Beverages & Mints, 1.0x Stationery, 1.5x Buffet & Hygiene, 1.3x Linen per Pax (2 Coffee Breaks + Lunch & Dinner)",
+        id: "2,5x Minuman & Permen, 1,0x ATK, 1,5x Buffet & Kebersihan, 1,3x Linen per Pax (2x Coffee Break + Makan Siang & Malam)"
+      },
+      "Full Board Residential": {
+        bev: 3.0, stat: 1.0, mint: 3.0, linen: 1.4, buffet: 1.6, av: 1.2, hygiene: 1.5, vip: 1.2,
+        en: "3.0x Beverages & Mints, 1.0x Stationery, 1.6x Buffet, 1.5x Hygiene, 1.4x Linen per Pax (Full Residential)",
+        id: "3,0x Minuman & Permen, 1,0x ATK, 1,6x Buffet, 1,5x Kebersihan, 1,4x Linen per Pax (Residential Penuh)"
+      },
+      "Coffee Break Only": {
+        bev: 1.0, stat: 0.0, mint: 0.5, linen: 0.6, buffet: 0.8, av: 0.5, hygiene: 0.8, vip: 0.5,
+        en: "1.0x Beverages, 0.8x Buffet/Hygiene, 0.5x Mints/AV/VIP, 0x Stationery per Pax",
+        id: "1,0x Minuman, 0,8x Buffet/Kebersihan, 0,5x Permen/AV/VIP, 0x ATK per Pax"
+      },
+      "Lunch / Dinner Buffet": {
+        bev: 1.0, stat: 0.0, mint: 0.5, linen: 1.1, buffet: 1.2, av: 0.5, hygiene: 1.0, vip: 0.6,
+        en: "1.2x Buffet, 1.1x Linen, 1.0x Beverages & Hygiene, 0x Stationery per Pax",
+        id: "1,2x Buffet, 1,1x Linen, 1,0x Minuman & Kebersihan, 0x ATK per Pax"
+      },
+      "Gala Dinner / Corporate Banquet": {
+        bev: 1.2, stat: 0.0, mint: 1.0, linen: 1.4, buffet: 1.4, av: 1.2, hygiene: 1.2, vip: 1.5,
+        en: "1.5x VIP, 1.4x Linen & Buffet, 1.2x Beverages/AV/Hygiene, 0x Stationery per Pax",
+        id: "1,5x VIP, 1,4x Linen & Buffet, 1,2x Minuman/AV/Kebersihan, 0x ATK per Pax"
+      },
+      "Wedding Reception": {
+        bev: 1.0, stat: 0.0, mint: 0.5, linen: 1.5, buffet: 1.5, av: 1.2, hygiene: 1.2, vip: 2.0,
+        en: "2.0x VIP/Ceremonial, 1.5x Linen & Buffet, 1.2x AV/Hygiene, 1.0x Beverages per Pax",
+        id: "2,0x VIP/Seremonial, 1,5x Linen & Buffet, 1,2x AV/Kebersihan, 1,0x Minuman per Pax"
+      },
+      "Social Event / Birthday": {
+        bev: 1.0, stat: 0.0, mint: 0.5, linen: 1.0, buffet: 1.1, av: 0.8, hygiene: 1.0, vip: 1.0,
+        en: "1.1x Buffet, 1.0x Beverages/Linen/Hygiene/VIP, 0.8x AV, 0x Stationery per Pax",
+        id: "1,1x Buffet, 1,0x Minuman/Linen/Kebersihan/VIP, 0,8x AV, 0x ATK per Pax"
+      },
+      "Meal Box / Outside Catering": {
+        bev: 1.0, stat: 0.0, mint: 0.0, linen: 0.0, buffet: 1.0, av: 0.0, hygiene: 1.0, vip: 0.0,
+        en: "1.0x Beverages, Buffet & Hygiene per Pax; 0x Stationery/Linen/AV/VIP",
+        id: "1,0x Minuman, Buffet & Kebersihan per Pax; 0x ATK/Linen/AV/VIP"
+      },
+      "Custom Package": {
+        bev: 1.5, stat: 1.0, mint: 1.5, linen: 1.2, buffet: 1.2, av: 1.0, hygiene: 1.2, vip: 1.2,
+        en: "Flexible 1.5x Beverages & Mints, 1.2x Linen/Buffet/Hygiene/VIP, 1.0x Stationery & AV per Pax",
+        id: "Fleksibel 1,5x Minuman & Permen, 1,2x Linen/Buffet/Kebersihan/VIP, 1,0x ATK & AV per Pax"
+      }
     };
 
     function getMaxIdealQty(item, pkgName, pax) {
       const rule = PACKAGE_RATIO_RULES[pkgName] || PACKAGE_RATIO_RULES["Half Day Meeting"];
       let mult = 1.0;
-      if (item.category === "Beverages & Condiments") mult = rule.bev;
-      else if (item.category === "Stationery & Writing") mult = rule.stat;
-      else if (item.category === "Tableware & Napkins") mult = rule.tab;
-      else if (item.category === "Hygiene & Sanitation") mult = rule.hyg;
-      else if (item.category === "Buffet & Chafing") mult = rule.buf;
-      else if (item.category === "AV & Stage Support") mult = rule.av;
+      if (item.category === "Beverage & Water") mult = rule.bev;
+      else if (item.category === "Stationery & Kit") mult = rule.stat;
+      else if (item.category === "Mints & Confectionery") mult = rule.mint;
+      else if (item.category === "Table Linen & Napkins") mult = rule.linen;
+      else if (item.category === "Buffet & Chafing") mult = rule.buffet;
+      else if (item.category === "AV & Stage Accessories") mult = rule.av;
+      else if (item.category === "Hygiene & Sanitation") mult = rule.hygiene;
       else if (item.category === "VIP & Ceremonial") mult = rule.vip;
+      else mult = 1.0;
 
       const base = Number(item.defaultRatio) || 0;
       if (base <= 0 || mult <= 0) return 0;
@@ -1263,106 +1283,113 @@
     }
 
     const RAW_100_AMENITIES = [
-      ["BQT-001", "Mineral Water Bottle 330ml (Platinum Custom Label)", "Beverages & Condiments", "Btl", 2300, 1800, 500, 1.0],
-      ["BQT-002", "Mineral Water Bottle 600ml (VIP / Speaker)", "Beverages & Condiments", "Btl", 3400, 450, 120, 0.15],
-      ["BQT-003", "Sparkling Mineral Water Glass Bottle 330ml (VVIP)", "Beverages & Condiments", "Btl", 14500, 120, 36, 0.05],
-      ["BQT-004", "Infused Water Lemon & Mint Dispenser Pack", "Beverages & Condiments", "Pack", 25000, 40, 12, 0.02],
-      ["BQT-005", "Mineral Water Gallon 19L (Coffee/Tea Urn Supply)", "Beverages & Condiments", "Gal", 19000, 60, 20, 0.03],
-      ["BQT-006", "Premium Coffee Sachet 3-in-1", "Beverages & Condiments", "Sachet", 2200, 600, 150, 0.25],
-      ["BQT-007", "English Breakfast Tea Bag Envelope", "Beverages & Condiments", "Bag", 1800, 800, 200, 0.3],
-      ["BQT-008", "Green Tea & Jasmine Tea Bag Envelope", "Beverages & Condiments", "Bag", 1800, 700, 200, 0.25],
-      ["BQT-009", "White Sugar Stick Sachet 8g", "Beverages & Condiments", "Sachet", 450, 2000, 500, 0.8],
-      ["BQT-010", "Brown Palm Sugar Stick Sachet 8g", "Beverages & Condiments", "Sachet", 550, 1500, 400, 0.5],
-      ["BQT-011", "Non-Dairy Creamer Sachet 5g", "Beverages & Condiments", "Sachet", 600, 1500, 400, 0.5],
-      ["BQT-012", "Paper Hot Coffee Cup 8oz + Lid", "Beverages & Condiments", "Pcs", 1200, 1000, 300, 0.4],
-      ["BQT-013", "Mint Candy Individually Wrapped (Platinum Wrapper)", "Beverages & Condiments", "Pcs", 450, 4500, 1200, 2.0],
-      ["BQT-014", "Eucalyptus Herbal Throat Lozenges", "Beverages & Condiments", "Pcs", 650, 2000, 500, 0.5],
-      ["BQT-015", "Ginger Tamarind Candy (Permen Jahe)", "Beverages & Condiments", "Pcs", 500, 2200, 600, 0.5],
-      ["BQT-016", "Fruit Hard Candy Assorted (Meeting Bowl)", "Beverages & Condiments", "Pcs", 400, 3000, 800, 0.8],
-      ["BQT-017", "Sugar-Free Peppermint Pastilles", "Beverages & Condiments", "Pcs", 750, 1200, 300, 0.25],
-      ["BQT-018", "Mini Dark Chocolate Praline (VIP Amenity)", "Beverages & Condiments", "Pcs", 3500, 400, 100, 0.1],
-      ["BQT-019", "Butter Cookies Mini Sachet (2 pcs/pack)", "Beverages & Condiments", "Pack", 2800, 500, 150, 0.2],
-      ["BQT-020", "Medjool Dates / Kurma VIP Hospitality Pack", "Beverages & Condiments", "Pack", 12000, 150, 40, 0.05],
-      ["BQT-021", "Banquet Notepad A5 (Platinum Gold Embossed)", "Stationery & Writing", "Pcs", 4200, 1200, 350, 1.0],
-      ["BQT-022", "Banquet Ballpoint Pen Exclusive (Platinum Logo)", "Stationery & Writing", "Pcs", 2800, 1400, 400, 1.0],
-      ["BQT-023", "Wooden HB Pencil with Eraser (Seminar Kit)", "Stationery & Writing", "Pcs", 1500, 800, 200, 0.3],
-      ["BQT-024", "Acrylic Table Tent Name Card Holder A5", "Stationery & Writing", "Pcs", 18000, 180, 50, 0.08],
-      ["BQT-025", "Blank Ivory Tent Card Insert Paper (160gsm)", "Stationery & Writing", "Sheet", 900, 1000, 250, 0.1],
-      ["BQT-026", "Flipchart Paper Pad (60 x 90 cm, 25 Sheets)", "Stationery & Writing", "Pad", 38000, 45, 15, 0.02],
-      ["BQT-027", "Whiteboard Marker Black (Snowman BG-12)", "Stationery & Writing", "Pcs", 8500, 120, 36, 0.04],
-      ["BQT-028", "Whiteboard Marker Blue (Snowman BG-12)", "Stationery & Writing", "Pcs", 8500, 100, 30, 0.03],
-      ["BQT-029", "Whiteboard Marker Red (Snowman BG-12)", "Stationery & Writing", "Pcs", 8500, 80, 24, 0.02],
-      ["BQT-030", "Permanent Marker Black (for Flipchart)", "Stationery & Writing", "Pcs", 9000, 90, 24, 0.02],
-      ["BQT-031", "Magnetic Whiteboard Eraser", "Stationery & Writing", "Pcs", 12000, 50, 15, 0.02],
-      ["BQT-032", "Sticky Notes Post-It Pad 3x3 Yellow", "Stationery & Writing", "Pad", 6500, 150, 40, 0.05],
-      ["BQT-033", "Highlighter Marker Pen (Assorted Colors)", "Stationery & Writing", "Pcs", 7500, 120, 30, 0.03],
-      ["BQT-034", "Seminar Folder / Map Document Platinum", "Stationery & Writing", "Pcs", 6800, 600, 150, 0.25],
-      ["BQT-035", "ID Card Lanyard + Plastic Holder (Committee)", "Stationery & Writing", "Set", 5500, 300, 80, 0.05],
-      ["BQT-036", "Attendance Registration Logbook & Clipboard", "Stationery & Writing", "Set", 22000, 40, 12, 0.02],
-      ["BQT-037", "Masking Tape 1 Inch (Stage & Cable Marking)", "Stationery & Writing", "Roll", 9500, 80, 25, 0.03],
-      ["BQT-038", "Double-Sided Foam Tape (Signage & Decor)", "Stationery & Writing", "Roll", 11000, 75, 20, 0.02],
-      ["BQT-039", "Paper Clips & Binder Clips Box Set", "Stationery & Writing", "Box", 8000, 60, 15, 0.02],
-      ["BQT-040", "Laser Pointer & Wireless Slide Clicker Battery Set", "Stationery & Writing", "Set", 15000, 40, 12, 0.02],
-      ["BQT-041", "Cocktail Paper Napkin White Embossed (2-Ply)", "Tableware & Napkins", "Pcs", 280, 6000, 1500, 2.0],
-      ["BQT-042", "Dinner Paper Napkin Folded Gold/Ivory", "Tableware & Napkins", "Pcs", 650, 3500, 800, 1.0],
-      ["BQT-043", "Paper Coaster Absorbent (Platinum Crest)", "Tableware & Napkins", "Pcs", 750, 2500, 600, 1.0],
-      ["BQT-044", "Facial Tissue Box 180 Sheets (Banquet Table)", "Tableware & Napkins", "Box", 8500, 280, 80, 0.12],
-      ["BQT-045", "Disposable Non-Woven Table Runner Roll (Gold)", "Tableware & Napkins", "Roll", 45000, 35, 10, 0.02],
-      ["BQT-046", "Chair Sash Ribbon Organza (Gold / Champagne)", "Tableware & Napkins", "Pcs", 3500, 800, 200, 0.3],
-      ["BQT-047", "Banquet Chair Cover Spandex (Laundry Fee)", "Tableware & Napkins", "Pcs", 4500, 1000, 300, 0.5],
-      ["BQT-048", "Round Table Cloth 240cm Damask (Laundry Fee)", "Tableware & Napkins", "Pcs", 12000, 180, 50, 0.1],
-      ["BQT-049", "Rectangular Conference Table Cloth (Laundry Fee)", "Tableware & Napkins", "Pcs", 9500, 220, 60, 0.15],
-      ["BQT-050", "Table Skirting Pleated Satin (Laundry Fee)", "Tableware & Napkins", "Pcs", 15000, 120, 35, 0.05],
-      ["BQT-051", "Cloth Napkin Cotton Satin (Laundry Fee)", "Tableware & Napkins", "Pcs", 2500, 1200, 300, 0.5],
-      ["BQT-052", "Paper Placemat Menu / Event Program Sheet", "Tableware & Napkins", "Sheet", 1200, 1500, 400, 0.4],
-      ["BQT-053", "Glass Rim Cover / Hygienic Paper Cap", "Tableware & Napkins", "Pcs", 350, 3000, 800, 1.0],
-      ["BQT-054", "Table Number Acrylic Stand (1–50)", "Tableware & Napkins", "Pcs", 15000, 100, 30, 0.05],
-      ["BQT-055", "Reserved Table Acrylic Sign", "Tableware & Napkins", "Pcs", 16000, 80, 25, 0.03],
-      ["BQT-056", "Sterno Gel Chafing Dish Fuel Can (200g)", "Buffet & Chafing", "Can", 9500, 420, 120, 0.18],
-      ["BQT-057", "Wooden Coffee Stirrer Individually Wrapped", "Buffet & Chafing", "Pcs", 180, 5000, 1200, 1.0],
-      ["BQT-058", "Hygienic Toothpick Paper Wrapped", "Buffet & Chafing", "Pcs", 120, 6000, 1500, 1.0],
-      ["BQT-059", "Disposable Bamboo Chopsticks Wrapped", "Buffet & Chafing", "Pair", 750, 1500, 400, 0.2],
-      ["BQT-060", "Heavy-Duty Plastic Spoon & Fork Wrapped Set", "Buffet & Chafing", "Set", 1100, 2000, 500, 0.25],
-      ["BQT-061", "Paper Lunch Box Kraft Food Grade (Meal Box)", "Buffet & Chafing", "Pcs", 3200, 1200, 300, 0.15],
-      ["BQT-062", "Aluminum Foil Roll Catering Grade 30cm", "Buffet & Chafing", "Roll", 28000, 65, 20, 0.02],
-      ["BQT-063", "Cling Film Food Wrap Roll 30cm", "Buffet & Chafing", "Roll", 24000, 70, 20, 0.02],
-      ["BQT-064", "Buffet Food Label Tent Card (Allergen & Menu)", "Buffet & Chafing", "Pcs", 1500, 600, 150, 0.15],
-      ["BQT-065", "Paper Doily Lace Round 10 Inch (Pastry Tray)", "Buffet & Chafing", "Pcs", 350, 2500, 600, 0.3],
-      ["BQT-066", "Cocktail Bamboo Skewer / Fruit Pick 12cm", "Buffet & Chafing", "Pcs", 220, 3000, 800, 0.4],
-      ["BQT-067", "Plastic Drinking Straw Paper Wrapped", "Buffet & Chafing", "Pcs", 200, 4000, 1000, 0.5],
-      ["BQT-068", "Disposable Soup Bowl Paper 12oz + Lid", "Buffet & Chafing", "Set", 1800, 800, 200, 0.15],
-      ["BQT-069", "Takeaway Cake / Pastry Box Window", "Buffet & Chafing", "Pcs", 2600, 600, 150, 0.1],
-      ["BQT-070", "Ice Cube Food Grade Bag 5kg", "Buffet & Chafing", "Bag", 12000, 80, 25, 0.04],
-      ["BQT-071", "Portable Butane Gas Cartridge (Live Cooking)", "Buffet & Chafing", "Can", 21000, 60, 20, 0.03],
-      ["BQT-072", "Alkaline AA Battery (Wireless Mic / Pointer)", "AV & Stage Support", "Pcs", 5500, 350, 100, 0.08],
-      ["BQT-073", "Alkaline AAA Battery (Presenter Clicker)", "AV & Stage Support", "Pcs", 5000, 250, 80, 0.05],
-      ["BQT-074", "9V Alkaline Battery (Clip-On / Headset Mic)", "AV & Stage Support", "Pcs", 18000, 80, 24, 0.02],
-      ["BQT-075", "Disposable Microphone Foam Cover (Sanitary)", "AV & Stage Support", "Pcs", 2500, 400, 100, 0.08],
-      ["BQT-076", "Gaffer Tape Black Matte 2 Inch (Stage Cable)", "AV & Stage Support", "Roll", 48000, 40, 12, 0.02],
-      ["BQT-077", "Cable Ties Nylon 20cm Pack (100 pcs)", "AV & Stage Support", "Pack", 15000, 50, 15, 0.01],
-      ["BQT-078", "HDMI High-Speed Cable 5m Backup", "AV & Stage Support", "Pcs", 65000, 25, 8, 0.01],
-      ["BQT-079", "USB-C to HDMI Multiport Adapter", "AV & Stage Support", "Pcs", 95000, 20, 6, 0.01],
-      ["BQT-080", "Extension Power Strip 4-Socket Surge Protector", "AV & Stage Support", "Pcs", 75000, 35, 10, 0.02],
-      ["BQT-081", "Podium Acrylic Logo Plate & Mic Windscreen", "AV & Stage Support", "Set", 35000, 20, 6, 0.01],
-      ["BQT-082", "Refreshing Wet Towel Tissue Single Pack (Platinum)", "Hygiene & Sanitation", "Pcs", 950, 3500, 900, 1.0],
-      ["BQT-083", "Hand Sanitizer Gel Pump 500ml", "Hygiene & Sanitation", "Btl", 28000, 75, 25, 0.04],
-      ["BQT-084", "Alcohol Disinfectant Spray 250ml (Mic & Podium)", "Hygiene & Sanitation", "Btl", 22000, 60, 20, 0.03],
-      ["BQT-085", "Food-Grade Nitrile Gloves Black (Box of 100)", "Hygiene & Sanitation", "Box", 68000, 45, 15, 0.02],
-      ["BQT-086", "Disposable Hairnet / Chef Bouffant Cap (100 pcs)", "Hygiene & Sanitation", "Pack", 32000, 35, 10, 0.01],
-      ["BQT-087", "3-Ply Surgical Face Mask Box (Banquet Crew)", "Hygiene & Sanitation", "Box", 25000, 40, 12, 0.01],
-      ["BQT-088", "Heavy-Duty Garbage Bag Black 90x120cm (Pack)", "Hygiene & Sanitation", "Pack", 26000, 90, 30, 0.04],
-      ["BQT-089", "Air Freshener Automatic Refill Can", "Hygiene & Sanitation", "Can", 34000, 45, 15, 0.02],
-      ["BQT-090", "Surface Antibacterial Wipes Canister (80 sheets)", "Hygiene & Sanitation", "Can", 24000, 50, 15, 0.02],
-      ["BQT-091", "Fresh Table Flower Centerpiece (Round/VIP Table)", "VIP & Ceremonial", "Vase", 85000, 50, 15, 0.05],
-      ["BQT-092", "Podium / Stage Standing Flower Arrangement", "VIP & Ceremonial", "Set", 350000, 18, 6, 0.01],
-      ["BQT-093", "VIP Fresh Fruit Basket Arrangement", "VIP & Ceremonial", "Basket", 125000, 25, 8, 0.02],
-      ["BQT-094", "Ceremonial Ribbon Cutting Kit (Gold Scissors & Tray)", "VIP & Ceremonial", "Set", 150000, 12, 4, 0.01],
-      ["BQT-095", "Traditional Gong & Mallet Opening Ceremony Set", "VIP & Ceremonial", "Set", 200000, 10, 3, 0.01],
-      ["BQT-096", "VIP Guest Book Hardcover Velvet + Gold Pen", "VIP & Ceremonial", "Set", 95000, 25, 8, 0.01],
-      ["BQT-097", "Printed Standing Banner / Easel Frame Display", "VIP & Ceremonial", "Set", 45000, 30, 10, 0.02],
-      ["BQT-098", "Cold Scented Oshibori Towel (VVIP Welcome)", "VIP & Ceremonial", "Pcs", 3200, 400, 100, 0.1],
-      ["BQT-099", "Velvet Stanchion Rope & Brass Post Liner", "VIP & Ceremonial", "Set", 25000, 30, 10, 0.01],
-      ["BQT-100", "Crystal Glass Candy Dish + Stainless Tongs", "VIP & Ceremonial", "Set", 28000, 80, 25, 0.04]
+      ["BQT-001", "Mineral Water Bottle 330ml (Platinum Custom Label)", "Beverage & Water", "Btl", 2300, 1800, 500, 1.0],
+      ["BQT-002", "Mineral Water Bottle 600ml (VIP / Speaker)", "Beverage & Water", "Btl", 3400, 450, 120, 0.15],
+      ["BQT-003", "Sparkling Mineral Water Glass Bottle 330ml (VVIP)", "Beverage & Water", "Btl", 14500, 120, 36, 0.05],
+      ["BQT-004", "Infused Water Lemon & Mint Dispenser Refill Pack", "Beverage & Water", "Pack", 25000, 40, 12, 0.02],
+      ["BQT-005", "Mineral Water Gallon 19L (Coffee/Tea Urn Supply)", "Beverage & Water", "Gal", 19000, 60, 20, 0.03],
+      ["BQT-006", "Premium Coffee Sachet 3-in-1 (Room/Break Backup)", "Beverage & Water", "Sachet", 2200, 600, 150, 0.25],
+      ["BQT-007", "English Breakfast Tea Bag Envelope", "Beverage & Water", "Bag", 1800, 800, 200, 0.3],
+      ["BQT-008", "Green Tea & Jasmine Tea Bag Envelope", "Beverage & Water", "Bag", 1800, 700, 200, 0.25],
+      ["BQT-009", "White Sugar Stick Sachet 8g", "Beverage & Water", "Sachet", 450, 2000, 500, 0.8],
+      ["BQT-010", "Brown Palm Sugar Stick Sachet 8g", "Beverage & Water", "Sachet", 550, 1500, 400, 0.5],
+      ["BQT-011", "Non-Dairy Creamer Sachet 5g", "Beverage & Water", "Sachet", 600, 1500, 400, 0.5],
+      ["BQT-012", "Paper Hot Coffee Cup 8oz + Lid", "Beverage & Water", "Pcs", 1200, 1000, 300, 0.4],
+
+      ["BQT-013", "Banquet Notepad A5 (Platinum Gold Embossed)", "Stationery & Kit", "Pcs", 4200, 1200, 350, 1.0],
+      ["BQT-014", "Banquet Ballpoint Pen Exclusive (Platinum Logo)", "Stationery & Kit", "Pcs", 2800, 1400, 400, 1.0],
+      ["BQT-015", "Wooden HB Pencil with Eraser (Seminar Kit)", "Stationery & Kit", "Pcs", 1500, 800, 200, 0.3],
+      ["BQT-016", "Acrylic Table Tent Name Card Holder A5", "Stationery & Kit", "Pcs", 18000, 180, 50, 0.08],
+      ["BQT-017", "Blank Ivory Tent Card Insert Paper (160gsm)", "Stationery & Kit", "Sheet", 900, 1000, 250, 0.1],
+      ["BQT-018", "Flipchart Paper Pad (60 x 90 cm, 25 Sheets)", "Stationery & Kit", "Pad", 38000, 45, 15, 0.02],
+      ["BQT-019", "Whiteboard Marker Black (Snowman BG-12)", "Stationery & Kit", "Pcs", 8500, 120, 36, 0.04],
+      ["BQT-020", "Whiteboard Marker Blue (Snowman BG-12)", "Stationery & Kit", "Pcs", 8500, 100, 30, 0.03],
+      ["BQT-021", "Whiteboard Marker Red (Snowman BG-12)", "Stationery & Kit", "Pcs", 8500, 80, 24, 0.02],
+      ["BQT-022", "Permanent Marker Black (for Flipchart)", "Stationery & Kit", "Pcs", 9000, 90, 24, 0.02],
+      ["BQT-023", "Magnetic Whiteboard Eraser", "Stationery & Kit", "Pcs", 12000, 50, 15, 0.02],
+      ["BQT-024", "Sticky Notes Post-It Pad 3x3 Yellow", "Stationery & Kit", "Pad", 6500, 150, 40, 0.05],
+      ["BQT-025", "Highlighter Marker Pen (Assorted Colors)", "Stationery & Kit", "Pcs", 7500, 120, 30, 0.03],
+      ["BQT-026", "Seminar Folder / Map Document Platinum", "Stationery & Kit", "Pcs", 6800, 600, 150, 0.25],
+      ["BQT-027", "ID Card Lanyard + Plastic Holder (Committee)", "Stationery & Kit", "Set", 5500, 300, 80, 0.05],
+      ["BQT-028", "Attendance Registration Logbook & Clipboard", "Stationery & Kit", "Set", 22000, 40, 12, 0.02],
+      ["BQT-029", "Masking Tape 1 Inch (Stage & Cable Marking)", "Stationery & Kit", "Roll", 9500, 80, 25, 0.03],
+      ["BQT-030", "Double-Sided Foam Tape (Signage & Decor)", "Stationery & Kit", "Roll", 11000, 75, 20, 0.02],
+      ["BQT-031", "Paper Clips & Binder Clips Box Set", "Stationery & Kit", "Box", 8000, 60, 15, 0.02],
+      ["BQT-032", "Laser Pointer & Wireless Slide Clicker (AAA Battery)", "Stationery & Kit", "Set", 15000, 40, 12, 0.02],
+
+      ["BQT-033", "Mint Candy Individually Wrapped (Platinum Wrapper)", "Mints & Confectionery", "Pcs", 450, 4500, 1200, 2.0],
+      ["BQT-034", "Eucalyptus Herbal Throat Lozenges", "Mints & Confectionery", "Pcs", 650, 2000, 500, 0.5],
+      ["BQT-035", "Ginger Tamarind Traditional Candy (Permen Jahe)", "Mints & Confectionery", "Pcs", 500, 2200, 600, 0.5],
+      ["BQT-036", "Fruit Hard Candy Assorted (Meeting Bowl)", "Mints & Confectionery", "Pcs", 400, 3000, 800, 0.8],
+      ["BQT-037", "Sugar-Free Peppermint Pastilles", "Mints & Confectionery", "Pcs", 750, 1200, 300, 0.25],
+      ["BQT-038", "Mini Dark Chocolate Praline (VIP Table Amenity)", "Mints & Confectionery", "Pcs", 3500, 400, 100, 0.1],
+      ["BQT-039", "Butter Cookies Mini Sachet (2 pcs/pack)", "Mints & Confectionery", "Pack", 2800, 500, 150, 0.2],
+      ["BQT-040", "Crystal Glass Candy Dish + Stainless Tongs", "Mints & Confectionery", "Set", 28000, 80, 25, 0.04],
+      ["BQT-041", "Roasted Peanuts / Cashew Mini Bowl Portion", "Mints & Confectionery", "Portion", 6500, 200, 50, 0.05],
+      ["BQT-042", "Medjool Dates / Kurma VIP Hospitality Pack", "Mints & Confectionery", "Pack", 12000, 150, 40, 0.05],
+
+      ["BQT-043", "Cocktail Paper Napkin White Embossed (2-Ply)", "Table Linen & Napkins", "Pcs", 280, 6000, 1500, 2.0],
+      ["BQT-044", "Dinner Paper Napkin Folded Gold/Ivory", "Table Linen & Napkins", "Pcs", 650, 3500, 800, 1.0],
+      ["BQT-045", "Paper Coaster Absorbent (Platinum Crest)", "Table Linen & Napkins", "Pcs", 750, 2500, 600, 1.0],
+      ["BQT-046", "Facial Tissue Box 180 Sheets (Banquet Table)", "Table Linen & Napkins", "Box", 8500, 280, 80, 0.12],
+      ["BQT-047", "Disposable Non-Woven Table Runner Roll (Gold)", "Table Linen & Napkins", "Roll", 45000, 35, 10, 0.02],
+      ["BQT-048", "Chair Sash Ribbon Organza (Gold / Champagne)", "Table Linen & Napkins", "Pcs", 3500, 800, 200, 0.3],
+      ["BQT-049", "Banquet Chair Cover Stretch Spandex (Laundry Fee)", "Table Linen & Napkins", "Pcs", 4500, 1000, 300, 0.5],
+      ["BQT-050", "Round Table Cloth 240cm Damask (Laundry Fee)", "Table Linen & Napkins", "Pcs", 12000, 180, 50, 0.1],
+      ["BQT-051", "Rectangular Conference Table Cloth (Laundry Fee)", "Table Linen & Napkins", "Pcs", 9500, 220, 60, 0.15],
+      ["BQT-052", "Table Skirting Pleated Satin (Laundry Fee)", "Table Linen & Napkins", "Pcs", 15000, 120, 35, 0.05],
+      ["BQT-053", "Cloth Napkin Cotton Satin (Laundry Fee)", "Table Linen & Napkins", "Pcs", 2500, 1200, 300, 0.5],
+      ["BQT-054", "Paper Placemat Menu / Event Program Sheet", "Table Linen & Napkins", "Sheet", 1200, 1500, 400, 0.4],
+      ["BQT-055", "Glass Rim Cover / Hygienic Paper Cap", "Table Linen & Napkins", "Pcs", 350, 3000, 800, 1.0],
+      ["BQT-056", "Table Number Acrylic Stand (1–50)", "Table Linen & Napkins", "Pcs", 15000, 100, 30, 0.05],
+      ["BQT-057", "Reserved Table Acrylic Sign", "Table Linen & Napkins", "Pcs", 16000, 80, 25, 0.03],
+      ["BQT-058", "Velvet Stanchion Rope & Brass Post Liner", "Table Linen & Napkins", "Set", 25000, 30, 10, 0.01],
+
+      ["BQT-059", "Sterno Gel Chafing Dish Fuel Can (200g)", "Buffet & Chafing", "Can", 9500, 420, 120, 0.18],
+      ["BQT-060", "Wooden Coffee Stirrer Individually Wrapped", "Buffet & Chafing", "Pcs", 180, 5000, 1200, 1.0],
+      ["BQT-061", "Hygienic Toothpick Paper Wrapped", "Buffet & Chafing", "Pcs", 120, 6000, 1500, 1.0],
+      ["BQT-062", "Disposable Bamboo Chopsticks Wrapped", "Buffet & Chafing", "Pair", 750, 1500, 400, 0.2],
+      ["BQT-063", "Heavy-Duty Plastic Spoon & Fork Wrapped Set", "Buffet & Chafing", "Set", 1100, 2000, 500, 0.25],
+      ["BQT-064", "Paper Lunch Box Kraft Food Grade (Meal Box)", "Buffet & Chafing", "Pcs", 3200, 1200, 300, 0.15],
+      ["BQT-065", "Aluminum Foil Roll Catering Grade 30cm x 7.6m", "Buffet & Chafing", "Roll", 28000, 65, 20, 0.02],
+      ["BQT-066", "Cling Film Food Wrap Roll 30cm x 30m", "Buffet & Chafing", "Roll", 24000, 70, 20, 0.02],
+      ["BQT-067", "Buffet Food Label Tent Card (Allergen & Menu)", "Buffet & Chafing", "Pcs", 1500, 600, 150, 0.15],
+      ["BQT-068", "Paper Doily Lace Round 10 Inch (Pastry Tray)", "Buffet & Chafing", "Pcs", 350, 2500, 600, 0.3],
+      ["BQT-069", "Cocktail Bamboo Skewer / Fruit Pick 12cm", "Buffet & Chafing", "Pcs", 220, 3000, 800, 0.4],
+      ["BQT-070", "Plastic Drinking Straw Paper Wrapped (Hygienic)", "Buffet & Chafing", "Pcs", 200, 4000, 1000, 0.5],
+      ["BQT-071", "Disposable Soup Bowl Paper 12oz + Lid", "Buffet & Chafing", "Set", 1800, 800, 200, 0.15],
+      ["BQT-072", "Takeaway Cake / Pastry Box Window", "Buffet & Chafing", "Pcs", 2600, 600, 150, 0.1],
+      ["BQT-073", "Ice Cube Food Grade Bag 5kg (Beverage Station)", "Buffet & Chafing", "Bag", 12000, 80, 25, 0.04],
+      ["BQT-074", "Portable Butane Gas Cartridge (Live Cooking Station)", "Buffet & Chafing", "Can", 21000, 60, 20, 0.03],
+
+      ["BQT-075", "Alkaline AA Battery (Wireless Mic / Pointer)", "AV & Stage Accessories", "Pcs", 5500, 350, 100, 0.08],
+      ["BQT-076", "Alkaline AAA Battery (Presenter Clicker / Remote)", "AV & Stage Accessories", "Pcs", 5000, 250, 80, 0.05],
+      ["BQT-077", "9V Alkaline Battery (Clip-On / Headset Mic)", "AV & Stage Accessories", "Pcs", 18000, 80, 24, 0.02],
+      ["BQT-078", "Disposable Microphone Foam Cover (Sanitary)", "AV & Stage Accessories", "Pcs", 2500, 400, 100, 0.08],
+      ["BQT-079", "Gaffer Tape Black Matte 2 Inch (Stage Cable)", "AV & Stage Accessories", "Roll", 48000, 40, 12, 0.02],
+      ["BQT-080", "Cable Ties Nylon 20cm Pack (100 pcs)", "AV & Stage Accessories", "Pack", 15000, 50, 15, 0.01],
+      ["BQT-081", "HDMI High-Speed Cable 5m Backup", "AV & Stage Accessories", "Pcs", 65000, 25, 8, 0.01],
+      ["BQT-082", "USB-C to HDMI Multiport Adapter", "AV & Stage Accessories", "Pcs", 95000, 20, 6, 0.01],
+      ["BQT-083", "Extension Power Strip 4-Socket Surge Protector", "AV & Stage Accessories", "Pcs", 75000, 35, 10, 0.02],
+      ["BQT-084", "Podium Acrylic Logo Plate & Mic Windscreen", "AV & Stage Accessories", "Set", 35000, 20, 6, 0.01],
+
+      ["BQT-085", "Refreshing Wet Towel Tissue Single Pack (Platinum)", "Hygiene & Sanitation", "Pcs", 950, 3500, 900, 1.0],
+      ["BQT-086", "Hand Sanitizer Gel Pump 500ml (Entrance & Buffet)", "Hygiene & Sanitation", "Btl", 28000, 75, 25, 0.04],
+      ["BQT-087", "Alcohol Disinfectant Spray 250ml (Mic & Podium)", "Hygiene & Sanitation", "Btl", 22000, 60, 20, 0.03],
+      ["BQT-088", "Food-Grade Nitrile Gloves Black (Box of 100)", "Hygiene & Sanitation", "Box", 68000, 45, 15, 0.02],
+      ["BQT-089", "Disposable Hairnet / Chef Bouffant Cap (100 pcs)", "Hygiene & Sanitation", "Pack", 32000, 35, 10, 0.01],
+      ["BQT-090", "3-Ply Surgical Face Mask Box (Banquet Crew)", "Hygiene & Sanitation", "Box", 25000, 40, 12, 0.01],
+      ["BQT-091", "Heavy-Duty Garbage Bag Black 90x120cm (Pack)", "Hygiene & Sanitation", "Pack", 26000, 90, 30, 0.04],
+      ["BQT-092", "Air Freshener Automatic Refill Can (Ballroom/Hall)", "Hygiene & Sanitation", "Can", 34000, 45, 15, 0.02],
+
+      ["BQT-093", "Fresh Table Flower Centerpiece (Round/VIP Table)", "VIP & Ceremonial", "Vase", 85000, 50, 15, 0.05],
+      ["BQT-094", "Podium / Stage Standing Flower Arrangement", "VIP & Ceremonial", "Set", 350000, 18, 6, 0.01],
+      ["BQT-095", "VIP Fresh Fruit Basket Arrangement", "VIP & Ceremonial", "Basket", 125000, 25, 8, 0.02],
+      ["BQT-096", "Ceremonial Ribbon Cutting Kit (Gold Scissors & Tray)", "VIP & Ceremonial", "Set", 150000, 12, 4, 0.01],
+      ["BQT-097", "Traditional Gong & Mallet Opening Ceremony Set", "VIP & Ceremonial", "Set", 200000, 10, 3, 0.01],
+      ["BQT-098", "VIP Guest Book Hardcover Velvet + Gold Pen", "VIP & Ceremonial", "Set", 95000, 25, 8, 0.01],
+      ["BQT-099", "Printed Standing Banner / Easel Frame Display", "VIP & Ceremonial", "Set", 45000, 30, 10, 0.02],
+      ["BQT-100", "Cold Scented Oshibori Towel (VVIP Welcome)", "VIP & Ceremonial", "Pcs", 3200, 400, 100, 0.1]
     ];
 
     function buildInitialInventory() {
@@ -1379,10 +1406,10 @@
         pax: 250, pricePax: 450000, staff: ["Faisal", "Octa", "Dedi"], crewCost: 600000, overItemsCount: 0,
         suppliesUsed: [
           { itemId: "BQT-001", qty: 500, unitCost: 2300, maxIdeal: 500, isOver: false },
-          { itemId: "BQT-021", qty: 250, unitCost: 4200, maxIdeal: 250, isOver: false },
-          { itemId: "BQT-022", qty: 250, unitCost: 2800, maxIdeal: 250, isOver: false },
-          { itemId: "BQT-013", qty: 500, unitCost: 450, maxIdeal: 500, isOver: false },
-          { itemId: "BQT-082", qty: 250, unitCost: 950, maxIdeal: 250, isOver: false }
+          { itemId: "BQT-013", qty: 250, unitCost: 4200, maxIdeal: 250, isOver: false },
+          { itemId: "BQT-014", qty: 250, unitCost: 2800, maxIdeal: 250, isOver: false },
+          { itemId: "BQT-033", qty: 500, unitCost: 450, maxIdeal: 500, isOver: false },
+          { itemId: "BQT-085", qty: 250, unitCost: 950, maxIdeal: 250, isOver: false }
         ]
       },
       {
@@ -1391,9 +1418,9 @@
         pax: 80, pricePax: 325000, staff: ["Satar", "Kila"], crewCost: 0, overItemsCount: 0,
         suppliesUsed: [
           { itemId: "BQT-001", qty: 80, unitCost: 2300, maxIdeal: 80, isOver: false },
-          { itemId: "BQT-021", qty: 80, unitCost: 4200, maxIdeal: 80, isOver: false },
-          { itemId: "BQT-022", qty: 80, unitCost: 2800, maxIdeal: 80, isOver: false },
-          { itemId: "BQT-013", qty: 160, unitCost: 450, maxIdeal: 160, isOver: false }
+          { itemId: "BQT-013", qty: 80, unitCost: 4200, maxIdeal: 80, isOver: false },
+          { itemId: "BQT-014", qty: 80, unitCost: 2800, maxIdeal: 80, isOver: false },
+          { itemId: "BQT-033", qty: 160, unitCost: 450, maxIdeal: 160, isOver: false }
         ]
       }
     ];
@@ -1405,7 +1432,7 @@
         status: "Submitted to General Store", receivedAt: null,
         items: [
           { itemId: "BQT-001", name: "Mineral Water Bottle 330ml (Platinum Custom Label)", unit: "Btl", currentStock: 1220, parStock: 500, qtyOrder: 600, unitCost: 2300 },
-          { itemId: "BQT-021", name: "Banquet Notepad A5 (Platinum Gold Embossed)", unit: "Pcs", currentStock: 870, parStock: 350, qtyOrder: 300, unitCost: 4200 }
+          { itemId: "BQT-013", name: "Banquet Notepad A5 (Platinum Gold Embossed)", unit: "Pcs", currentStock: 870, parStock: 350, qtyOrder: 300, unitCost: 4200 }
         ]
       }
     ];
@@ -1484,31 +1511,10 @@
         PLATINUM_VENUES.map(v => `<option value="${v}">${v}</option>`).join("");
     }
 
-    function populateTraceYears() {
-      const sel = document.getElementById("traceYearFilter");
-      const prev = sel.value;
-      const years = new Set(["2025", "2026", "2027", "2028", "2029", "2030"]);
-      appState.events.forEach(e => { if (e.date && e.date.length >= 4) years.add(e.date.slice(0, 4)); });
-      appState.srs.forEach(s => { if (s.date && s.date.length >= 4) years.add(s.date.slice(0, 4)); });
-
-      sel.innerHTML = `<option value="ALL">${currentLang === "id" ? "Semua Tahun" : "All Years"}</option>`;
-      Array.from(years).sort().forEach(y => {
-        const opt = document.createElement("option");
-        opt.value = y;
-        opt.textContent = y;
-        sel.appendChild(opt);
-      });
-      if (Array.from(years).includes(prev)) sel.value = prev;
-    }
-
     function matchesTraceDate(dateStr) {
       if (!dateStr) return true;
-      const yr = document.getElementById("traceYearFilter").value;
-      const mo = document.getElementById("traceMonthFilter").value;
       const fromD = document.getElementById("traceFromDate").value;
       const toD = document.getElementById("traceToDate").value;
-      if (yr !== "ALL" && !dateStr.startsWith(yr)) return false;
-      if (mo !== "ALL" && dateStr.slice(5, 7) !== mo) return false;
       if (fromD && dateStr < fromD) return false;
       if (toD && dateStr > toD) return false;
       return true;
@@ -1517,28 +1523,22 @@
     function onTraceFilterChange() { updateTraceStatusBanner(); renderAll(); }
 
     function resetTraceFilters() {
-      document.getElementById("traceYearFilter").value = "ALL";
-      document.getElementById("traceMonthFilter").value = "ALL";
       document.getElementById("traceFromDate").value = "";
       document.getElementById("traceToDate").value = "";
       onTraceFilterChange();
     }
 
     function updateTraceStatusBanner() {
-      const yr = document.getElementById("traceYearFilter").value;
-      const mo = document.getElementById("traceMonthFilter").value;
       const fromD = document.getElementById("traceFromDate").value;
       const toD = document.getElementById("traceToDate").value;
       const count = appState.events.filter(e => matchesTraceDate(e.date)).length;
       const parts = [];
-      if (yr !== "ALL") parts.push(`Year: ${yr}`);
-      if (mo !== "ALL") parts.push(`Month: ${mo}`);
       if (fromD) parts.push(`From: ${fromD}`);
       if (toD) parts.push(`To: ${toD}`);
       const el = document.getElementById("traceStatusSummary");
       el.textContent = parts.length === 0
         ? (currentLang === "id" ? `Menampilkan seluruh transaksi banquet tercatat (${count} event)` : `Showing all recorded banquet transactions (${count} events)`)
-        : ((currentLang === "id" ? "Filter Aktif: " : "Active Trace Filter: ") + parts.join(" • ") + ` (${count} events)`);
+        : ((currentLang === "id" ? "Rentang Tanggal: " : "Date Range: ") + parts.join(" • ") + ` (${count} events)`);
     }
 
     function getLowStockItems() { return appState.inventory.filter(i => i.stock < i.parStock); }
@@ -1842,27 +1842,54 @@
       showToast(currentLang === "id" ? "Semua item tersembunyi ditampilkan kembali." : "All hidden items restored.");
     }
 
+    function focusQtyInput(itemId) {
+      const inp = document.getElementById("qty-input-" + itemId);
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+
     function renderStaffDropdownUI() {
       const optionsList = document.getElementById("staffOptionsList");
       optionsList.innerHTML = appState.staffList.map(name => {
         const active = selectedStaffSet.has(name);
+        const safeName = name.replace(/'/g, "\\'");
         return `
-          <button type="button" onclick="toggleStaffSelection('${name.replace(/'/g, "\\'")}')"
-            class="px-2.5 py-2 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition ${active ? "bg-[#0B3861] text-white border-[#0B3861]" : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"}">
-            <span class="truncate">${name}</span>
-            <span>${active ? "✓" : "+"}</span>
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleStaffSelection('${safeName}')"
+              class="flex-1 px-3 py-2 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition ${active ? "bg-[#0B3861] text-white border-[#0B3861]" : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"}">
+              <span class="truncate">${name}</span>
+              <span>${active ? "✓" : "+"}</span>
+            </button>
+            <button type="button" onclick="deleteStaffOption(event, '${safeName}')" title="Delete unused staff name"
+              class="px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0">
+              Delete
+            </button>
+          </div>
         `;
       }).join("");
 
       const arr = Array.from(selectedStaffSet);
       document.getElementById("staffDropdownLabel").textContent = arr.length ? arr.join(", ") : "Click to select Staff PIC...";
-      document.getElementById("selectedStaffChips").innerHTML = arr.map(name => `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-[#0B3861] border border-sky-200 text-xs font-bold">
-          ${name}
-          <button type="button" onclick="toggleStaffSelection('${name.replace(/'/g, "\\'")}')" class="text-sky-800 hover:text-rose-700 font-bold">&times;</button>
-        </span>
-      `).join("");
+      document.getElementById("selectedStaffChips").innerHTML = arr.map(name => {
+        const safeName = name.replace(/'/g, "\\'");
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-[#0B3861] border border-sky-200 text-xs font-bold">
+            ${name}
+            <button type="button" onclick="toggleStaffSelection('${safeName}')" class="text-sky-800 hover:text-rose-700 font-bold">&times;</button>
+          </span>
+        `;
+      }).join("");
+    }
+
+    function deleteStaffOption(e, name) {
+      if (e) e.stopPropagation();
+      appState.staffList = appState.staffList.filter(s => s !== name);
+      selectedStaffSet.delete(name);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderStaffDropdownUI();
+      showToast(currentLang === "id" ? `Nama staf "${name}" dihapus.` : `Staff "${name}" deleted.`);
     }
 
     function toggleStaffDropdown(e) {
@@ -1887,6 +1914,7 @@
       if (!appState.staffList.includes(val)) appState.staffList.push(val);
       selectedStaffSet.add(val);
       inp.value = "";
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       renderStaffDropdownUI();
     }
 
@@ -1980,7 +2008,7 @@
     function autoFillEventSupplies(silent) {
       const pkg = document.getElementById("evPackage").value;
       const pax = Math.max(1, Number(document.getElementById("evPax").value) || 1);
-      const coreSkus = new Set(["BQT-001", "BQT-013", "BQT-021", "BQT-022", "BQT-041", "BQT-044", "BQT-056", "BQT-082"]);
+      const coreSkus = new Set(["BQT-001", "BQT-013", "BQT-014", "BQT-018", "BQT-019", "BQT-033", "BQT-043", "BQT-044", "BQT-046", "BQT-059", "BQT-085"]);
       draftSupplyQuantities = {};
       appState.inventory.forEach(item => {
         if (hiddenDraftItemIds.has(item.id)) return;
@@ -2041,12 +2069,18 @@
 
         rows.push(`
           <tr class="${isOver ? "bg-rose-50/70" : (qty > 0 ? "bg-emerald-50/40" : "")}">
-            <td><div class="font-semibold text-slate-900 text-xs">${item.name}</div><div class="text-[11px] text-slate-500">${item.sku} • ${formatIDR(item.unitCost)}/${item.unit}</div></td>
+            <td><div class="font-semibold text-slate-900 text-xs">${item.name}</div><div class="text-[11px] text-slate-500">${item.sku} • ${item.category} • ${formatIDR(item.unitCost)}/${item.unit}</div></td>
             <td class="text-right tabular-nums text-xs font-medium text-slate-700 whitespace-nowrap">${formatNumberDots(availStock)} ${item.unit}</td>
             <td class="text-center tabular-nums text-xs font-bold text-slate-700 whitespace-nowrap">${formatNumberDots(maxIdeal)} ${item.unit}</td>
             <td class="text-center">
-              <input type="number" min="0" max="${availStock}" value="${qty}" onchange="updateDraftSupplyQty('${item.id}', this.value)"
+              <input id="qty-input-${item.id}" type="number" min="0" max="${availStock}" value="${qty}" onchange="updateDraftSupplyQty('${item.id}', this.value)"
                 class="w-20 text-center border ${isOver ? "border-rose-400 bg-rose-50 text-rose-900" : "border-slate-300 bg-white text-slate-900"} rounded-lg px-2 py-1 text-xs font-bold tabular-nums" />
+            </td>
+            <td class="text-center whitespace-nowrap">
+              <button type="button" onclick="focusQtyInput('${item.id}')" title="Edit desired quantity"
+                class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0B3861] border border-sky-200 text-xs font-bold transition">
+                Edit
+              </button>
             </td>
             <td class="text-center whitespace-nowrap">${statusHtml}</td>
             <td class="text-right font-bold text-slate-900 tabular-nums whitespace-nowrap text-xs">${formatIDR(subtotal)}</td>
@@ -2062,7 +2096,7 @@
 
       tbody.innerHTML = rows.length
         ? rows.join("")
-        : `<tr><td colspan="7" class="text-center py-6 text-slate-500 text-xs">No amenities displayed. <button type="button" onclick="restoreHiddenDraftAmenities()" class="underline font-bold text-[#155799]">Restore hidden items</button></td></tr>`;
+        : `<tr><td colspan="8" class="text-center py-6 text-slate-500 text-xs">No amenities displayed. <button type="button" onclick="restoreHiddenDraftAmenities()" class="underline font-bold text-[#155799]">Restore hidden items</button></td></tr>`;
       const overAlert = document.getElementById("modalOverSetupAlert");
       if (overCount > 0) {
         overAlert.classList.remove("hidden");
@@ -2709,7 +2743,6 @@
     }
 
     function renderAll() {
-      populateTraceYears();
       updateTraceStatusBanner();
       updateGlobalBadges();
       renderDashboard();
