@@ -43,12 +43,12 @@
       letter-spacing: 0.04em;
       color: #334155;
       background-color: #F8FAFC;
-      padding: 11px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid #E2E8F0;
       white-space: nowrap;
     }
     .data-table td {
-      padding: 11px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid #F1F5F9;
       font-size: 13px;
       font-weight: 400;
@@ -85,7 +85,7 @@
   <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="flex-1 flex flex-col w-full">
 
-    <!-- HEADER & NON-SCROLLING TOP NAVIGATION -->
+    <!-- HEADER & TOP NAVIGATION -->
     <header class="luxury-header text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -190,7 +190,7 @@
         </button>
       </div>
 
-      <!-- TRANSACTION PERIOD & DATE RANGE FILTER (YEAR 2025-2030, MONTH, FROM - TO) -->
+      <!-- TRANSACTION PERIOD & DATE RANGE FILTER -->
       <section class="elegant-card p-3.5 sm:p-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
@@ -475,7 +475,7 @@
                 <th class="text-right">Min Par</th>
                 <th class="text-right">Stock Value</th>
                 <th class="text-center">Status</th>
-                <th class="text-center">Action</th>
+                <th class="text-center">Actions</th>
               </tr>
             </thead>
             <tbody id="inventoryDesktopTable"></tbody>
@@ -758,12 +758,16 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B3861]">3. Meeting Amenities Usage (IDEAL vs OVER Guardrail)</h4>
-              <p class="text-[11px] font-medium text-slate-600">Green = IDEAL within package ratio | Red = OVER exceeds ratio</p>
+              <p class="text-[11px] font-medium text-slate-600">Green = IDEAL within package ratio | Red = OVER exceeds ratio | Delete removes unused rows</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="openQuickCustomAmenityBox()"
                 class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold hover:bg-indigo-100">
                 + Quick Custom Item
+              </button>
+              <button type="button" onclick="restoreHiddenDraftAmenities()"
+                class="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[#0B3861] text-xs font-bold hover:bg-sky-100">
+                Restore Hidden
               </button>
               <button type="button" onclick="clearEventSupplies()"
                 class="px-3 py-1.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">
@@ -801,7 +805,7 @@
               class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
             <select id="eventSupplyViewFilter" onchange="renderEventSuppliesTable()"
               class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium">
-              <option value="ALL">Show All 100+ Amenities</option>
+              <option value="ALL">Show All Amenities</option>
               <option value="ACTIVE">Show Used Only (&gt;0)</option>
               <option value="OVER">Show OVER Ratio Only (!)</option>
             </select>
@@ -817,6 +821,7 @@
                   <th class="text-center">Qty Used</th>
                   <th class="text-center">Status</th>
                   <th class="text-right">Subtotal</th>
+                  <th class="text-center">Delete</th>
                 </tr>
               </thead>
               <tbody id="eventSuppliesTableBody"></tbody>
@@ -992,7 +997,7 @@
   <script>
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
-    const STORAGE_KEY = "phb_bqt_expense_state_v9";
+    const STORAGE_KEY = "phb_bqt_expense_state_v11";
 
     function setCloudStatus(mode) {
       const dot = document.getElementById("cloudDot");
@@ -1027,11 +1032,13 @@
           unit_cost: i.unitCost, opening_stock: i.openingStock, stock: i.stock,
           par_stock: i.parStock, default_ratio: i.defaultRatio, is_custom: !!i.isCustom
         }));
-        await sbFetch("bqt_inventory?on_conflict=id", {
-          method: "POST",
-          headers: { "Prefer": "resolution=merge-duplicates" },
-          body: JSON.stringify(invRows)
-        });
+        if (invRows.length > 0) {
+          await sbFetch("bqt_inventory?on_conflict=id", {
+            method: "POST",
+            headers: { "Prefer": "resolution=merge-duplicates" },
+            body: JSON.stringify(invRows)
+          });
+        }
 
         const evRows = appState.events.map(e => ({
           id: e.id, event_date: e.date, name: e.name, company: e.company, venue: e.venue,
@@ -1627,6 +1634,7 @@
     }
 
     function renderCharts(venueAgg, catAgg) {
+      if (typeof Chart === "undefined") return;
       Chart.defaults.font.family = "'Montserrat', sans-serif";
       const vLabels = Object.keys(venueAgg);
       const ctxV = document.getElementById("venueChart").getContext("2d");
@@ -1818,7 +1826,21 @@
     }
 
     let draftSupplyQuantities = {};
+    let hiddenDraftItemIds = new Set();
     let selectedStaffSet = new Set(["Faisal"]);
+
+    function hideDraftAmenityRow(itemId) {
+      hiddenDraftItemIds.add(itemId);
+      delete draftSupplyQuantities[itemId];
+      renderEventSuppliesTable();
+      recalculateEventTotals();
+    }
+
+    function restoreHiddenDraftAmenities() {
+      hiddenDraftItemIds.clear();
+      renderEventSuppliesTable();
+      showToast(currentLang === "id" ? "Semua item tersembunyi ditampilkan kembali." : "All hidden items restored.");
+    }
 
     function renderStaffDropdownUI() {
       const optionsList = document.getElementById("staffOptionsList");
@@ -1874,6 +1896,7 @@
       document.getElementById("staffDropdownMenu").classList.add("hidden");
       document.getElementById("eventSupplySearch").value = "";
       document.getElementById("eventSupplyViewFilter").value = "ALL";
+      hiddenDraftItemIds.clear();
 
       if (editId) {
         const ev = appState.events.find(e => e.id === editId);
@@ -1960,6 +1983,7 @@
       const coreSkus = new Set(["BQT-001", "BQT-013", "BQT-021", "BQT-022", "BQT-041", "BQT-044", "BQT-056", "BQT-082"]);
       draftSupplyQuantities = {};
       appState.inventory.forEach(item => {
+        if (hiddenDraftItemIds.has(item.id)) return;
         if (coreSkus.has(item.id) || item.isCustom) {
           const maxIdeal = getMaxIdealQty(item, pkg, pax);
           if (maxIdeal > 0) draftSupplyQuantities[item.id] = Math.min(item.stock, maxIdeal);
@@ -1993,6 +2017,7 @@
       const rows = [];
 
       appState.inventory.forEach(item => {
+        if (hiddenDraftItemIds.has(item.id)) return;
         const qty = draftSupplyQuantities[item.id] || 0;
         const maxIdeal = getMaxIdealQty(item, pkg, pax);
         const isOver = qty > 0 && qty > maxIdeal;
@@ -2025,11 +2050,19 @@
             </td>
             <td class="text-center whitespace-nowrap">${statusHtml}</td>
             <td class="text-right font-bold text-slate-900 tabular-nums whitespace-nowrap text-xs">${formatIDR(subtotal)}</td>
+            <td class="text-center whitespace-nowrap">
+              <button type="button" onclick="hideDraftAmenityRow('${item.id}')" title="Delete unused item from event setup"
+                class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                Delete
+              </button>
+            </td>
           </tr>
         `);
       });
 
-      tbody.innerHTML = rows.length ? rows.join("") : `<tr><td colspan="6" class="text-center py-6 text-slate-500 text-xs">No amenities match current filter.</td></tr>`;
+      tbody.innerHTML = rows.length
+        ? rows.join("")
+        : `<tr><td colspan="7" class="text-center py-6 text-slate-500 text-xs">No amenities displayed. <button type="button" onclick="restoreHiddenDraftAmenities()" class="underline font-bold text-[#155799]">Restore hidden items</button></td></tr>`;
       const overAlert = document.getElementById("modalOverSetupAlert");
       if (overCount > 0) {
         overAlert.classList.remove("hidden");
@@ -2185,7 +2218,10 @@
                 : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Healthy</span>`}
             </td>
             <td class="text-center whitespace-nowrap">
-              <button type="button" onclick="openInventoryModal('${item.id}')" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-sky-50 text-[#0B3861] text-xs font-bold">Edit</button>
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="openInventoryModal('${item.id}')" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-sky-50 text-[#0B3861] text-xs font-bold">Edit</button>
+                <button type="button" onclick="deleteInventoryItem('${item.id}')" class="px-2.5 py-1 rounded-lg border border-rose-300 bg-rose-50 text-rose-700 text-xs font-bold">Delete</button>
+              </div>
             </td>
           </tr>
         `;
@@ -2197,7 +2233,10 @@
           <div class="elegant-card p-3.5 ${isLow ? "border-amber-300 bg-amber-50/30" : ""}">
             <div class="flex items-start justify-between gap-2">
               <div><span class="text-[11px] font-bold text-[#155799]">${item.sku} • ${item.category}</span><h4 class="font-bold text-slate-900 text-sm mt-0.5">${item.name}</h4></div>
-              <button type="button" onclick="openInventoryModal('${item.id}')" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-[#0B3861] text-xs font-bold shrink-0">Edit</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openInventoryModal('${item.id}')" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-[#0B3861] text-xs font-bold">Edit</button>
+                <button type="button" onclick="deleteInventoryItem('${item.id}')" class="px-3 py-1.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 text-xs font-bold">Delete</button>
+              </div>
             </div>
             <div class="flex items-center justify-between text-xs mt-2.5 pt-2 border-t border-slate-100 tabular-nums">
               <span>Stock: <strong>${formatNumberDots(item.stock)}</strong> / Par ${formatNumberDots(item.parStock)} ${item.unit}</span>
@@ -2206,6 +2245,23 @@
           </div>
         `;
       }).join("");
+    }
+
+    async function deleteInventoryItem(itemId) {
+      const idx = appState.inventory.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+      const target = appState.inventory[idx];
+      const msg = currentLang === "id"
+        ? `Hapus item "${target.name}" (${target.sku}) dari Master Inventaris karena sudah tidak dipakai?`
+        : `Delete "${target.name}" (${target.sku}) from Master Inventory because it is no longer used?`;
+      if (!confirm(msg)) return;
+
+      appState.inventory.splice(idx, 1);
+      delete draftSupplyQuantities[itemId];
+      saveState();
+      try { await sbFetch(`bqt_inventory?id=eq.${encodeURIComponent(itemId)}`, { method: "DELETE" }); } catch (e) {}
+      renderAll();
+      showToast(currentLang === "id" ? "Item inventaris dihapus." : "Inventory item deleted.");
     }
 
     function openInventoryModal(editId) {
